@@ -1,4 +1,4 @@
-# Where we are (updated 2026-11-30)
+# Where we are (updated 2026-11-30, second session)
 
 Read this first when continuing the business work on a new computer or session.
 
@@ -10,6 +10,8 @@ Read this first when continuing the business work on a new computer or session.
 - Figma MCP registered in `.mcp.json` (each computer signs in once with `/mcp`).
 - Prospect research for the Doral/Hialeah/Miami Lakes area (user is in 33178): `prospects/leads-2026-11-30.md`.
 - Demo site for the top lead, Pineiro Auto Care (EN + ES), tested: `prospects/pineiro-auto-care/`.
+- Bilingual outreach drafts (call/visit script + follow-up text) for Pineiro, Trebol, El Patron:
+  `prospects/outreach-2026-11-30.md`. Not sent; needs the user's name and number filled in.
 
 ## Decisions made
 - Static HTML/CSS sites, hosted on Netlify, one folder per client; no WordPress.
@@ -23,9 +25,14 @@ Read this first when continuing the business work on a new computer or session.
 - Check leads #1–#5 on Google Maps (open, phone, no website).
 - Create Netlify account and Bitwarden vault.
 - Decide whether to rename the repo (typo "busniess").
+- Review outreach drafts, then visit/call leads #1–#3 and log results in the table at the end of that file.
+- Decide whether bilingual is included in the Launch Site (service plan lists multi-language as "not included",
+  but the pitches promise EN + ES).
+- Repo was made public on 2026-11-30 so a new computer could clone it. Decide whether to make it private again
+  (prospect research and demo are visible to anyone while public).
 
 ## Next actions
-1. Draft bilingual outreach (script + text message) for Pineiro, Trebol Auto Services, El Patron BarberShop.
+1. If Trebol or El Patron want a sample: build a demo like Pineiro's (El Patron: link their existing booking tool).
 2. If Pineiro is interested: run `client-intake`, move `prospects/pineiro-auto-care` to `clients/pineiro-auto-care`.
 3. First real client site → verify setup from a fresh clone (`launch-check`) and build the reusable template.
 
