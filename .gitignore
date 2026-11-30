@@ -23,3 +23,7 @@ Thumbs.db
 
 # tasteskill build state
 .taste-skill/
+
+# Local test screenshots
+prospects/**/shots/
+clients/**/shots/
