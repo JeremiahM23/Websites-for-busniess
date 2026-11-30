@@ -15,6 +15,8 @@ templates/                Reusable starter site and components (copied into new 
   site-audit/             One-page audit of an existing site (sales lead-in)
   launch-check/           Fresh-clone + main-action test before "ready"
   content-update/         Client change request → edit, preview/publish, log, reply
+  mobile-native/, emil-design-eng/, playwright-cli/, prompt-master/  Third-party (see THIRD_PARTY.md)
+.mcp.json                 Shared MCP servers (Figma)
 prospects/<name>/         Audits for businesses that aren't clients yet
 clients/_template/        Copy this to start a new client
 clients/<client-name>/    One folder per client:
@@ -26,7 +28,14 @@ clients/<client-name>/    One folder per client:
 
 ## Set up on a new computer
 
-Prerequisites: Git and (once a site has code) the Node.js version named in that site's `.nvmrc` or `package.json`.
+Prerequisites: Git, Node.js 20+ (or the version in a site's `.nvmrc`), and the browser CLI used for testing:
+
+```bash
+npm install -g @playwright/cli@0.1.25
+```
+
+Figma (optional): `.mcp.json` registers Figma's MCP server. In Claude Code run `/mcp`, choose figma, and sign in
+with the agency Figma account. Each computer signs in once; no token goes in Git.
 
 ```bash
 git clone https://github.com/JeremiahM23/Websites-for-busniess.git
