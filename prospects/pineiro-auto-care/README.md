@@ -25,8 +25,9 @@ Not used (unconfirmed): "since 2007", AC repair specialty (mentioned by one revi
 scroll animation and layout are untouched; the script swaps in Pineiro's content following `template-ferrule/AGENTS.md`.
 Edit copy or facts in `build.py`, then run `python3 prospects/pineiro-auto-care/build.py`.
 
-Colors (v4.1): signal yellow #ffc21a on deep garage green #0c1f1a, teal green #0b7a5e, concrete ground #eef0ec
-(the template's orange and cobalt replaced through its color tokens in `build.py`).
+Colors (v4.2): taken from the shop's own building on Google (red signs and fascia, blue walls and columns,
+white posts, a checkered stripe): red #e3262f, navy #0d1b3d, royal blue #1f4fb5, white ground #f4f5f7, and a
+checkered band over the call section and footer. Spanish uses the word on their sign, "alineamiento".
 
 Sections kept: giant staggered headline over a photo band with the Call button; a dark second screen ("Oil, brakes,
 alignment and tires."); the four services as giant words with photos; how a visit goes (3 steps on a line that fills

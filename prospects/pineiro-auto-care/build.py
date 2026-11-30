@@ -18,7 +18,7 @@ PHONE, TEL = "(305) 456-6807", "tel:+13054566807"
 MAPS = "https://www.google.com/maps/search/?api=1&amp;query=3623+E+4th+Ave+Hialeah+FL+33013"
 STAR = '<svg class="m-star" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M-13 -22.52L-13 -44A13 13 0 0 1 13 -44L13 -22.52L31.61 -33.26A13 13 0 0 1 44.61 -10.74L26 0L44.61 10.74A13 13 0 0 1 31.61 33.26L13 22.52L13 44A13 13 0 0 1 -13 44L-13 22.52L-31.61 33.26A13 13 0 0 1 -44.61 10.74L-26 0L-44.61 -10.74A13 13 0 0 1 -31.61 -33.26Z"/></svg>'
 ARROW = '<svg class="m-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'
-FAVICON = "data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23ffc21a'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%230c1f1a'%3EP%3C%2Ftext%3E%3C%2Fsvg%3E"
+FAVICON = "data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23e3262f'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%23ffffff'%3EP%3C%2Ftext%3E%3C%2Fsvg%3E"
 
 T = {
   "en": dict(
@@ -61,28 +61,28 @@ T = {
   "es": dict(
     lang="es", root="../", other="../", other_lang="en", other_label="English",
     title="Pineiro Auto Care — Taller mecánico en Hialeah, FL",
-    desc="Cambio de aceite, frenos, alineación láser y gomas nuevas en 3623 E 4th Ave, Hialeah. 5.0 de 1,280 reseñas. Llame al (305) 456-6807 o venga de lunes a sábado.",
+    desc="Cambio de aceite, frenos, alineamiento láser y gomas nuevas en 3623 E 4th Ave, Hialeah. 5.0 de 1,280 reseñas. Llame al (305) 456-6807 o venga de lunes a sábado.",
     nav=[("#services", "Servicios"), ("#visit", "Cómo funciona"), ("#contact", "Horario")],
     menu_links=[("#services", "Servicios"), ("#visit", "Cómo es la visita"), ("#call", "Llamar"), ("#contact", "Horario y dirección")],
     menu="Menú", close="Cerrar menú", call="Llamar al taller", sample="Sitio de muestra",
     h1=["Taller", "mecánico en", "Hialeah"],
     tag="Llame o venga,<br>de lunes a sábado", tag2="3623 E 4th Ave, Hialeah, FL 33013.",
-    note="Cambio de aceite, frenos, alineación láser y gomas nuevas. Calificación de 5.0 de 5 en 1,280 reseñas de clientes en Birdeye.",
+    note="Cambio de aceite, frenos, alineamiento láser y gomas nuevas. Calificación de 5.0 de 5 en 1,280 reseñas de clientes en Birdeye.",
     hero_alt="Un mecánico camina junto a un carro subido en el elevador, en un taller con luz de sol",
-    st=["Aceite, frenos,", "alineación", "y gomas."], st_tag="Un taller, un número de teléfono.",
+    st=["Aceite, frenos,", "alineamiento", "y gomas."], st_tag="Un taller, un número de teléfono.",
     sides=[("Bajo el capó", "Cambio de aceite. Díganos el año y modelo cuando llame, para tener listo el aceite correcto."),
-           ("En las ruedas", "Frenos, alineación láser y gomas nuevas, montados en el taller.")],
+           ("En las ruedas", "Frenos, alineamiento láser y gomas nuevas, montados en el taller.")],
     more="Ver los cuatro servicios",
     sv_title=["Lo que", "arreglamos"],
     sv_lead="Cuatro trabajos, un taller en la East 4th Avenue y un número para pedir el precio.",
     rows=[("Aceite", "f196345761", "Díganos el año y modelo cuando llame, para tener listo el aceite correcto cuando llegue.", "Una mano saca la varilla del aceite de un motor abierto"),
           ("Frenos", "f198617437", "Si chillan, rechinan o el pedal está blando, traiga el carro y revisamos las pastillas y los discos.", "Manos con guantes trabajando en el buje y las piezas del freno"),
-          ("Alineación", "f194512646", "Alineación láser para el carro que se va hacia un lado o gasta las gomas por un solo borde.", "Un mecánico con guantes trabaja en la suspensión de un carro desde abajo"),
+          ("Alineamiento", "f194512646", "Alineamiento láser para el carro que se va hacia un lado o gasta las gomas por un solo borde.", "Un mecánico con guantes trabaja en la suspensión de un carro desde abajo"),
           ("Gomas", "f148154690", "Pregunte qué medidas conseguimos para su carro, y se las montamos en el taller.", "Una gomera con estantes de gomas y un carro en el elevador")],
     vi_title=["Cómo es", "la visita"], vi_lead="Tres pasos, desde la llamada hasta que se va manejando.",
     steps=[("Usted llama", f"Llame al {PHONE}. Díganos el año, el modelo y qué le pasa al carro, y pida el precio."),
            ("Usted viene", "Traiga el carro a 3623 E 4th Ave en Hialeah, de lunes a viernes de 8 am a 5 pm o el sábado de 8 am a 12 pm."),
-           ("Nos ponemos a trabajar", "Aceite, frenos, alineación o gomas, hecho en el taller de la East 4th Avenue.")],
+           ("Nos ponemos a trabajar", "Aceite, frenos, alineamiento o gomas, hecho en el taller de la East 4th Avenue.")],
     em_title="¿Frenos que chillan, un carro que se va de lado o toca el cambio de aceite? Llame al taller.", em_tag="De lunes a sábado",
     em_p="Pineiro Auto Care tiene una calificación de 5.0 de 5 en 1,280 reseñas de clientes en Birdeye.",
     tips=["Tenga a mano el año y el modelo del carro.", "Cuéntenos qué hace el carro: el ruido, si se va de lado, la luz del tablero.", "Pida el precio antes de venir."],
@@ -271,11 +271,18 @@ def page(t):
   </div>
 </footer>''')
 
-    # palette v4.1: signal yellow on garage green (was hot orange and cobalt on black)
-    for k, v in {"--color-1": "#eef0ec", "--color-2": "#0c1f1a", "--color-3": "#ffc21a", "--color-4": "#7a5200",
-                 "--color-6": "#0b7a5e", "--color-7": "#c5ccc7", "--color-8": "#4c5853"}.items():
+    # palette v4.2: the shop's own building (red signs and fascia, blue walls and columns, white posts)
+    for k, v in {"--color-1": "#f4f5f7", "--color-2": "#0d1b3d", "--color-3": "#e3262f", "--color-4": "#b0161f",
+                 "--color-6": "#1f4fb5", "--color-7": "#c9ced8", "--color-8": "#4f5666"}.items():
         h, n = re.subn(k + r": #[0-9a-fA-F]{6};", f"{k}: {v};", h, count=1)
         assert n, k
+    # white labels on the red fills (the template sets dark text on its accent), and the checkered band from the shop floor
+    h = h.replace("</head>", """<style>
+.m-btn, .m-badge-3 { color: #ffffff; }
+#emergency::before, #footer::before { content: ""; display: block; height: 18px; margin: 0 calc(-1 * var(--space-1)) clamp(28px, 4vw, 48px);
+  background: repeating-conic-gradient(#0d1b3d 0 25%, #ffffff 0 50%) 0 0 / 18px 18px; }
+</style>
+</head>""", 1)
     # bigger tap areas on the small text links (footer, menu, "see the services")
     h = h.replace("</head>", "<style>#footer .m-link, #footer .ft__base a, .op__more, .nav__overlay-links a { display: inline-flex; align-items: center; min-height: 44px; }</style>\n</head>", 1)
     # scripts for removed parts
