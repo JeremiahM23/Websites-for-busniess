@@ -280,8 +280,8 @@ def page(t):
     # white labels on the red fills (the template sets dark text on its accent), and the checkered band from the shop floor
     h = h.replace("</head>", """<style>
 .m-btn, .m-badge-3 { color: #ffffff; }
-#opening .op__img { object-position: 50% 72%; }
-@media (min-width: 1181px) { #opening .op__img { object-position: 50% 62%; } }
+#opening .op__img { object-position: 50% 55%; }
+@media (min-width: 1181px) { #opening .op__img { object-position: 50% 46%; } }
 @media (min-width: 640px) and (max-width: 1180px) { .op__star { display: none; } }
 #emergency::before, #footer::before { content: ""; display: block; height: 18px; margin: 0 calc(-1 * var(--space-1)) clamp(28px, 4vw, 48px);
   background: repeating-conic-gradient(#0d1b3d 0 25%, #ffffff 0 50%) 0 0 / 18px 18px; }
