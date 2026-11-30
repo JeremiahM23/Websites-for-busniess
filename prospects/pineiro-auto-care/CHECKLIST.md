@@ -23,7 +23,9 @@ Who: **C** = Claude does it, **J** = Jeremiah does it.
       that jumps or overlaps.
 - [x] **C** Phone, tablet and desktop pass in both languages: nothing overlaps, nothing scrolls sideways,
       Call is on the first screen.
-- [ ] **C** Speed and accessibility check (Lighthouse or equivalent): fix anything below 90.
+- [x] **C** Speed and accessibility check (Lighthouse or equivalent): fix anything below 90.
+      Lighthouse, phone: speed 93, accessibility 100, best practices 100. Desktop: 99/100/100. SEO shows 54 only
+      because of the demo's noindex and relative language links; both switch at launch.
 - [ ] **J** Open it on your own phone and tap Call, Directions and the language switch.
 
 ## D. Ready to show

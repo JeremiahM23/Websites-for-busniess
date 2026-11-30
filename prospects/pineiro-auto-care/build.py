@@ -166,6 +166,9 @@ def schema(t):
 
 def img(r, pid, alt, extra='loading="lazy"', w=1600, h=1067):
     src = f"{r}assets/img/{pid}" if "/" in pid else f"{r}assets/img/photo-{pid}-960.jpg"
+    small = (HERE / "demo" / "assets" / "img" / pid.replace(".jpg", "-640.jpg"))
+    if "/" in pid and small.exists():
+        extra += f' srcset="{src.replace(".jpg", "-640.jpg")} 640w, {src.replace(".jpg", "-960.jpg")} 960w, {src} 1280w" sizes="(max-width: 760px) 100vw, (max-width: 1180px) 92vw, 1280px"'
     return f'<img src="{src}" width="{w}" height="{h}" alt="{alt}" {extra}>'
 
 
@@ -205,6 +208,8 @@ def page(t):
         head.append(f'<link rel="alternate" hreflang="{t["other_lang"]}" href="{t["other"]}">')
     head.append(f'<meta property="og:locale" content="{"en_US" if t["lang"] == "en" else "es_US"}">')
     head.append(schema(t))
+    cov = f"{t['root']}assets/img/owner/cover-ai"
+    head.append(f'<link rel="preload" as="image" href="{cov}.jpg" imagesrcset="{cov}-640.jpg 640w, {cov}-960.jpg 960w, {cov}.jpg 1280w" imagesizes="(max-width: 760px) 100vw, (max-width: 1180px) 92vw, 1280px" fetchpriority="high">')
     h = h.replace('<meta name="generator" content="8B Templates">', "\n".join(head))
 
     nav_links = "".join(f'<li><a class="m-btn-3" href="{a}"><span>{b}</span></a></li>' for a, b in t["nav"])
@@ -372,6 +377,7 @@ def page(t):
     # white labels on the red fills (the template sets dark text on its accent), and the checkered band from the shop floor
     h = h.replace("</head>", """<style>
 .m-btn, .m-badge-3 { color: #ffffff; }
+#emergency .em__tag { color: #ff8f8f; }
 .nav__brand { background: #e3262f; border-color: #e3262f; color: #ffffff; }
 @media (hover: hover) { .nav__brand:hover { background: #b0161f; border-color: #b0161f; color: #ffffff; } }
 #opening .op__img { object-position: 50% 55%; }
