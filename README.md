@@ -45,7 +45,7 @@ git clone https://github.com/JeremiahM23/Websites-for-busniess.git
 cd Websites-for-busniess
 ```
 
-Then for the client you're working on, follow the "Run locally" section of `clients/<client-name>/HANDOFF.md`.
+Start with `docs/status.md` for where things stand. Then for the client you're working on, follow the "Run locally" section of `clients/<client-name>/HANDOFF.md`.
 Copy that client's `.env.example` to `.env` and fill in values from the password manager
 (see `docs/secrets-and-access.md`). `.env` is git-ignored.
 
