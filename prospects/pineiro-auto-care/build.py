@@ -333,6 +333,8 @@ def page(t):
     # white labels on the red fills (the template sets dark text on its accent), and the checkered band from the shop floor
     h = h.replace("</head>", """<style>
 .m-btn, .m-badge-3 { color: #ffffff; }
+.nav__brand { background: #e3262f; border-color: #e3262f; color: #ffffff; }
+@media (hover: hover) { .nav__brand:hover { background: #b0161f; border-color: #b0161f; color: #ffffff; } }
 #opening .op__img { object-position: 50% 55%; }
 @media (min-width: 1181px) { #opening .op__img { object-position: 50% 46%; } }
 @media (min-width: 640px) and (max-width: 1180px) { .op__star { display: none; } }
