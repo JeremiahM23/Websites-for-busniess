@@ -12,7 +12,7 @@ description: Pre-launch test before calling a client site ready or after any cha
 ## Steps
 1. **Fresh clone:** clone the repo into a temp directory, follow only `HANDOFF.md` → "Run locally". If any step is missing or wrong, fix the instructions, not just your local setup.
 2. **Build:** production build succeeds with no errors.
-3. **Content scan:** grep the built output for `MISSING`, `TODO`, `lorem`, `<...>` placeholders, `example.com`. Any hit = fail.
+3. **Content scan:** grep the built output for `MISSING`, `TODO`, `lorem`, `<...>` placeholders, `example.com`. Any hit = fail. Also fail if `HANDOFF.md` lists any stand-in photo marked "replace before launch".
 4. **Links:** script-check all internal links and images return 200.
 5. **Primary action, mobile (Playwright iPhone viewport) and desktop:**
    - Call: `tel:` href equals the number in CLIENT.md

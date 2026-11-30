@@ -15,7 +15,7 @@ templates/                Reusable starter site and components (copied into new 
   site-audit/             One-page audit of an existing site (sales lead-in)
   launch-check/           Fresh-clone + main-action test before "ready"
   content-update/         Client change request → edit, preview/publish, log, reply
-  mobile-native/, emil-design-eng/, playwright-cli/, prompt-master/  Third-party (see THIRD_PARTY.md)
+  design-taste-frontend/, mobile-native/, emil-design-eng/, playwright-cli/, prompt-master/  Third-party (see THIRD_PARTY.md)
 .mcp.json                 Shared MCP servers (Figma)
 prospects/<name>/         Audits for businesses that aren't clients yet
 clients/_template/        Copy this to start a new client
@@ -28,7 +28,7 @@ clients/<client-name>/    One folder per client:
 
 ## Set up on a new computer
 
-Prerequisites: Git, Node.js 20+ (or the version in a site's `.nvmrc`), and the browser CLI used for testing:
+Prerequisites: Git, Node.js 22+ (design-taste-frontend's checker needs 22) (or the version in a site's `.nvmrc`), and the browser CLI used for testing:
 
 ```bash
 npm install -g @playwright/cli@0.1.25
