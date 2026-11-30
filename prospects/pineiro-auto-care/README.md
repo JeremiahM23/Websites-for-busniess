@@ -19,14 +19,15 @@ Status: **prospect, not a client.** Demo site built 2026-11-30 for the pitch. No
 
 Not used (unconfirmed): "since 2007", AC repair specialty (mentioned by one reviewer), owner name, prices.
 
-## Demo (redesigned 2026-11-30: the painted shop sign)
+## Demo (v2, 2026-11-30: modern)
 `demo/index.html` (English) and `demo/es/index.html` (Spanish), both written by `build.py` from one template:
-edit copy or facts there, then run `python3 prospects/pineiro-auto-care/build.py`. Design direction and which skill did
-what: `design-brief.md`.
+edit copy or facts there, then run `python3 prospects/pineiro-auto-care/build.py`. Hours for the live status live in
+`demo/assets/site.js` (HOURS). Direction and which skill did what: `design-brief.md`.
 
-The look is a Hialeah hand-painted storefront sign (rótulo): chrome-yellow sign field, fire-engine red and deep blue
-paint with drop shades, Bungee sign lettering, a script line, a blue service board with English/Spanish pairs, a red
-hours "door sign", and the phone number painted as the biggest thing on the page. GSAP brush-paints the sign words in.
+The look: cool light grey, graphite and one cobalt; Geist type; rounded photos and cards. Layout: a full-width
+headline over a bento row (photo, a live "Open now / Closed, opens…" card, a cobalt Call card), services as sliding
+tabs with a large photo panel, a 5.0 review band, a week strip with today highlighted plus the address, and a dark
+close with the phone number. GSAP: headline lines rise in, the hero photo drifts on scroll.
 
 View locally:
 ```bash
@@ -39,8 +40,8 @@ Then open http://localhost:8000 (Español at /es/).
 
 ### Verified 2026-11-30
 - copy-lint (design-taste-frontend): 0 FAIL, 0 WARN on both pages.
-- Browser at 1440x900 and 375x812, EN and ES: no sideways scroll, no missing files, no console errors; phone call bar
-  appears after the hero and hides at the closing number; every tap target 44px or more.
+- Browser at 1440x900, ~720px and 375x812, EN and ES: no sideways scroll, no missing files; the Call card sits in the
+  first screen at 1440 and on a phone; tabs switch panels; live status reads correctly; tap targets 44px or more.
 - Not checked: tapping Call on a real phone; the impeccable finish review (its launcher downloads a binary, not run).
 
 ### Stand-in photos (replace before launch)
