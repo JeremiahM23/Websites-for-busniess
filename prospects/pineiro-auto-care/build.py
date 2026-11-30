@@ -30,7 +30,7 @@ T = {
     menu="Menu", close="Close menu", call="Call the shop", sample="Sample site",
     h1=["Auto repair", "shop in", "Hialeah"],
     tag="Call or drive in,<br>Monday to Saturday", tag2="Hialeah, since 2007.",
-    note="Fast service on American and Asian cars: oil changes, brakes, laser alignment and new tires. Rated 5.0 out of 5 from 1,280 reviews on Birdeye.",
+    note="Fast service on American and Asian cars. Rated 5.0 from 1,280 reviews on Birdeye.",
     hero_alt="The Piñeiro Auto Care shop at sunset, with its red and blue signs over the open bays",
     st=["Oil, brakes,", "alignment", "and tires."], st_tag="Fast service. American and Asian cars only.",
     sides=[("Under the hood", "Oil changes. Tell us the year and model when you call, so the right oil is ready."),
@@ -67,7 +67,7 @@ T = {
     menu="Menú", close="Cerrar menú", call="Llamar al taller", sample="Sitio de muestra",
     h1=["Taller", "mecánico en", "Hialeah"],
     tag="Llame o venga,<br>de lunes a sábado", tag2="Hialeah, desde 2007.",
-    note="Servicio rápido. Solo autos americanos y asiáticos: cambio de aceite, frenos, alineamiento láser y gomas nuevas. 5.0 de 5 en 1,280 reseñas en Birdeye.",
+    note="Servicio rápido para autos americanos y asiáticos. 5.0 en 1,280 reseñas en Birdeye.",
     hero_alt="El taller Piñeiro Auto Care al atardecer, con sus letreros rojos y azules sobre los bays abiertos",
     st=["Aceite, frenos,", "alineamiento", "y gomas."], st_tag="Servicio rápido. Solo autos americanos y asiáticos.",
     sides=[("Bajo el capó", "Cambio de aceite. Díganos el año y modelo cuando llame, para tener listo el aceite correcto."),
@@ -160,7 +160,7 @@ def page(t):
     <div class="op__spacer" aria-hidden="true"></div>
     <div class="op__frame">
       <div class="op__band">
-        <div class="op__drift">{img(r, "owner/cover-ai.jpg", t['hero_alt'], 'fetchpriority="high" style="object-position: 50% 30%"', 1360, 1020).replace('<img ', '<img class="op__img" ')}</div>
+        <div class="op__drift">{img(r, "owner/cover-ai.jpg", t['hero_alt'], 'fetchpriority="high"', 1360, 1020).replace('<img ', '<img class="op__img" ')}</div>
         <div class="op__shade" aria-hidden="true"></div>
       </div>
     </div>
@@ -280,6 +280,9 @@ def page(t):
     # white labels on the red fills (the template sets dark text on its accent), and the checkered band from the shop floor
     h = h.replace("</head>", """<style>
 .m-btn, .m-badge-3 { color: #ffffff; }
+#opening .op__img { object-position: 50% 16%; }
+@media (min-width: 1181px) { #opening .op__img { object-position: 50% 24%; } }
+@media (min-width: 640px) and (max-width: 1180px) { .op__star { display: none; } }
 #emergency::before, #footer::before { content: ""; display: block; height: 18px; margin: 0 calc(-1 * var(--space-1)) clamp(28px, 4vw, 48px);
   background: repeating-conic-gradient(#0d1b3d 0 25%, #ffffff 0 50%) 0 0 / 18px 18px; }
 </style>

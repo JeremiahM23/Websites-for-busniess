@@ -732,6 +732,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </script>
 <style>
 .m-btn, .m-badge-3 { color: #ffffff; }
+#opening .op__img { object-position: 50% 16%; }
+@media (min-width: 1181px) { #opening .op__img { object-position: 50% 24%; } }
+@media (min-width: 640px) and (max-width: 1180px) { .op__star { display: none; } }
 #emergency::before, #footer::before { content: ""; display: block; height: 18px; margin: 0 calc(-1 * var(--space-1)) clamp(28px, 4vw, 48px);
   background: repeating-conic-gradient(#0d1b3d 0 25%, #ffffff 0 50%) 0 0 / 18px 18px; }
 </style>
@@ -766,7 +769,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div class="op__spacer" aria-hidden="true"></div>
     <div class="op__frame">
       <div class="op__band">
-        <div class="op__drift"><img class="op__img" src="assets/img/owner/cover-ai.jpg" width="1360" height="1020" alt="The Piñeiro Auto Care shop at sunset, with its red and blue signs over the open bays" fetchpriority="high" style="object-position: 50% 30%"></div>
+        <div class="op__drift"><img class="op__img" src="assets/img/owner/cover-ai.jpg" width="1360" height="1020" alt="The Piñeiro Auto Care shop at sunset, with its red and blue signs over the open bays" fetchpriority="high"></div>
         <div class="op__shade" aria-hidden="true"></div>
       </div>
     </div>
@@ -776,7 +779,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text-3">Call or drive in,<br>Monday to Saturday</p>
         <p class="m-text-4">Hialeah, since 2007.</p>
       </div>
-      <p class="op__note m-text-4"><span>Fast service on American and Asian cars: oil changes, brakes, laser alignment and new tires. Rated 5.0 out of 5 from 1,280 reviews on Birdeye.</span></p>
+      <p class="op__note m-text-4"><span>Fast service on American and Asian cars. Rated 5.0 from 1,280 reviews on Birdeye.</span></p>
       <div class="op__star"><svg class="m-star" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M-13 -22.52L-13 -44A13 13 0 0 1 13 -44L13 -22.52L31.61 -33.26A13 13 0 0 1 44.61 -10.74L26 0L44.61 10.74A13 13 0 0 1 31.61 33.26L13 22.52L13 44A13 13 0 0 1 -13 44L-13 22.52L-31.61 33.26A13 13 0 0 1 -44.61 10.74L-26 0L-44.61 -10.74A13 13 0 0 1 -31.61 -33.26Z"/></svg></div>
       <a class="m-btn op__cta" href="tel:+13054566807"><span class="m-btn__label">(305) 456-6807</span><svg class="m-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
