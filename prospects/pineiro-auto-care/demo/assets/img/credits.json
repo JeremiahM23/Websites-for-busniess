@@ -203,20 +203,6 @@
    "source": "Wikimedia Commons"
   },
   {
-   "file": "photo-f113443523-960.jpg",
-   "files": [
-    "photo-f113443523-500.jpg",
-    "photo-f113443523-960.jpg"
-   ],
-   "id": "f113443523",
-   "alt": "Car repair shop",
-   "by": "Martin Vorel",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Car_repair_shop.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
    "file": "photo-f148154690-960.jpg",
    "files": [
     "photo-f148154690-500.jpg",
@@ -328,6 +314,20 @@
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "page": "https://commons.wikimedia.org/wiki/File:Car_lift_in_an_auto_repair_shop_with_vehicles_and_tools_present.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f113443523-960.jpg",
+   "files": [
+    "photo-f113443523-500.jpg",
+    "photo-f113443523-960.jpg"
+   ],
+   "id": "f113443523",
+   "alt": "Car repair shop",
+   "by": "Martin Vorel",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Car_repair_shop.jpg",
    "source": "Wikimedia Commons"
   }
  ]
