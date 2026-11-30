@@ -9,6 +9,7 @@ heat pump advice, the six reviews, the FAQ and the call-back form. The nav's are
 
 Run:  python3 prospects/pineiro-auto-care/build.py
 """
+import json
 import re
 from pathlib import Path
 
@@ -30,13 +31,13 @@ T = {
   "en": dict(
     lang="en", root="", other="es/", other_lang="es", other_label="Español",
     title="Piñeiro Auto Care — Auto repair shop in Hialeah, FL",
-    desc="Fast service on American and Asian cars since 2007: oil changes, brakes, laser alignment and new tires at 3623 E 4th Ave, Hialeah. Rated 5.0 from 1,280 reviews. Call (305) 456-6807.",
+    desc="Fast service on American and Asian cars since 2007: oil changes, brakes, laser alignment and new tires at 3623 E 4th Ave, Hialeah. Rated 5.0 on Google. Call (305) 456-6807.",
     nav=[("#services", "Services"), ("#visit", "How it works"), ("#contact", "Hours")],
     menu_links=[("#services", "Services"), ("#visit", "How a visit goes"), ("#call", "Call"), ("#contact", "Hours and address")],
     menu="Menu", close="Close menu", call="Call the shop", sample="Sample site",
     h1=["Auto repair", "shop in", "Hialeah"],
     tag="Call or drive in,<br>Monday to Saturday", tag2="Hialeah, since 2007.",
-    note="Fast service on American and Asian cars. Rated 5.0 from 1,280 reviews on Birdeye.",
+    note="Fast service on American and Asian cars. Rated 5.0 from more than 1,200 Google reviews.",
     hero_alt="The Piñeiro Auto Care shop at sunset, with its red and blue signs over the open bays",
     st=["Oil, brakes,", "alignment", "and tires."], st_tag="Fast service. American and Asian cars only.",
     sides=[("Under the hood", "Oil changes. Tell us the year and model when you call, so the right oil is ready."),
@@ -51,10 +52,10 @@ T = {
     vi_title=["How a visit", "goes"], vi_lead="Three steps, from the call to the drive home.",
     steps=[("You call", f"Call {PHONE}. Tell us the year, the model and what the car is doing, and ask for a price."),
            ("You drive in", "Bring the car to 3623 E 4th Ave in Hialeah, Monday to Friday 8 am to 5 pm or Saturday 7 to 11:30 am."),
-           ("We get to work", "Oil, brakes, alignment or tires, done in the bay on East 4th Avenue.")],
+           ("Fast service in the bay", "Oil, brakes, alignment or tires, done in our bays on East 4th Avenue. There's a waiting area in the office.")],
     em_title="Brakes squealing, car pulling, or an oil change due? Call the shop.", em_tag="Monday to Saturday",
-    em_p="Piñeiro Auto Care is rated 5.0 out of 5 from 1,280 customer reviews on Birdeye.",
-    tips=["Have the year and model of the car ready.", "Tell us what the car is doing: the noise, the pull, the warning light.", "Ask for the price before you drive in."],
+    em_p="Piñeiro Auto Care is rated 5.0 out of 5 from more than 1,200 Google reviews.",
+    tips=["Have the year and model of the car ready.", "Tell us what the car is doing: the noise, the pull, the warning light.", "We work on American and Asian cars only, so tell us the make first."],
     em_alt="The red alignment rack in the shop, under a Jeep sign",
     ct_title=["Tell us what", "the car is", "doing"], ct_tag="Call or drive in,<br>Monday to Saturday",
     ct_hours="Mon to Fri 8 am to 5 pm, Sat 7 to 11:30 am, Sun closed.", directions="Get directions",
@@ -63,18 +64,31 @@ T = {
     ft_links=[("#services", "Services"), ("#visit", "How a visit goes"), ("#call", "Call"), ("#contact", "Hours and address")],
     ft_note="Sample site prepared for Piñeiro Auto Care, not the official website. Photos: the shop's own Google photos and AI images",
     credits="credits",
+    rv_title=["What drivers", "say on Google"], rv_lead="In Hialeah since 2007. Rated 5.0 out of 5 from more than 1,200 Google reviews.",
+    reviews=[("Outstanding service, very honest mechanic.", "Google review", "Honest"),
+             ("Excellent service, professionalism, and fantastic prices. I am very grateful for the service.", "Google review", "Service"),
+             ("10/10 Service. Fast. Reliable. Best prices, service and quality in Dade County.", "Google review", "Fast"),
+             ("I came to align my car and the service was amazing. They explained everything so well and were extremely patient with me.", "Customer review", "Alignment")],
+    topics=[("Cleanliness and a clean workshop come up in more than 75 reviews.", "Google review topics", "Clean"),
+            ("Oil changes are mentioned in 29 reviews; honest workers in 7; guaranteed work in 3.", "Google review topics", "Oil")],
+    rv_note="Quotes are from public reviews.",
+    form=dict(title="Ask for a call back", name="Your name", phone="Phone", car="Year, make and model", msg="What is the car doing?",
+              send="Send", invalid="Please add your name and a phone number.", done="Thanks. The shop will call you back.",
+              fail="It didn't send. Please call (305) 456-6807."),
+    status=dict(open="Open now, until {t}", opens_today="Closed, opens today at {t}", opens="Closed, opens {d} at {t}", tomorrow="tomorrow",
+                days=["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], noon="noon"),
   ),
   "es": dict(
     lang="es", root="../", other="../", other_lang="en", other_label="English",
     title="Piñeiro Auto Care — Taller mecánico en Hialeah, FL",
-    desc="Servicio rápido para autos americanos y asiáticos desde 2007: cambio de aceite, frenos, alineamiento láser y gomas nuevas en 3623 E 4th Ave, Hialeah. 5.0 de 1,280 reseñas. Llame al (305) 456-6807.",
+    desc="Servicio rápido para autos americanos y asiáticos desde 2007: cambio de aceite, frenos, alineamiento láser y gomas nuevas en 3623 E 4th Ave, Hialeah. 5.0 en Google. Llame al (305) 456-6807.",
     nav=[("#services", "Servicios"), ("#visit", "Cómo funciona"), ("#contact", "Horario")],
     menu_links=[("#services", "Servicios"), ("#visit", "Cómo es la visita"), ("#call", "Llamar"), ("#contact", "Horario y dirección")],
     menu="Menú", close="Cerrar menú", call="Llamar al taller", sample="Sitio de muestra",
     h1=["Taller", "mecánico en", "Hialeah"],
     tag="Llame o venga,<br>de lunes a sábado", tag2="Hialeah, desde 2007.",
-    note="Servicio rápido para autos americanos y asiáticos. 5.0 en 1,280 reseñas en Birdeye.",
-    hero_alt="El taller Piñeiro Auto Care al atardecer, con sus letreros rojos y azules sobre los bays abiertos",
+    note="Servicio rápido para autos americanos y asiáticos. 5.0 en más de 1,200 reseñas de Google.",
+    hero_alt="El taller Piñeiro Auto Care al atardecer, con sus letreros rojos y azules sobre las puertas abiertas del taller",
     st=["Aceite, frenos,", "alineamiento", "y gomas."], st_tag="Servicio rápido. Solo autos americanos y asiáticos.",
     sides=[("Bajo el capó", "Cambio de aceite. Díganos el año y modelo cuando llame, para tener listo el aceite correcto."),
            ("En las ruedas", "Frenos, alineamiento láser y gomas nuevas, montados en el taller.")],
@@ -88,10 +102,10 @@ T = {
     vi_title=["Cómo es", "la visita"], vi_lead="Tres pasos, desde la llamada hasta que se va manejando.",
     steps=[("Usted llama", f"Llame al {PHONE}. Díganos el año, el modelo y qué le pasa al carro, y pida el precio."),
            ("Usted viene", "Traiga el carro a 3623 E 4th Ave en Hialeah, de lunes a viernes de 8 am a 5 pm o el sábado de 7 a 11:30 am."),
-           ("Nos ponemos a trabajar", "Aceite, frenos, alineamiento o gomas, hecho en el taller de la East 4th Avenue.")],
+           ("Servicio rápido en el taller", "Aceite, frenos, alineamiento o gomas, hecho en nuestro taller de la East 4th Avenue. Hay un área de espera en la oficina.")],
     em_title="¿Frenos que chillan, un carro que se va de lado o toca el cambio de aceite? Llame al taller.", em_tag="De lunes a sábado",
-    em_p="Piñeiro Auto Care tiene una calificación de 5.0 de 5 en 1,280 reseñas de clientes en Birdeye.",
-    tips=["Tenga a mano el año y el modelo del carro.", "Cuéntenos qué hace el carro: el ruido, si se va de lado, la luz del tablero.", "Pida el precio antes de venir."],
+    em_p="Piñeiro Auto Care tiene una calificación de 5.0 de 5 en más de 1,200 reseñas de Google.",
+    tips=["Tenga a mano el año y el modelo del carro.", "Cuéntenos qué hace el carro: el ruido, si se va de lado, la luz del tablero.", "Trabajamos solo autos americanos y asiáticos, así que díganos primero la marca."],
     em_alt="La rampa roja de alineamiento del taller, bajo un letrero de Jeep",
     ct_title=["Cuéntenos", "qué le pasa", "al carro"], ct_tag="Llame o venga,<br>de lunes a sábado",
     ct_hours="Lun a vie 8 am a 5 pm, sáb 7 a 11:30 am, dom cerrado.", directions="Cómo llegar",
@@ -100,6 +114,19 @@ T = {
     ft_links=[("#services", "Servicios"), ("#visit", "Cómo es la visita"), ("#call", "Llamar"), ("#contact", "Horario y dirección")],
     ft_note="Sitio de muestra preparado para Piñeiro Auto Care, no es el sitio oficial. Fotos: las del taller en Google e imágenes de IA",
     credits="créditos",
+    rv_title=["Lo que dicen", "en Google"], rv_lead="En Hialeah desde 2007. Calificación de 5.0 de 5 en más de 1,200 reseñas de Google.",
+    reviews=[("Outstanding service, very honest mechanic.", "Reseña de Google", "Honesto"),
+             ("Excellent service, professionalism, and fantastic prices. I am very grateful for the service.", "Reseña de Google", "Servicio"),
+             ("10/10 Service. Fast. Reliable. Best prices, service and quality in Dade County.", "Reseña de Google", "Rápido"),
+             ("I came to align my car and the service was amazing. They explained everything so well and were extremely patient with me.", "Reseña de cliente", "Alineamiento")],
+    topics=[("La limpieza y el taller limpio salen en más de 75 reseñas.", "Temas de las reseñas de Google", "Limpio"),
+            ("El cambio de aceite sale en 29 reseñas; trabajadores honestos en 7; trabajo garantizado en 3.", "Temas de las reseñas de Google", "Aceite")],
+    rv_note="Las citas son de reseñas públicas, en su idioma original.",
+    form=dict(title="Pida que le llamen", name="Su nombre", phone="Teléfono", car="Año, marca y modelo", msg="¿Qué le pasa al carro?",
+              send="Enviar", invalid="Por favor, ponga su nombre y un teléfono.", done="Gracias. El taller le va a llamar.",
+              fail="No se pudo enviar. Por favor, llame al (305) 456-6807."),
+    status=dict(open="Abierto ahora, hasta las {t}", opens_today="Cerrado, abre hoy a las {t}", opens="Cerrado, abre {d} a las {t}", tomorrow="mañana",
+                days=["el domingo", "el lunes", "el martes", "el miércoles", "el jueves", "el viernes", "el sábado"], noon="12 pm"),
   ),
 }
 
@@ -223,7 +250,7 @@ def page(t):
         <p class="m-text-3">{t['tag']}</p>
         <p class="m-text-4">{t['tag2']}</p>
       </div>
-      <p class="op__note m-text-4"><span>{t['note']}</span></p>
+      <p class="op__note m-text-4"><span><b data-open-now></b> {t['note']}</span></p>
       <div class="op__star">{STAR}</div>
       <a class="m-btn op__cta" href="{TEL}"><span class="m-btn__label">{PHONE}</span>{ARROW}</a>
     </div>
@@ -271,7 +298,7 @@ def page(t):
   </div>
 </section>''')
 
-    for sec in ("prices", "work", "team", "heat", "reviews", "faq"):
+    for sec in ("prices", "work", "team", "heat", "faq"):
         h = drop(h, r'(<!--[^\n]*-->\n)?<section id="' + sec + r'".*?</section>\n')
 
     tips = "".join(f'<li><span class="m-badge">{i+1}</span><p class="m-text">{x}</p></li>' for i, x in enumerate(t["tips"]))
@@ -302,6 +329,18 @@ def page(t):
       <a class="m-btn-3" href="{MAPS}"><span>{t['directions']}</span></a>
       <p class="m-text-4">{t['ct_p']}</p>
     </div>
+    <form class="ct__form m-surface" name="callback" method="post" action="#contact" data-netlify="true" netlify-honeypot="company" novalidate aria-label="{t['form']['title']}">
+      <input type="hidden" name="form-name" value="callback">
+      <p hidden><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <label class="ct__field"><span class="m-text-4">{t['form']['name']}</span><input class="m-field" type="text" name="name" autocomplete="name" required></label>
+      <label class="ct__field"><span class="m-text-4">{t['form']['phone']}</span><input class="m-field" type="tel" name="phone" autocomplete="tel" required></label>
+      <label class="ct__field ct__field--wide"><span class="m-text-4">{t['form']['car']}</span><input class="m-field" type="text" name="car" autocomplete="off"></label>
+      <label class="ct__field ct__field--wide"><span class="m-text-4">{t['form']['msg']}</span><textarea class="m-field" name="message" rows="3"></textarea></label>
+      <div class="ct__send">
+        <p class="ct__status m-text-4" role="status" data-done="{t['form']['done']}" data-invalid="{t['form']['invalid']}" data-fail="{t['form']['fail']}"></p>
+        <button class="m-btn" type="submit"><span class="m-btn__label">{t['form']['send']}</span>{ARROW}</button>
+      </div>
+    </form>
   </div>
 </section>''')
 
@@ -344,9 +383,55 @@ def page(t):
 </head>""", 1)
     # bigger tap areas on the small text links (footer, menu, "see the services")
     h = h.replace("</head>", "<style>#footer .m-link, #footer .ft__base a, .op__more, .nav__overlay-links a { display: inline-flex; align-items: center; min-height: 44px; }</style>\n</head>", 1)
+    # reviews: real quotes from their public reviews (quoted as written) and Google's review topics
+    rv_title = "".join(f'<span style="--len:{len(x)}">{x}</span>' for x in t["rv_title"])
+    cards = "\n".join(f'      <li class="rv__item"><blockquote class="rv__card m-surface"><p class="m-text-6" lang="en">“{q}”</p><footer class="rv__who"><span class="m-text-4">{who}</span><span class="m-badge">{tag}</span></footer></blockquote></li>' for q, who, tag in t["reviews"])
+    cards += "\n" + "\n".join(f'      <li class="rv__item"><blockquote class="rv__card m-surface"><p class="m-text-6">{q}</p><footer class="rv__who"><span class="m-text-4">{who}</span><span class="m-badge">{tag}</span></footer></blockquote></li>' for q, who, tag in t["topics"])
+    h = replace_block(h, r'<section id="reviews"', "</section>", f'''<section id="reviews" class="l-clip" data-8b-section="reviews" aria-labelledby="reviews-title">
+  <div class="rv__head">
+    <h2 class="rv__title m-text-2" id="reviews-title" data-8b-motion="relay" data-8b-items=":scope > span">{rv_title}</h2>
+    <p class="rv__lead m-text-6">{t['rv_lead']}</p>
+  </div>
+  <div class="rv__viewport" data-loop-row>
+    <ul class="rv__row" data-8b-items=":scope > li">
+{cards}
+    </ul>
+  </div>
+</section>''')
     # scripts for removed parts
-    h = drop(h, r'<script data-8b-part="section-script:contact">.*?</script>\n')
-    h = drop(h, r'<script data-8b-part="scene-script:reviews">.*?</script>\n')
+    h = re.sub(r'<script data-8b-part="section-script:contact">.*?</script>', """<script data-8b-part="section-script:contact">
+(() => {
+  const form = document.querySelector('#contact .ct__form');
+  if (!form) return;
+  const status = form.querySelector('.ct__status');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.checkValidity()) { status.textContent = status.dataset.invalid; form.querySelector(':invalid')?.focus(); return; }
+    try {
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!res.ok) throw new Error(res.status);
+      status.textContent = status.dataset.done; form.reset();
+    } catch { status.textContent = status.dataset.fail; }
+  });
+})();
+</script>""", h, flags=re.S)
+    # live open / closed line, from the hours (Miami time)
+    st = t["status"]
+    h = h.replace("</body>", f"""<script>
+(() => {{
+  const H = [null, [8, 17], [8, 17], [8, 17], [8, 17], [8, 17], [7, 11.5]];
+  const S = {json.dumps(st, ensure_ascii=False)};
+  const fmt = h => {{ const m = Math.round((h % 1) * 60), hh = Math.floor(h); if (hh === 12 && !m) return S.noon; const x = hh > 12 ? hh - 12 : hh; return x + (m ? ':' + String(m).padStart(2, '0') : '') + (hh < 12 ? ' am' : ' pm'); }};
+  let p; try {{ p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {{ timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }}).formatToParts(new Date()).map(x => [x.type, x.value])); }} catch {{ return; }}
+  const d = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), now = (+p.hour % 24) + (+p.minute) / 60, today = H[d];
+  let text;
+  if (today && now >= today[0] && now < today[1]) text = S.open.replace('{{t}}', fmt(today[1]));
+  else if (today && now < today[0]) text = S.opens_today.replace('{{t}}', fmt(today[0]));
+  else for (let i = 1; i <= 7 && !text; i++) {{ const n = (d + i) % 7; if (H[n]) text = S.opens.replace('{{d}}', i === 1 ? S.tomorrow : S.days[n]).replace('{{t}}', fmt(H[n][0])); }}
+  document.querySelectorAll('[data-open-now]').forEach(el => {{ el.textContent = text + '.'; }});
+}})();
+</script>
+</body>""", 1)
     h = h.replace("  const select = header.querySelector('[data-area-select]');\n  select.addEventListener(", "  const select = header.querySelector('[data-area-select]');\n  if (select) select.addEventListener(")
     for word in ("Ferrule", "Sheffield", "0114", "example"):
         leftover = [l.strip()[:90] for l in h.splitlines() if word in l and "<!--" not in l and "8b.com" not in l and "data-8b-part" not in l]

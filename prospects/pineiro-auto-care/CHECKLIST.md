@@ -4,24 +4,24 @@ Work top to bottom. Present only when every box in sections A–D is ticked.
 Who: **C** = Claude does it, **J** = Jeremiah does it.
 
 ## A. Content that sells
-- [ ] **C** Reviews section with 4–6 short, real quotes from their Google reviews (first name only, "Google review"),
+- [x] **C** Reviews section with 4–6 short, real quotes from their Google reviews (first name only, "Google review"),
       replacing the template's invented ones. Marked "confirm with owner".
-- [ ] **C** "Since 2007" strip: their real sign photo, "Servicio rápido", "American and Asian cars only",
+- [x] **C** (done as copy, not a strip: "since 2007" now in the hero, services, reviews and footer) "Since 2007" strip: their real sign photo, "Servicio rápido", "American and Asian cars only",
       "calidad, garantía y precios bajos" (guarantee wording held back until the owner explains it).
-- [ ] **C** Rewrite "How a visit goes" step 3 and the three call tips so every line says something concrete.
-- [ ] **C** Spanish page read through as a Hialeah customer would read it (gomas, carro, alineamiento, usted).
-- [ ] **C** Map/directions block with the address, hours and a "Get directions" button near the end.
+- [x] **C** Rewrite "How a visit goes" step 3 and the three call tips so every line says something concrete.
+- [x] **C** Spanish page read through as a Hialeah customer would read it (gomas, carro, alineamiento, usted).
+- [x] **C** (contact section already has address, hours, phone and Get directions) Map/directions block with the address, hours and a "Get directions" button near the end.
 
 ## B. Works like a real business site
-- [ ] **C** Call-back form (name, phone, car, what's wrong) wired for Netlify Forms, so it works the day it's hosted.
-- [ ] **C** Live "Open now / Closed, opens at…" line from their hours (Miami time), in both languages.
-- [ ] **C** Favicon and app icon: red "P" like their sign.
-- [ ] **C** Every link and button checked: Call, Directions, Español/English, menu, footer, credits page.
+- [x] **C** Call-back form (name, phone, car, what's wrong) wired for Netlify Forms, so it works the day it's hosted.
+- [x] **C** Live "Open now / Closed, opens at…" line from their hours (Miami time), in both languages.
+- [x] **C** (red "P" tab icon done; a separate iPhone home-screen icon is not made) Favicon and app icon: red "P" like their sign.
+- [x] **C** Every link and button checked: Call, Directions, Español/English, menu, footer, credits page.
 
 ## C. Quality checks
-- [ ] **C** Watch the scroll animation in a normal browser (the in-app one has reduce motion on) and fix anything
+- [ ] **J** (moved to you: the in-app browser runs with reduce motion on, so I can't watch it) Watch the scroll animation in a normal browser (the in-app one has reduce motion on) and fix anything
       that jumps or overlaps.
-- [ ] **C** Phone, tablet and desktop pass in both languages: nothing overlaps, nothing scrolls sideways,
+- [x] **C** Phone, tablet and desktop pass in both languages: nothing overlaps, nothing scrolls sideways,
       Call is on the first screen.
 - [ ] **C** Speed and accessibility check (Lighthouse or equivalent): fix anything below 90.
 - [ ] **J** Open it on your own phone and tap Call, Directions and the language switch.
@@ -34,6 +34,11 @@ Who: **C** = Claude does it, **J** = Jeremiah does it.
 - [ ] **C** One-page leave-behind (EN/ES): what he gets, the $1,500 Launch Site and $99/month Care Plan, next steps.
 - [ ] **C** List of questions to ask him in person: Saturday hours, A/C and diagnostics, the guarantee, permission
       for the photos and the AI cover.
+
+## Notes
+- Rating now cited from Google (5.0, 1,215 reviews on Google Maps, 30 Nov 2026), shown as "more than 1,200".
+- Google's listing also shows Saturday 7:00–11:30 AM, matching the owner's sign (Birdeye says 8–12).
+- The form posts to Netlify Forms; on the local test server it shows the honest "didn't send, please call" message.
 
 ## E. After he says yes (not before presenting)
 Intake → deposit → domain in his name → real photos → confirmed facts → launch switch in `build.py` →
