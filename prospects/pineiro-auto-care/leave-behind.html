@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Página web para Piñeiro Auto Care</title>
+<style>
+  @page { size: letter; margin: 0.5in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f5f7; color: #0d1b3d; font: 15px/1.5 "Helvetica Neue", Arial, sans-serif; }
+  .sheet { max-width: 7.5in; margin: 24px auto; background: #fff; padding: 0.45in 0.5in; border-radius: 10px; }
+  .sheet + .sheet { page-break-before: always; }
+  .band { height: 12px; margin: -0.45in -0.5in 0.35in; border-radius: 10px 10px 0 0;
+          background: repeating-conic-gradient(#0d1b3d 0 25%, #fff 0 50%) 0 0 / 12px 12px; }
+  h1 { margin: 0; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; }
+  h1 span { color: #e3262f; }
+  .lead { margin: 10px 0 22px; font-size: 16px; color: #3b4660; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: #e3262f; margin: 20px 0 8px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 4px 0; }
+  .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+  .box { border: 2px solid #0d1b3d; border-radius: 10px; padding: 14px 16px; }
+  .box.red { border-color: #e3262f; }
+  .amount { font-size: 28px; font-weight: 700; }
+  .amount small { font-size: 14px; font-weight: 400; color: #3b4660; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; padding-left: 30px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%;
+                      background: #e3262f; color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+  .foot { margin-top: 22px; padding-top: 12px; border-top: 1px solid #c9ced8; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  @media print { body { background: #fff; } .sheet { margin: 0; padding: 0; border-radius: 0; } .band { margin: 0 0 0.3in; border-radius: 0; } }
+  @media (max-width: 600px) { .prices { grid-template-columns: 1fr; } .sheet { padding: 24px 18px; } .band { margin: -24px -18px 20px; } }
+</style>
+</head>
+<body>
+<section class="sheet" lang="es">
+  <div class="band"></div>
+  <h1>Una página web para <span>Piñeiro Auto Care</span></h1>
+  <p class="lead">Hoy, cuando un cliente toca "Sitio web" en su perfil de Google, le sale un error. Con más de 1,200 reseñas
+  de 5.0, ese botón debería traerle llamadas.</p>
+
+  <h2>Lo que incluye</h2>
+  <ul>
+    <li>Página en <b>español y en inglés</b>, con sus colores, su letrero y fotos de su taller.</li>
+    <li>Botón para <b>llamar</b> arriba de todo, y <b>cómo llegar</b> con Google Maps.</li>
+    <li>Horario que dice "abierto ahora" o "cerrado", y un formulario para que el cliente pida que lo llamen.</li>
+    <li>Sus servicios, sus reseñas y "desde 2007". Nada inventado: solo lo que usted aprueba.</li>
+    <li>Lista para Google: sale como taller mecánico en Hialeah, con su dirección y horario.</li>
+    <li>Dominio a su nombre (usted es el dueño), certificado de seguridad y hospedaje configurado.</li>
+  </ul>
+
+  <h2>Precio</h2>
+  <div class="prices">
+    <div class="box red"><div class="amount">$1,500 <small>una vez</small></div>
+      La página completa. 50% para empezar y 50% el día que sale en vivo.</div>
+    <div class="box"><div class="amount">$99 <small>al mes, opcional</small></div>
+      Hospedaje, hasta 3 cambios al mes (horario, fotos, especiales) y revisión mensual de que todo funciona. Mínimo 3 meses.</div>
+  </div>
+
+  <h2>Cómo seguimos</h2>
+  <ol class="steps">
+    <li>Usted aprueba la muestra y nos dice qué cambiar.</li>
+    <li>Confirmamos horario, servicios y fotos, y el dominio.</li>
+    <li>La página sale en vivo y cambiamos el enlace en su perfil de Google.</li>
+  </ol>
+
+  <div class="foot"><span><b>[Tu nombre]</b> · [tu número]</span><span>Muestra: [enlace]</span></div>
+</section>
+
+<section class="sheet" lang="en">
+  <div class="band"></div>
+  <h1>A website for <span>Piñeiro Auto Care</span></h1>
+  <p class="lead">Right now, when a customer taps "Website" on your Google listing, they get an error. With more than
+  1,200 five-star reviews, that button should be bringing you calls.</p>
+
+  <h2>What's included</h2>
+  <ul>
+    <li>A site in <b>Spanish and English</b>, in your colors, with your sign and photos of your shop.</li>
+    <li>A <b>call</b> button at the very top, and <b>directions</b> through Google Maps.</li>
+    <li>Hours that show "open now" or "closed", and a form where customers ask for a call back.</li>
+    <li>Your services, your reviews and "since 2007". Nothing made up: only what you approve.</li>
+    <li>Set up for Google: shows as an auto repair shop in Hialeah, with your address and hours.</li>
+    <li>Domain in your name (you own it), security certificate and hosting set up.</li>
+  </ul>
+
+  <h2>Price</h2>
+  <div class="prices">
+    <div class="box red"><div class="amount">$1,500 <small>one time</small></div>
+      The full site. 50% to start and 50% the day it goes live.</div>
+    <div class="box"><div class="amount">$99 <small>a month, optional</small></div>
+      Hosting, up to 3 changes a month (hours, photos, specials) and a monthly check that everything works. 3-month minimum.</div>
+  </div>
+
+  <h2>Next steps</h2>
+  <ol class="steps">
+    <li>You approve the sample and tell us what to change.</li>
+    <li>We confirm hours, services, photos and the domain.</li>
+    <li>The site goes live and we update the link on your Google profile.</li>
+  </ol>
+
+  <div class="foot"><span><b>[Your name]</b> · [your number]</span><span>Sample: [link]</span></div>
+</section>
+</body>
+</html>

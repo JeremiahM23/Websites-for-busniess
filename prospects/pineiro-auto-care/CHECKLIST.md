@@ -32,12 +32,14 @@ Who: **C** = Claude does it, **J** = Jeremiah does it.
 - [ ] **J** Netlify account (free) so the demo can live at a private link like `pineiro-demo.netlify.app`
       (still marked noindex). Showing it from a link on your phone beats a laptop.
 - [ ] **C** Deploy the demo to that private link once the account exists.
-- [ ] **C** Update the outreach script with what we now know (since 2007, American and Asian cars, their sign's words).
-- [ ] **C** One-page leave-behind (EN/ES): what he gets, the $1,500 Launch Site and $99/month Care Plan, next steps.
-- [ ] **C** List of questions to ask him in person: Saturday hours, A/C and diagnostics, the guarantee, permission
+- [x] **C** (`prospects/outreach-2026-11-30.md`, with a 2-minute show-it-on-your-phone order) Update the outreach script with what we now know (since 2007, American and Asian cars, their sign's words).
+- [x] **C** (`leave-behind.html`: Spanish front, English back; open it and print, or show it on your phone; fill in your name, number and the demo link) One-page leave-behind (EN/ES): what he gets, the $1,500 Launch Site and $99/month Care Plan, next steps.
+- [x] **C** (`visit-questions.md`, 10 questions in Spanish and English) List of questions to ask him in person: Saturday hours, A/C and diagnostics, the guarantee, permission
       for the photos and the AI cover.
 
 ## Notes
+- The leave-behind includes English + Spanish in the $1,500. `docs/service-plan.md` still lists multi-language as
+  "not included": update the plan if bilingual is now standard for this area.
 - Rating now cited from Google (5.0, 1,215 reviews on Google Maps, 30 Nov 2026), shown as "more than 1,200".
 - Google's listing also shows Saturday 7:00–11:30 AM, matching the owner's sign (Birdeye says 8–12).
 - The form posts to Netlify Forms; on the local test server it shows the honest "didn't send, please call" message.
