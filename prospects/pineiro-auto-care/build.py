@@ -23,83 +23,84 @@ FAVICON = "data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2
 T = {
   "en": dict(
     lang="en", root="", other="es/", other_lang="es", other_label="Español",
-    title="Pineiro Auto Care — Auto repair shop in Hialeah, FL",
-    desc="Oil changes, brakes, laser alignment and new tires at 3623 E 4th Ave, Hialeah. Rated 5.0 from 1,280 reviews. Call (305) 456-6807 or drive in Monday to Saturday.",
+    title="Piñeiro Auto Care — Auto repair shop in Hialeah, FL",
+    desc="Fast service on American and Asian cars since 2007: oil changes, brakes, laser alignment and new tires at 3623 E 4th Ave, Hialeah. Rated 5.0 from 1,280 reviews. Call (305) 456-6807.",
     nav=[("#services", "Services"), ("#visit", "How it works"), ("#contact", "Hours")],
     menu_links=[("#services", "Services"), ("#visit", "How a visit goes"), ("#call", "Call"), ("#contact", "Hours and address")],
     menu="Menu", close="Close menu", call="Call the shop", sample="Sample site",
     h1=["Auto repair", "shop in", "Hialeah"],
-    tag="Call or drive in,<br>Monday to Saturday", tag2="3623 E 4th Ave, Hialeah, FL 33013.",
-    note="Oil changes, brakes, laser alignment and new tires. Rated 5.0 out of 5 from 1,280 customer reviews on Birdeye.",
-    hero_alt="A mechanic walks past a car raised on a lift in a sunlit repair bay",
-    st=["Oil, brakes,", "alignment", "and tires."], st_tag="One shop, one phone number.",
+    tag="Call or drive in,<br>Monday to Saturday", tag2="3623 E 4th Ave, Hialeah. Since 2007.",
+    note="Fast service on American and Asian cars: oil changes, brakes, laser alignment and new tires. Rated 5.0 out of 5 from 1,280 reviews on Birdeye.",
+    hero_alt="The Piñeiro Auto Care shopfront on East 4th Avenue, with its red sign over open bays",
+    st=["Oil, brakes,", "alignment", "and tires."], st_tag="Fast service. American and Asian cars only.",
     sides=[("Under the hood", "Oil changes. Tell us the year and model when you call, so the right oil is ready."),
            ("At the wheels", "Brakes, laser alignment and new tires, fitted in the bay.")],
     more="See the four services",
     sv_title=["What we fix", "in the bay"],
-    sv_lead="Four jobs, one shop on East 4th Avenue and one number to call for a price.",
-    rows=[("Oil changes", "f196345761", "Tell us the year and model when you call, so the right oil is ready when you pull in.", "A hand pulls the oil dipstick from an open engine bay"),
+    sv_lead="Four jobs on American and Asian cars, in the bays on East 4th Avenue since 2007. Call for a price.",
+    rows=[("Oil changes", "owner/lifts.jpg", "Tell us the year and model when you call, so the right oil is ready when you pull in.", "Blue two-post lifts in the Piñeiro Auto Care bays, against red and blue walls"),
           ("Brakes", "f198617437", "Squealing, grinding or a soft pedal: bring the car in and we check the pads and rotors.", "Gloved hands working on a wheel hub and brake parts"),
-          ("Alignment", "f194512646", "Laser alignment for a car that pulls to one side or wears its tires on one edge.", "A mechanic in gloves working on a car's suspension from below"),
+          ("Alignment", "owner/alignment-machine.jpg", "Laser alignment for a car that pulls to one side or wears its tires on one edge.", "The shop's Hunter alignment machine in front of the red and blue wall"),
           ("Tires", "f148154690", "Ask which sizes we can get for your car, and we fit them in the bay.", "A tire shop with racks of tires and a car on the lift")],
     vi_title=["How a visit", "goes"], vi_lead="Three steps, from the call to the drive home.",
     steps=[("You call", f"Call {PHONE}. Tell us the year, the model and what the car is doing, and ask for a price."),
-           ("You drive in", "Bring the car to 3623 E 4th Ave in Hialeah, Monday to Friday 8 am to 5 pm or Saturday 8 am to noon."),
+           ("You drive in", "Bring the car to 3623 E 4th Ave in Hialeah, Monday to Friday 8 am to 5 pm or Saturday 7 to 11:30 am."),
            ("We get to work", "Oil, brakes, alignment or tires, done in the bay on East 4th Avenue.")],
     em_title="Brakes squealing, car pulling, or an oil change due? Call the shop.", em_tag="Monday to Saturday",
-    em_p="Pineiro Auto Care is rated 5.0 out of 5 from 1,280 customer reviews on Birdeye.",
+    em_p="Piñeiro Auto Care is rated 5.0 out of 5 from 1,280 customer reviews on Birdeye.",
     tips=["Have the year and model of the car ready.", "Tell us what the car is doing: the noise, the pull, the warning light.", "Ask for the price before you drive in."],
-    em_alt="A blue two-post car lift beside a silver car in a repair bay",
+    em_alt="The red alignment rack in the shop, under a Jeep sign",
     ct_title=["Tell us what", "the car is", "doing"], ct_tag="Call or drive in,<br>Monday to Saturday",
-    ct_hours="Mon to Fri 8 am to 5 pm, Sat 8 am to noon, Sun closed.", directions="Get directions",
-    ct_p="3623 E 4th Ave, Hialeah, FL 33013.", ct_alt="An old car with its hood up in a lamp-lit workshop, beside an engine on a hoist",
-    ft_lead="Pineiro Auto Care. Auto repair on East 4th Avenue in Hialeah, Florida.",
+    ct_hours="Mon to Fri 8 am to 5 pm, Sat 7 to 11:30 am, Sun closed.", directions="Get directions",
+    ct_p="3623 E 4th Ave, Hialeah, FL 33013.", ct_alt="The Piñeiro Auto Care bays lit up at night",
+    ft_lead="Piñeiro Auto Care. Fast service for American and Asian cars on East 4th Avenue in Hialeah, Florida, since 2007.",
     ft_links=[("#services", "Services"), ("#visit", "How a visit goes"), ("#call", "Call"), ("#contact", "Hours and address")],
-    ft_note="Sample site prepared for Pineiro Auto Care, not the official website. Photos: stand-ins from Wikimedia Commons",
+    ft_note="Sample site prepared for Piñeiro Auto Care, not the official website. Photos: the shop's own Google photos and two stand-ins",
     credits="credits",
   ),
   "es": dict(
     lang="es", root="../", other="../", other_lang="en", other_label="English",
-    title="Pineiro Auto Care — Taller mecánico en Hialeah, FL",
-    desc="Cambio de aceite, frenos, alineamiento láser y gomas nuevas en 3623 E 4th Ave, Hialeah. 5.0 de 1,280 reseñas. Llame al (305) 456-6807 o venga de lunes a sábado.",
+    title="Piñeiro Auto Care — Taller mecánico en Hialeah, FL",
+    desc="Servicio rápido para autos americanos y asiáticos desde 2007: cambio de aceite, frenos, alineamiento láser y gomas nuevas en 3623 E 4th Ave, Hialeah. 5.0 de 1,280 reseñas. Llame al (305) 456-6807.",
     nav=[("#services", "Servicios"), ("#visit", "Cómo funciona"), ("#contact", "Horario")],
     menu_links=[("#services", "Servicios"), ("#visit", "Cómo es la visita"), ("#call", "Llamar"), ("#contact", "Horario y dirección")],
     menu="Menú", close="Cerrar menú", call="Llamar al taller", sample="Sitio de muestra",
     h1=["Taller", "mecánico en", "Hialeah"],
-    tag="Llame o venga,<br>de lunes a sábado", tag2="3623 E 4th Ave, Hialeah, FL 33013.",
-    note="Cambio de aceite, frenos, alineamiento láser y gomas nuevas. Calificación de 5.0 de 5 en 1,280 reseñas de clientes en Birdeye.",
-    hero_alt="Un mecánico camina junto a un carro subido en el elevador, en un taller con luz de sol",
-    st=["Aceite, frenos,", "alineamiento", "y gomas."], st_tag="Un taller, un número de teléfono.",
+    tag="Llame o venga,<br>de lunes a sábado", tag2="3623 E 4th Ave, Hialeah. Desde 2007.",
+    note="Servicio rápido. Solo autos americanos y asiáticos: cambio de aceite, frenos, alineamiento láser y gomas nuevas. 5.0 de 5 en 1,280 reseñas en Birdeye.",
+    hero_alt="La fachada de Piñeiro Auto Care en la East 4th Avenue, con su letrero rojo sobre los bays abiertos",
+    st=["Aceite, frenos,", "alineamiento", "y gomas."], st_tag="Servicio rápido. Solo autos americanos y asiáticos.",
     sides=[("Bajo el capó", "Cambio de aceite. Díganos el año y modelo cuando llame, para tener listo el aceite correcto."),
            ("En las ruedas", "Frenos, alineamiento láser y gomas nuevas, montados en el taller.")],
     more="Ver los cuatro servicios",
     sv_title=["Lo que", "arreglamos"],
-    sv_lead="Cuatro trabajos, un taller en la East 4th Avenue y un número para pedir el precio.",
-    rows=[("Aceite", "f196345761", "Díganos el año y modelo cuando llame, para tener listo el aceite correcto cuando llegue.", "Una mano saca la varilla del aceite de un motor abierto"),
+    sv_lead="Cuatro trabajos en autos americanos y asiáticos, en el taller de la East 4th Avenue desde 2007. Llame para el precio.",
+    rows=[("Aceite", "owner/lifts.jpg", "Díganos el año y modelo cuando llame, para tener listo el aceite correcto cuando llegue.", "Elevadores azules de dos columnas en el taller Piñeiro Auto Care, con paredes rojas y azules"),
           ("Frenos", "f198617437", "Si chillan, rechinan o el pedal está blando, traiga el carro y revisamos las pastillas y los discos.", "Manos con guantes trabajando en el buje y las piezas del freno"),
-          ("Alineamiento", "f194512646", "Alineamiento láser para el carro que se va hacia un lado o gasta las gomas por un solo borde.", "Un mecánico con guantes trabaja en la suspensión de un carro desde abajo"),
+          ("Alineamiento", "owner/alignment-machine.jpg", "Alineamiento láser para el carro que se va hacia un lado o gasta las gomas por un solo borde.", "La máquina de alineamiento Hunter del taller frente a la pared roja y azul"),
           ("Gomas", "f148154690", "Pregunte qué medidas conseguimos para su carro, y se las montamos en el taller.", "Una gomera con estantes de gomas y un carro en el elevador")],
     vi_title=["Cómo es", "la visita"], vi_lead="Tres pasos, desde la llamada hasta que se va manejando.",
     steps=[("Usted llama", f"Llame al {PHONE}. Díganos el año, el modelo y qué le pasa al carro, y pida el precio."),
-           ("Usted viene", "Traiga el carro a 3623 E 4th Ave en Hialeah, de lunes a viernes de 8 am a 5 pm o el sábado de 8 am a 12 pm."),
+           ("Usted viene", "Traiga el carro a 3623 E 4th Ave en Hialeah, de lunes a viernes de 8 am a 5 pm o el sábado de 7 a 11:30 am."),
            ("Nos ponemos a trabajar", "Aceite, frenos, alineamiento o gomas, hecho en el taller de la East 4th Avenue.")],
     em_title="¿Frenos que chillan, un carro que se va de lado o toca el cambio de aceite? Llame al taller.", em_tag="De lunes a sábado",
-    em_p="Pineiro Auto Care tiene una calificación de 5.0 de 5 en 1,280 reseñas de clientes en Birdeye.",
+    em_p="Piñeiro Auto Care tiene una calificación de 5.0 de 5 en 1,280 reseñas de clientes en Birdeye.",
     tips=["Tenga a mano el año y el modelo del carro.", "Cuéntenos qué hace el carro: el ruido, si se va de lado, la luz del tablero.", "Pida el precio antes de venir."],
-    em_alt="Un elevador azul de dos columnas junto a un carro plateado en el taller",
+    em_alt="La rampa roja de alineamiento del taller, bajo un letrero de Jeep",
     ct_title=["Cuéntenos", "qué le pasa", "al carro"], ct_tag="Llame o venga,<br>de lunes a sábado",
-    ct_hours="Lun a vie 8 am a 5 pm, sáb 8 am a 12 pm, dom cerrado.", directions="Cómo llegar",
-    ct_p="3623 E 4th Ave, Hialeah, FL 33013.", ct_alt="Un carro antiguo con el capó abierto en un taller iluminado, junto a un motor en una grúa",
-    ft_lead="Pineiro Auto Care. Taller mecánico en la East 4th Avenue de Hialeah, Florida.",
+    ct_hours="Lun a vie 8 am a 5 pm, sáb 7 a 11:30 am, dom cerrado.", directions="Cómo llegar",
+    ct_p="3623 E 4th Ave, Hialeah, FL 33013.", ct_alt="Los bays de Piñeiro Auto Care iluminados de noche",
+    ft_lead="Piñeiro Auto Care. Servicio rápido para autos americanos y asiáticos en la East 4th Avenue de Hialeah, Florida, desde 2007.",
     ft_links=[("#services", "Servicios"), ("#visit", "Cómo es la visita"), ("#call", "Llamar"), ("#contact", "Horario y dirección")],
-    ft_note="Sitio de muestra preparado para Pineiro Auto Care, no es el sitio oficial. Fotos: de Wikimedia Commons, provisionales",
+    ft_note="Sitio de muestra preparado para Piñeiro Auto Care, no es el sitio oficial. Fotos: las del taller en Google y dos provisionales",
     credits="créditos",
   ),
 }
 
 
 def img(r, pid, alt, extra='loading="lazy"', w=1600, h=1067):
-    return f'<img src="{r}assets/img/photo-{pid}-960.jpg" width="{w}" height="{h}" alt="{alt}" {extra}>'
+    src = f"{r}assets/img/{pid}" if "/" in pid else f"{r}assets/img/photo-{pid}-960.jpg"
+    return f'<img src="{src}" width="{w}" height="{h}" alt="{alt}" {extra}>'
 
 
 def replace_block(html, start_pat, end_tag, new):
@@ -132,7 +133,7 @@ def page(t):
     menu_links += f'<li><a class="m-text-2" href="{t["other"]}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other_label"]}</a></li>'
     h = replace_block(h, r'<header id="navigation"', "</header>", f'''<header id="navigation" data-8b-section="navigation">
   <nav class="nav__bar" aria-label="{t['nav'][0][1]}">
-    <a class="m-btn-3 nav__brand" href="#opening"><span>Pineiro Auto Care</span></a>
+    <a class="m-btn-3 nav__brand" href="#opening"><span>Piñeiro Auto Care</span></a>
     <ul class="nav__group">{nav_links}</ul>
     <a class="m-btn-3 nav__phone" href="{TEL}"><span>{PHONE}</span></a>
     <a class="m-btn-2 nav__book" href="{TEL}"><span>{t['call']}</span></a>
@@ -140,7 +141,7 @@ def page(t):
   </nav>
   <div class="nav__overlay" id="menu" hidden>
     <div class="nav__overlay-top">
-      <a class="m-btn-3 nav__brand" href="#opening"><span>Pineiro Auto Care</span></a>
+      <a class="m-btn-3 nav__brand" href="#opening"><span>Piñeiro Auto Care</span></a>
       <button class="m-icon-btn nav__close" type="button" aria-label="{t['close']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <ul class="nav__overlay-links" data-8b-items=":scope > li">{menu_links}</ul>
@@ -159,7 +160,7 @@ def page(t):
     <div class="op__spacer" aria-hidden="true"></div>
     <div class="op__frame">
       <div class="op__band">
-        <div class="op__drift">{img(r, "f201752795", t['hero_alt'], 'fetchpriority="high"', 1600, 900).replace('<img ', '<img class="op__img" ')}</div>
+        <div class="op__drift">{img(r, "owner/shop-day.jpg", t['hero_alt'], 'fetchpriority="high" style="object-position: 50% 16%"', 1600, 1200).replace('<img ', '<img class="op__img" ')}</div>
         <div class="op__shade" aria-hidden="true"></div>
       </div>
     </div>
@@ -231,13 +232,13 @@ def page(t):
   <div class="em__foot">
     <p class="m-text-6">{t['em_p']}</p>
     <ol class="em__tips" data-8b-items=":scope > li">{tips}</ol>
-    <figure class="em__pic m-band">{img(r, "f186889537", t['em_alt'], 'loading="lazy"', 1600, 1067)}</figure>
+    <figure class="em__pic m-band">{img(r, "owner/alignment-rack.jpg", t['em_alt'], 'loading="lazy"', 1200, 1600)}</figure>
   </div>
 </section>''')
 
     ct_title = "".join(f'<span class="ct__l{i+1}" style="--len:{len(x)}">{x}</span>' for i, x in enumerate(t["ct_title"]))
     h = replace_block(h, r'<section id="contact"', "</section>", f'''<section id="contact" class="l-clip" data-8b-section="contact" aria-labelledby="contact-title">
-  <div class="ct__frame"><figure class="ct__band m-band">{img(r, "f113443523", t['ct_alt'], 'loading="lazy"', 1600, 900)}</figure></div>
+  <div class="ct__frame"><figure class="ct__band m-band">{img(r, "owner/shop-night.jpg", t['ct_alt'], 'loading="lazy" style="object-position: 50% 42%"', 1600, 1599)}</figure></div>
   <div class="ct__type">
     <h2 class="ct__title m-text-2" id="contact-title">{ct_title}</h2>
     <div class="ct__tag"><p class="m-text-3">{t['ct_tag']}</p><p class="m-text-4">{t['ct_hours']}</p></div>
@@ -263,9 +264,9 @@ def page(t):
     </address>
   </div>
   <div class="ft__rule" data-8b-motion="leader" aria-hidden="true" data-8b-enter="92%"></div>
-  <p class="ft__mark m-text-2" aria-label="Pineiro"><span style="--len:7">Pineiro</span></p>
+  <p class="ft__mark m-text-2" aria-label="Piñeiro"><span style="--len:7">Piñeiro</span></p>
   <div class="ft__base m-text-4">
-    <span>© 2026 Pineiro Auto Care · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></span>
+    <span>© 2026 Piñeiro Auto Care · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></span>
     <span>{t['ft_note']} (<a href="{r}credits.html" style="color:inherit">{t['credits']}</a>)</span>
     <a class="m-link" href="{TEL}">{t['call']}</a>
   </div>

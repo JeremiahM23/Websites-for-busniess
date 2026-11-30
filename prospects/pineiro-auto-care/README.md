@@ -13,11 +13,15 @@ Status: **prospect, not a client.** Demo site built 2026-11-30 for the pitch. No
 |---|---|---|
 | Phone | (305) 456-6807 | Birdeye structured data |
 | Address | 3623 E 4th Ave, Hialeah, FL 33013 | Birdeye |
-| Hours | Mon–Fri 8–5, Sat 8–12, Sun closed | Birdeye (another directory says Sat 7–11:30; confirm) |
+| Hours | Mon–Fri 8–5, Sat 7–11:30, Sun closed | Owner's own sign on Google (posted ~2024); Birdeye says Sat 8–12; confirm |
+| Since | 2007 | Owner's sign on Google: "Desde 2007" |
+| Cars | American and Asian only | Owner's sign: "Solo autos americanos y asiáticos" |
+| Tagline | Servicio rápido; calidad, garantía y precios bajos | Owner's sign and business card on Google |
+| Name | Piñeiro (with ñ) on signs; "Pineiro" on listings | Owner's signs and photos |
 | Services | Oil changes, brakes, laser alignment, new tires | Their own listing description on Birdeye |
 | Rating | 5.0 · 1,280 reviews | Birdeye |
 
-Not used (unconfirmed): "since 2007", AC repair specialty (mentioned by one reviewer), owner name, prices.
+Not used (unconfirmed): AC repair specialty (mentioned by one reviewer), owner name, prices, the photo of a man the owner posted (not identified).
 
 ## Demo (v4, 2026-11-30: built on the 8B "Ferrule" template)
 `demo/index.html` (English) and `demo/es/index.html` (Spanish) are written by `build.py` from
@@ -50,6 +54,12 @@ Then open http://localhost:8000 (Español at /es/).
   inside the first screen on both. The in-app browser runs with reduce motion on, so the scroll scenes were seen in
   their still versions only; open it in a normal browser to see the motion.
 - Not checked: tapping Call on a real phone; Firefox (the template's scroll scenes are off there by design).
+
+### Photos
+Five of the shop's own photos, posted by the business on its Google profile ("By owner"), are in
+`demo/assets/img/owner/` (sources in `owner-sources.txt`): shopfront by day (hero) and night (contact), lifts (oil
+changes), Hunter alignment machine (alignment), alignment rack (call section). Used in the private demo only; ask the
+owner to approve them, or send originals, before launch. Brakes and tires still use stand-ins.
 
 ### Stand-in photos (replace before launch)
 Wikimedia Commons, credited in `demo/credits.html`: hero (mechanic beside a car on a lift), oil (dipstick),
