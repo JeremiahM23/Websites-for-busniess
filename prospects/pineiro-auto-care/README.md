@@ -19,13 +19,14 @@ Status: **prospect, not a client.** Demo site built 2026-11-30 for the pitch. No
 
 Not used (unconfirmed): "since 2007", AC repair specialty (mentioned by one reviewer), owner name, prices.
 
-## Demo (rebuilt 2026-11-30 with design-taste-frontend)
-`demo/index.html` (English) and `demo/es/index.html` (Spanish, written by hand from the English page).
-Built with the skill's full run: kit copied to `demo/assets` (trimmed to what the page uses), gate armed, parts dealt.
-- Kind: service. Deal: hero split, nav-split, close-type, footer-dark, rhythm surface-pairs, buttons block, mark stack.
-- Palette flour-terracotta (warm off-white, brick-red accent), type Manrope. Moment: word-highlight on the reviews line.
-- Sections: hero, services (peek-list: the photo changes with the row), reviews statement, visit (address, hours, map), close and footer.
-- Main action everywhere: Call (305) 456-6807 (`tel:+13054566807`); phone call bar on mobile.
+## Demo (redesigned 2026-11-30: the painted shop sign)
+`demo/index.html` (English) and `demo/es/index.html` (Spanish), both written by `build.py` from one template:
+edit copy or facts there, then run `python3 prospects/pineiro-auto-care/build.py`. Design direction and which skill did
+what: `design-brief.md`.
+
+The look is a Hialeah hand-painted storefront sign (rótulo): chrome-yellow sign field, fire-engine red and deep blue
+paint with drop shades, Bungee sign lettering, a script line, a blue service board with English/Spanish pairs, a red
+hours "door sign", and the phone number painted as the biggest thing on the page. GSAP brush-paints the sign words in.
 
 View locally:
 ```bash
@@ -37,22 +38,19 @@ python3 -m http.server 8000
 Then open http://localhost:8000 (Español at /es/).
 
 ### Verified 2026-11-30
-- copy-lint: 0 FAIL, 0 WARN (EN and ES).
-- Layout checker at 1440, 1024, 820, 768, 390: no findings (EN); ES at 1440, 768, 390: no findings.
-- Gate: PASS with 4 waivers in `.taste-skill/waivers.json` (git-ignored): real ZIP and phone (agency override), visit row
-  height (design preference), one contrast hit that is the phone call bar over a link mid-scroll.
-- Browser: both pages load with no console errors and no missing files after trimming the kit.
-- Not checked: tapping Call on a real phone.
+- copy-lint (design-taste-frontend): 0 FAIL, 0 WARN on both pages.
+- Browser at 1440x900 and 375x812, EN and ES: no sideways scroll, no missing files, no console errors; phone call bar
+  appears after the hero and hides at the closing number; every tap target 44px or more.
+- Not checked: tapping Call on a real phone; the impeccable finish review (its launcher downloads a binary, not run).
 
 ### Stand-in photos (replace before launch)
-All from Wikimedia Commons (credits in `demo/credits.html`), none of Pineiro's shop: hero (mechanic beside a car on a lift),
-oil (dipstick), brakes (hands on a hub; a brake disc in the menu), alignment (suspension work), tires (a tire shop),
-visit (a two-post lift). Shot list for the owner: shopfront from the street, the bays from the door, a car on the lift,
-the alignment machine, hands on a brake job, the tire rack, the team (only with permission).
+Wikimedia Commons, credited in `demo/credits.html`: hero (mechanic beside a car on a lift), oil (dipstick),
+brakes (hands on a hub), alignment (suspension work), tires (a tire shop). Shot list for the owner: shopfront and
+its sign from the street, the bays from the door, a car on the lift, the alignment machine, hands on a brake job,
+the tire rack, the team (with permission).
 
 ### Copy to confirm with the owner
-Service lines are general descriptions of each job (oil ready when you arrive, pads and rotors checked, alignment for a car that
-pulls, tires fitted in the bay). Confirm each, plus Saturday hours, before showing.
+Service lines describe each job in general terms; confirm them, plus Saturday hours, before showing.
 
 ## Before it could go live (only if they sign)
 - Owner confirms every fact above, hours especially; approves services wording.
