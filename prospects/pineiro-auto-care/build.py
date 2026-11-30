@@ -31,7 +31,7 @@ T = {
     h1=["Auto repair", "shop in", "Hialeah"],
     tag="Call or drive in,<br>Monday to Saturday", tag2="3623 E 4th Ave, Hialeah. Since 2007.",
     note="Fast service on American and Asian cars: oil changes, brakes, laser alignment and new tires. Rated 5.0 out of 5 from 1,280 reviews on Birdeye.",
-    hero_alt="The Piñeiro Auto Care shopfront on East 4th Avenue, with its red sign over open bays",
+    hero_alt="The Piñeiro Auto Care sign over the open bays at night, lifts lit up against red and blue walls",
     st=["Oil, brakes,", "alignment", "and tires."], st_tag="Fast service. American and Asian cars only.",
     sides=[("Under the hood", "Oil changes. Tell us the year and model when you call, so the right oil is ready."),
            ("At the wheels", "Brakes, laser alignment and new tires, fitted in the bay.")],
@@ -52,7 +52,7 @@ T = {
     em_alt="The red alignment rack in the shop, under a Jeep sign",
     ct_title=["Tell us what", "the car is", "doing"], ct_tag="Call or drive in,<br>Monday to Saturday",
     ct_hours="Mon to Fri 8 am to 5 pm, Sat 7 to 11:30 am, Sun closed.", directions="Get directions",
-    ct_p="3623 E 4th Ave, Hialeah, FL 33013.", ct_alt="The Piñeiro Auto Care bays lit up at night",
+    ct_p="3623 E 4th Ave, Hialeah, FL 33013.", ct_alt="The Piñeiro Auto Care shopfront on East 4th Avenue by day",
     ft_lead="Piñeiro Auto Care. Fast service for American and Asian cars on East 4th Avenue in Hialeah, Florida, since 2007.",
     ft_links=[("#services", "Services"), ("#visit", "How a visit goes"), ("#call", "Call"), ("#contact", "Hours and address")],
     ft_note="Sample site prepared for Piñeiro Auto Care, not the official website. Photos: the shop's own Google photos and two stand-ins",
@@ -68,7 +68,7 @@ T = {
     h1=["Taller", "mecánico en", "Hialeah"],
     tag="Llame o venga,<br>de lunes a sábado", tag2="3623 E 4th Ave, Hialeah. Desde 2007.",
     note="Servicio rápido. Solo autos americanos y asiáticos: cambio de aceite, frenos, alineamiento láser y gomas nuevas. 5.0 de 5 en 1,280 reseñas en Birdeye.",
-    hero_alt="La fachada de Piñeiro Auto Care en la East 4th Avenue, con su letrero rojo sobre los bays abiertos",
+    hero_alt="El letrero de Piñeiro Auto Care sobre los bays abiertos de noche, con los elevadores iluminados",
     st=["Aceite, frenos,", "alineamiento", "y gomas."], st_tag="Servicio rápido. Solo autos americanos y asiáticos.",
     sides=[("Bajo el capó", "Cambio de aceite. Díganos el año y modelo cuando llame, para tener listo el aceite correcto."),
            ("En las ruedas", "Frenos, alineamiento láser y gomas nuevas, montados en el taller.")],
@@ -89,7 +89,7 @@ T = {
     em_alt="La rampa roja de alineamiento del taller, bajo un letrero de Jeep",
     ct_title=["Cuéntenos", "qué le pasa", "al carro"], ct_tag="Llame o venga,<br>de lunes a sábado",
     ct_hours="Lun a vie 8 am a 5 pm, sáb 7 a 11:30 am, dom cerrado.", directions="Cómo llegar",
-    ct_p="3623 E 4th Ave, Hialeah, FL 33013.", ct_alt="Los bays de Piñeiro Auto Care iluminados de noche",
+    ct_p="3623 E 4th Ave, Hialeah, FL 33013.", ct_alt="La fachada de Piñeiro Auto Care en la East 4th Avenue de día",
     ft_lead="Piñeiro Auto Care. Servicio rápido para autos americanos y asiáticos en la East 4th Avenue de Hialeah, Florida, desde 2007.",
     ft_links=[("#services", "Servicios"), ("#visit", "Cómo es la visita"), ("#call", "Llamar"), ("#contact", "Horario y dirección")],
     ft_note="Sitio de muestra preparado para Piñeiro Auto Care, no es el sitio oficial. Fotos: las del taller en Google y dos provisionales",
@@ -160,7 +160,7 @@ def page(t):
     <div class="op__spacer" aria-hidden="true"></div>
     <div class="op__frame">
       <div class="op__band">
-        <div class="op__drift">{img(r, "owner/shop-day.jpg", t['hero_alt'], 'fetchpriority="high" style="object-position: 50% 16%"', 1600, 1200).replace('<img ', '<img class="op__img" ')}</div>
+        <div class="op__drift">{img(r, "owner/shop-night.jpg", t['hero_alt'], 'fetchpriority="high" style="object-position: 50% 27%"', 1600, 1599).replace('<img ', '<img class="op__img" ')}</div>
         <div class="op__shade" aria-hidden="true"></div>
       </div>
     </div>
@@ -238,7 +238,7 @@ def page(t):
 
     ct_title = "".join(f'<span class="ct__l{i+1}" style="--len:{len(x)}">{x}</span>' for i, x in enumerate(t["ct_title"]))
     h = replace_block(h, r'<section id="contact"', "</section>", f'''<section id="contact" class="l-clip" data-8b-section="contact" aria-labelledby="contact-title">
-  <div class="ct__frame"><figure class="ct__band m-band">{img(r, "owner/shop-night.jpg", t['ct_alt'], 'loading="lazy" style="object-position: 50% 42%"', 1600, 1599)}</figure></div>
+  <div class="ct__frame"><figure class="ct__band m-band">{img(r, "owner/shop-day.jpg", t['ct_alt'], 'loading="lazy" style="object-position: 50% 16%"', 1600, 1200)}</figure></div>
   <div class="ct__type">
     <h2 class="ct__title m-text-2" id="contact-title">{ct_title}</h2>
     <div class="ct__tag"><p class="m-text-3">{t['ct_tag']}</p><p class="m-text-4">{t['ct_hours']}</p></div>
