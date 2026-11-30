@@ -1,8 +1,11 @@
 """Writes demo/index.html (English) and demo/es/index.html (Spanish) from one template.
 
+v3 is built on design-taste-frontend's own page templates: the full-bleed photo hero (hero-photo) and the service
+page with pinned chapters and picture-develops (moments/_demo/in-page-service). The kit lives in demo/assets.
+
 Run from anywhere:  python3 prospects/pineiro-auto-care/build.py
 Facts (phone, address, hours, services, rating) come from README.md's fact table. Change them here only;
-the live open/closed status reads the same hours from HOURS in demo/assets/site.js.
+the live open/closed line reads the same hours from HOURS in demo/assets/site.js.
 """
 from pathlib import Path
 
@@ -16,107 +19,80 @@ T = {
     lang="en", root="", other_href="es/", other_lang="es", other_label="Español",
     title="Pineiro Auto Care: auto repair shop in Hialeah, FL",
     desc="Oil changes, brakes, laser alignment and new tires at 3623 E 4th Ave, Hialeah. Call (305) 456-6807 or drive in Monday to Saturday.",
-    skip="Skip to content", nav_label="Main", nav_services="Services", nav_hours="Hours", nav_reviews="Reviews",
-    call="Call " + PHONE,
-    h1=["Auto repair", 'in <span class="accent">Hialeah.</span>'],
-    lead="Oil changes, brakes, laser alignment and new tires on East 4th Avenue. Call, or drive in Monday to Saturday.",
-    status_default="Mon to Fri 8 am to 5 pm, Sat 8 am to noon",
-    today_label="Today", hours_link="See the week",
-    call_top="Call the shop", hero_alt="A mechanic walks past a car raised on a lift in a sunlit repair bay",
-    directions="Get directions", address_short="3623 E 4th Ave, Hialeah",
-    svc_h=["Four jobs,", "done in the bay."], svc_p="Pick one to see it. Call with your car's year and model and we give you a price.",
+    skip="Skip to content", nav_label="Main", nav_services="Services", nav_hours="Hours",
+    call="Call " + PHONE, directions="Get directions", menu="Menu",
+    h1="Auto repair shop in Hialeah",
+    lead="Oil changes, brakes, laser alignment and new tires at 3623 E 4th Ave. Call with your car's year and model for a price.",
+    hero_alt="A mechanic walks past a car raised on a lift in a sunlit repair bay",
+    facts=[("Reviews", "5.0 from 1,280 on Birdeye"), ("Weekdays", "8 am to 5 pm"), ("Saturday", "8 am to noon"), ("Language", "English y español")],
+    chapters_h="Four jobs we do in the bay",
     rows=[
-      ("oil", "Oil changes", "Cambio de aceite", "Tell us the year and model when you call, so the right oil is ready when you pull in."),
-      ("brakes", "Brakes", "Frenos", "Squealing, grinding or a soft pedal: bring the car in and we check the pads and rotors."),
-      ("align", "Laser alignment", "Alineación láser", "For a car that pulls to one side or wears its tires on one edge."),
-      ("tires", "New tires", "Gomas nuevas", "Ask which sizes we can get for your car, and we fit them in the bay."),
+      ("oil", "Oil changes", "Tell us the year and model when you call, so the right oil is ready when you pull in."),
+      ("brakes", "Brakes", "Squealing, grinding or a soft pedal: bring the car in and we check the pads and rotors."),
+      ("align", "Laser alignment", "For a car that pulls to one side or wears its tires on one edge."),
+      ("tires", "New tires", "Ask which sizes we can get for your car, and we fit them in the bay."),
     ],
     alts=dict(oil="A hand pulls the oil dipstick from an open engine bay", brakes="Gloved hands working on a wheel hub and brake parts",
               align="A mechanic in gloves working on a car's suspension from below", tires="A tire shop with racks of tires and a car on the lift"),
-    tabs_label="Services", panel_call="Call for a price",
-    stars_label="5.0 out of 5 stars",
-    rev_h="1,280 drivers reviewed Pineiro Auto Care on Birdeye.",
-    rev_p="The average is 5.0 out of 5. Call before you come and tell us what the car is doing.",
-    visit_h="Hours and directions",
-    days=["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-    week=[None, "8 am – 5 pm", "8 am – 5 pm", "8 am – 5 pm", "8 am – 5 pm", "8 am – 5 pm", "8 am – noon"], closed="Closed",
-    where_label="The shop",
-    close_h="Call Pineiro Auto Care", close_hours="Monday to Friday 8 am to 5 pm, Saturday 8 am to noon.",
+    visit_h="Hours and the shop", visit_p="Closed on Sunday. Call before you come and tell us what the car is doing.",
+    hours=[("mon-fri", "Monday to Friday", "8 am to 5 pm"), ("sat", "Saturday", "8 am to noon"), ("sun", "Sunday", "Closed")],
+    addr_name="Address", phone_name="Phone",
+    lift_alt="A blue two-post car lift beside a silver car in a repair bay",
+    close_h="Call Pineiro Auto Care", close_p="Monday to Friday 8 am to 5 pm, Saturday 8 am to noon.",
+    lede="Auto repair on East 4th Avenue in Hialeah, in English and Spanish.",
+    col_services="Services", col_visit="Visit", hours_link="Hours", lang_label="Language",
     sample="Sample site prepared for Pineiro Auto Care, not the official website.",
-    credits="Photographs via Wikimedia Commons", lang_label="Language",
+    credits="Photographs via Wikimedia Commons",
   ),
   "es": dict(
     lang="es", root="../", other_href="../", other_lang="en", other_label="English",
     title="Pineiro Auto Care: taller mecánico en Hialeah, FL",
     desc="Cambio de aceite, frenos, alineación láser y gomas nuevas en 3623 E 4th Ave, Hialeah. Llame al (305) 456-6807 o venga de lunes a sábado.",
-    skip="Saltar al contenido", nav_label="Principal", nav_services="Servicios", nav_hours="Horario", nav_reviews="Reseñas",
-    call="Llamar al " + PHONE,
-    h1=["Taller mecánico", 'en <span class="accent">Hialeah.</span>'],
-    lead="Cambio de aceite, frenos, alineación láser y gomas nuevas en la East 4th Avenue. Llame, o venga de lunes a sábado.",
-    status_default="Lun a vie 8 am a 5 pm, sáb 8 am a 12 pm",
-    today_label="Hoy", hours_link="Ver la semana",
-    call_top="Llame al taller", hero_alt="Un mecánico camina junto a un carro subido en el elevador, en un taller con luz de sol",
-    directions="Cómo llegar", address_short="3623 E 4th Ave, Hialeah",
-    svc_h=["Cuatro trabajos,", "hechos en el taller."], svc_p="Escoja uno para verlo. Llame con el año y modelo de su carro y le damos un precio.",
+    skip="Saltar al contenido", nav_label="Principal", nav_services="Servicios", nav_hours="Horario",
+    call="Llamar al " + PHONE, directions="Cómo llegar", menu="Menú",
+    h1="Taller mecánico en Hialeah",
+    lead="Cambio de aceite, frenos, alineación láser y gomas nuevas en 3623 E 4th Ave. Llame con el año y modelo de su carro para el precio.",
+    hero_alt="Un mecánico camina junto a un carro subido en el elevador, en un taller con luz de sol",
+    facts=[("Reseñas", "5.0 de 1,280 en Birdeye"), ("Lunes a viernes", "8 am a 5 pm"), ("Sábado", "8 am a 12 pm"), ("Idioma", "Español and English")],
+    chapters_h="Cuatro trabajos que hacemos en el taller",
     rows=[
-      ("oil", "Cambio de aceite", "Oil changes", "Díganos el año y modelo cuando llame, para tener listo el aceite correcto cuando llegue."),
-      ("brakes", "Frenos", "Brakes", "Si chillan, rechinan o el pedal está blando, traiga el carro y revisamos las pastillas y los discos."),
-      ("align", "Alineación láser", "Laser alignment", "Para el carro que se va hacia un lado o gasta las gomas por un solo borde."),
-      ("tires", "Gomas nuevas", "New tires", "Pregunte qué medidas conseguimos para su carro, y se las montamos en el taller."),
+      ("oil", "Cambio de aceite", "Díganos el año y modelo cuando llame, para tener listo el aceite correcto cuando llegue."),
+      ("brakes", "Frenos", "Si chillan, rechinan o el pedal está blando, traiga el carro y revisamos las pastillas y los discos."),
+      ("align", "Alineación láser", "Para el carro que se va hacia un lado o gasta las gomas por un solo borde."),
+      ("tires", "Gomas nuevas", "Pregunte qué medidas conseguimos para su carro, y se las montamos en el taller."),
     ],
     alts=dict(oil="Una mano saca la varilla del aceite de un motor abierto", brakes="Manos con guantes trabajando en el buje y las piezas del freno",
               align="Un mecánico con guantes trabaja en la suspensión de un carro desde abajo", tires="Una gomera con estantes de gomas y un carro en el elevador"),
-    tabs_label="Servicios", panel_call="Llame para el precio",
-    stars_label="5.0 de 5 estrellas",
-    rev_h="1,280 clientes reseñaron a Pineiro Auto Care en Birdeye.",
-    rev_p="El promedio es 5.0 de 5. Llame antes de venir y cuéntenos qué le pasa al carro.",
-    visit_h="Horario y cómo llegar",
-    days=["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
-    week=[None, "8 am – 5 pm", "8 am – 5 pm", "8 am – 5 pm", "8 am – 5 pm", "8 am – 5 pm", "8 am – 12 pm"], closed="Cerrado",
-    where_label="El taller",
-    close_h="Llame a Pineiro Auto Care", close_hours="Lunes a viernes de 8 am a 5 pm, sábado de 8 am a 12 pm.",
+    visit_h="Horario y el taller", visit_p="Cerrado el domingo. Llame antes de venir y cuéntenos qué le pasa al carro.",
+    hours=[("mon-fri", "Lunes a viernes", "8 am a 5 pm"), ("sat", "Sábado", "8 am a 12 pm"), ("sun", "Domingo", "Cerrado")],
+    addr_name="Dirección", phone_name="Teléfono",
+    lift_alt="Un elevador azul de dos columnas junto a un carro plateado en el taller",
+    close_h="Llame a Pineiro Auto Care", close_p="Lunes a viernes de 8 am a 5 pm, sábado de 8 am a 12 pm.",
+    lede="Taller mecánico en la East 4th Avenue de Hialeah, en español y en inglés.",
+    col_services="Servicios", col_visit="Visítenos", hours_link="Horario", lang_label="Idioma",
     sample="Sitio de muestra preparado para Pineiro Auto Care, no es el sitio oficial.",
-    credits="Fotografías de Wikimedia Commons", lang_label="Idioma",
+    credits="Fotografías de Wikimedia Commons",
   ),
 }
 
 PHOTOS = dict(oil="f196345761", brakes="f198617437", align="f194512646", tires="f148154690")
-STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.9l-5.8 3.2 1.4-6.4-4.9-4.4 6.5-.7z"/></svg>'
-CHEV = '<span class="t-learn-chevron"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/></svg></span>'
-PHONE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>'
-PIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
-
-
-def img(root, pid, h, alt, extra=""):
-    base = f"{root}assets/img/photo-{pid}"
-    return (f'<img src="{base}-960.jpg" srcset="{base}-500.jpg 500w, {base}-960.jpg 960w" '
-            f'sizes="(max-width: 1023px) 92vw, 55vw" width="960" height="{h}" alt="{alt}" {extra}>')
-
-
-def lines(parts):
-    return "".join(f'<span class="line"><span>{x}</span></span>' for x in parts)
+ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
 
 
 def page(t):
     r = t["root"]
-    tabs = "\n".join(
-        f'        <button class="t-tab" role="tab" id="tab-{k}" aria-controls="p-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{name}</button>'
-        for i, (k, name, alt, line) in enumerate(t["rows"]))
-    panels = "\n".join(
-        f'''        <div class="panel" id="p-{k}" role="tabpanel" aria-labelledby="tab-{k}"{'' if i == 0 else ' hidden'}>
-          <div class="panel__photo">{img(r, PHOTOS[k], 1200, t["alts"][k], 'loading="lazy"')}</div>
-          <div class="panel__text">
-            <div><h3>{name}</h3><p class="alt" lang="{t['other_lang']}">{alt}</p></div>
-            <p class="body">{line}</p>
-            <a class="btn btn--white" href="{TEL}">{PHONE_ICON}{t['panel_call']}</a>
-          </div>
-        </div>''' for i, (k, name, alt, line) in enumerate(t["rows"]))
-    week = "".join(
-        f'<li class="day{" day--closed" if t["week"][d] is None else ""}" data-day="{d}"><span class="day__name">{t["days"][d]}</span><span class="day__hours">{t["week"][d] or t["closed"]}</span></li>'
-        for d in (1, 2, 3, 4, 5, 6, 0))
-    status = f'<p class="status" data-status><span class="status__dot" aria-hidden="true"></span><span class="status__text">{t["status_default"]}</span></p>'
+    a = f"{r}assets/"
+    facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in t["facts"])
+    steps = "\n".join(
+        f'''          <li class="mo-pc__step">
+            <h3>{name}</h3>
+            <p>{line}</p>
+            <figure class="mo-pc__visual"><img src="{a}img/photo-{PHOTOS[k]}-960.jpg" srcset="{a}img/photo-{PHOTOS[k]}-500.jpg 500w, {a}img/photo-{PHOTOS[k]}-960.jpg 960w" sizes="(max-width: 1023px) 92vw, 50vw" alt="{t['alts'][k]}" width="960" height="1200" data-source="stand-in" data-subject="{k}"></figure>
+          </li>''' for k, name, line in t["rows"])
+    hours = "".join(f'<dt data-days="{d}">{n}</dt><dd>{h}</dd>' for d, n, h in t["hours"])
+    svc_links = "".join(f'<li><a href="#services">{name}</a></li>' for _, name, _ in t["rows"])
     return f'''<!doctype html>
-<html lang="{t['lang']}" class="no-js">
+<html lang="{t['lang']}" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -130,125 +106,145 @@ def page(t):
 <meta property="og:image" content="{r}share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{r}favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#eef0f2">
+<meta name="theme-color" content="#eeeeeb">
 <link rel="alternate" hreflang="{t['other_lang']}" href="{t['other_href']}">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{a}system.css">
+<link rel="stylesheet" href="{a}ui/cards.css">
+<link rel="stylesheet" href="{a}motion/motion.css">
+<link rel="stylesheet" href="{a}layout/layout.css">
+<style>
+:root {{
+  --p-bg: #eeeeeb; --p-surface: #e1e1dd; --p-ink: #1c1d1f; --p-muted: #5c5e62;
+  --p-accent: #c2501b; --p-accent-ink: #ffffff; --p-action: #c2501b; --p-action-ink: #ffffff;
+  --p-inv-bg: #1c1d1f; --p-inv-surface: #28292b; --p-inv-ink: #eeeeeb; --p-inv-muted: #969796;
+  --p-inv-accent: #c2501b; --p-inv-accent-ink: #ffffff; --p-inv-action: #c2501b; --p-inv-action-ink: #ffffff;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.038em;
+}}
+/* picture-develops: the visit section's photograph, as tall as the text beside it */
+.develop {{ margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit)); }}
+.develop > img {{ display: block; width: 100%; height: 100%; object-fit: cover; }}
+.rows .rows__name small {{ display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }}
+.status-line {{ display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }}
+.status-line::before {{ content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }}
+.status-line[data-state="open"]::before {{ background: #1a8a4c; box-shadow: 0 0 0 4px rgba(26, 138, 76, 0.16); }}
+.status-line[data-state="closed"]::before {{ background: var(--p-accent); }}
+@media (max-width: 639px) {{ .hero .status-line {{ display: none; }} }}
+@media (max-width: 1023px) {{ .develop {{ height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); }} }}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="{a}moments/moments.js">
+<link rel="modulepreload" href="{a}moments/lib.js">
+<link rel="modulepreload" href="{a}moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="{a}moments/picture-develops/moment.js">
 </head>
 <body>
-<a class="skip-link" href="#top">{t['skip']}</a>
-
+<!-- type: service (auto repair shop)
+     templates: hero-photo (assets/layout/hero-photo.html) and the service page of moments/_demo/in-page-service.html
+     deal: palette steel-orange (stone grey like a shop floor, the orange of a floor jack and safety paint), type hanken,
+     buttons solid, mark ring; moments pinned-chapters (#services) and picture-develops (#hours)
+     photographs: stand-ins from Wikimedia Commons until the shop sends its own -->
 <header class="nav">
   <div class="wrap nav__bar">
-    <a class="logo" href="#top"><span class="logo__mark" aria-hidden="true">P</span>Pineiro Auto Care</a>
+    <a class="skip-link" href="#top">{t['skip']}</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Pineiro Auto Care</a>
     <nav class="nav__links" aria-label="{t['nav_label']}">
-      <a href="#services">{t['nav_services']}</a>
-      <a href="#reviews">{t['nav_reviews']}</a>
-      <a href="#hours">{t['nav_hours']}</a>
-      <a class="nav__lang" href="{t['other_href']}" hreflang="{t['other_lang']}" lang="{t['other_lang']}">{t['other_label']}</a>
+      <div class="nav__item"><a class="nav__link" href="#services">{t['nav_services']}</a></div>
+      <div class="nav__item"><a class="nav__link" href="#hours">{t['nav_hours']}</a></div>
+      <div class="nav__item"><a class="nav__link" href="{t['other_href']}" hreflang="{t['other_lang']}" lang="{t['other_lang']}">{t['other_label']}</a></div>
     </nav>
-    <a class="btn btn--primary" href="{TEL}">{t['call']}</a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="{TEL}">{t['call']}</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="{t['menu']}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap">
-      <div class="hero__top">
-        <h1 id="hero-h">{lines(t['h1'])}</h1>
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="{a}img/photo-f201752795-960.jpg" srcset="{a}img/photo-f201752795-500.jpg 500w, {a}img/photo-f201752795-960.jpg 960w" sizes="100vw" alt="{t['hero_alt']}" style="--ly-pos: 70% 45%; --ly-pos-phone: 60% 40%" fetchpriority="high" data-source="stand-in" data-subject="repair bay">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <p class="status-line t-small" data-status></p>
+        <h1 id="hero-h">{t['h1']}</h1>
         <p class="hero__lead">{t['lead']}</p>
+        <div class="btn-row"><a class="btn btn--primary" href="{TEL}">{t['call']}{ARROW}</a><a class="btn btn--secondary" href="{MAPS}">{t['directions']}</a></div>
       </div>
-      <div class="bento">
-        <div class="tile tile--photo">{img(r, "f201752795", 1434, t['hero_alt'], 'fetchpriority="high"')}</div>
-        <div class="tile tile--now">
-          {status}
-          <div class="now__hours"><span>{t['today_label']}</span><span class="mono" data-today-hours>{t['status_default']}</span></div>
-          <a class="t-learn" href="#hours">{t['hours_link']}{CHEV}</a>
+    </div></div>
+  </section>
+
+  <section class="section" id="services" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="services-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="services-h">{t['chapters_h']}</h2>
+        <ol class="mo-pc__steps">
+{steps}
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="hours" aria-labelledby="hours-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="hours-h">{t['visit_h']}</h2>
+          <p>{t['visit_p']}</p>
         </div>
-        <a class="tile tile--call" href="{TEL}">
-          <span class="call__top"><span>{t['call_top']}</span>{PHONE_ICON}</span>
-          <span class="call__number">{PHONE}</span>
-        </a>
+        <ul class="rows">
+          {''.join(f'<li data-days="{d}"><span class="rows__name">{n}</span><span class="rows__value">{h}</span></li>' for d, n, h in t['hours'])}
+          <li><span class="rows__name">{t['addr_name']}<small>Hialeah, FL 33013</small></span><span class="rows__value">3623 E 4th Ave</span></li>
+          <li><span class="rows__name">{t['facts'][0][0]}</span><span class="rows__value">{t['facts'][0][1]}</span></li>
+          <li><span class="rows__name">{t['phone_name']}</span><span class="rows__value"><a class="link" href="{TEL}">{PHONE}</a></span></li>
+        </ul>
+        <div class="btn-row"><a class="btn btn--primary" href="{MAPS}">{t['directions']}</a><p class="status-line" data-status></p></div>
       </div>
-      <div class="hero__more">
-        <span>{t['address_short']}</span>
-        <a class="t-learn" href="{MAPS}">{t['directions']}{CHEV}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="services on-dark" id="services" aria-labelledby="services-h">
-    <div class="wrap">
-      <div class="services__head">
-        <h2 id="services-h">{lines(t['svc_h'])}</h2>
-        <p>{t['svc_p']}</p>
-      </div>
-      <div class="t-tabs" role="tablist" aria-label="{t['tabs_label']}">
-        <span class="t-tabs-pill" aria-hidden="true"></span>
-{tabs}
-      </div>
-      <div class="panels">
-{panels}
-      </div>
-    </div>
-  </section>
-
-  <section class="reviews" id="reviews" aria-labelledby="reviews-h">
-    <div class="wrap reviews__row">
-      <p class="reviews__num" aria-hidden="true">5.0</p>
-      <div class="reviews__copy">
-        <div class="stars" role="img" aria-label="{t['stars_label']}">{STAR * 5}</div>
-        <h2 id="reviews-h">{t['rev_h']}</h2>
-        <p>{t['rev_p']}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="visit" id="hours" aria-labelledby="visit-h">
-    <div class="wrap">
-      <div class="visit__head">
-        <h2 id="visit-h">{t['visit_h']}</h2>
-        {status}
-      </div>
-      <ol class="week">{week}</ol>
-      <div class="where">
-        <div>
-          <p class="where__label">{t['where_label']}</p>
-          <address>3623 E 4th Ave<br>Hialeah, FL 33013</address>
-        </div>
-        <a class="btn btn--ghost" href="{MAPS}">{PIN_ICON}{t['directions']}</a>
-      </div>
+      <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="{a}img/photo-f186889537-960.jpg" srcset="{a}img/photo-f186889537-500.jpg 500w, {a}img/photo-f186889537-960.jpg 960w" sizes="(max-width: 1023px) 92vw, 50vw" alt="{t['lift_alt']}" width="960" height="1440" loading="lazy" data-source="stand-in" data-subject="repair bay"></figure>
     </div>
   </section>
 </main>
 
-<footer class="closing on-dark" id="contact" aria-labelledby="close-h">
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <h2 id="close-h">{t['close_h']}</h2>
-    <a class="closing__number" href="{TEL}">{PHONE}</a>
-    <p class="closing__hours">{t['close_hours']}</p>
-    <div class="footer__row">
-      <div>
-        <p>Pineiro Auto Care · 3623 E 4th Ave, Hialeah, FL 33013</p>
-        <p>© 2026 Pineiro Auto Care. {t['sample']}</p>
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">{t['close_h']}</h2><p>{t['close_p']}</p></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="{TEL}">{t['call']}{ARROW}</a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Pineiro Auto Care</a>
+          <p class="footer__lede">{t['lede']}</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>{t['col_services']}</h3><ul>{svc_links}</ul></div>
+        <div class="span-3 footer__col"><h3>{t['col_visit']}</h3><ul><li><a href="#hours">{t['hours_link']}</a></li><li><a href="{MAPS}">{t['directions']}</a></li><li><a href="{t['other_href']}" hreflang="{t['other_lang']}" lang="{t['other_lang']}">{t['other_label']}</a></li></ul></div>
       </div>
-      <nav class="footer__links" aria-label="{t['lang_label']}">
-        <a href="{t['other_href']}" hreflang="{t['other_lang']}" lang="{t['other_lang']}">{t['other_label']}</a>
-        <a href="{r}credits.html">{t['credits']}</a>
-      </nav>
+      <div class="footer__legal">
+        <span>&copy; 2026 Pineiro Auto Care. {t['sample']}</span>
+        <a class="credits" href="{r}credits.html">{t['credits']}</a>
+      </div>
     </div>
   </div>
 </footer>
 
-<div class="callbar">
-  <a class="btn btn--primary" href="{TEL}">{PHONE_ICON}{t['call']}</a>
-</div>
+<nav class="actionbar" aria-label="{t['call']}">
+  <a class="btn btn--primary" href="{TEL}">{t['call']}</a>
+</nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="{r}assets/site.js" defer></script>
+<script type="module" src="{a}system.js"></script>
+<script type="module" src="{a}motion/motion.js"></script>
+<script type="module" src="{a}layout/layout.js"></script>
+<script src="{a}site.js" defer></script>
 </body>
 </html>
 '''

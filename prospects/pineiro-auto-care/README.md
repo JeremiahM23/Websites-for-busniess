@@ -19,15 +19,17 @@ Status: **prospect, not a client.** Demo site built 2026-11-30 for the pitch. No
 
 Not used (unconfirmed): "since 2007", AC repair specialty (mentioned by one reviewer), owner name, prices.
 
-## Demo (v2, 2026-11-30: modern)
+## Demo (v3, 2026-11-30: built on the skill templates)
 `demo/index.html` (English) and `demo/es/index.html` (Spanish), both written by `build.py` from one template:
-edit copy or facts there, then run `python3 prospects/pineiro-auto-care/build.py`. Hours for the live status live in
-`demo/assets/site.js` (HOURS). Direction and which skill did what: `design-brief.md`.
+edit copy or facts there, then run `python3 prospects/pineiro-auto-care/build.py`. The live open/closed line reads
+its hours from `demo/assets/site.js` (HOURS). Direction and which skill did what: `design-brief.md`.
 
-The look: cool light grey, graphite and one cobalt; Geist type; rounded photos and cards. Layout: a full-width
-headline over a bento row (photo, a live "Open now / Closed, opens…" card, a cobalt Call card), services as sliding
-tabs with a large photo panel, a 5.0 review band, a week strip with today highlighted plus the address, and a dark
-close with the phone number. GSAP: headline lines rise in, the hero photo drifts on scroll.
+Built on design-taste-frontend's own templates and kit (`demo/assets`): the full-bleed photo hero (`hero-photo`)
+with the text in a box, the service page from `moments/_demo/in-page-service` with **pinned chapters** (the services
+section holds on screen while four steps and photos change as you scroll) and **picture-develops** (the shop photo
+in the hours section develops in like film). Dealt palette steel-orange (stone grey, workshop orange), type Hanken
+Grotesk, ring mark. Sections: hero, services, hours and the shop (with the 5.0 rating and a live open/closed line),
+close with a full-width Call button, footer columns. Phone: call bar at the bottom.
 
 View locally:
 ```bash
@@ -40,8 +42,11 @@ Then open http://localhost:8000 (Español at /es/).
 
 ### Verified 2026-11-30
 - copy-lint (design-taste-frontend): 0 FAIL, 0 WARN on both pages.
-- Browser at 1440x900, ~720px and 375x812, EN and ES: no sideways scroll, no missing files; the Call card sits in the
-  first screen at 1440 and on a phone; tabs switch panels; live status reads correctly; tap targets 44px or more.
+- Layout checker at 1440, 1024, 820, 768, 390: hero fits the first screen; remaining notes are the pinned section's
+  static fallback height (1.76 screens) and a sliver of the next section showing, both design preferences.
+- Browser at 1440x900 and 375x812, EN and ES: no sideways scroll, no missing files; Call is in the first screen;
+  the live status reads correctly. The in-app browser runs with "reduce motion" on, so the pinned chapters were seen
+  in their static fallback only; the moving version was not watched.
 - Not checked: tapping Call on a real phone; the impeccable finish review (its launcher downloads a binary, not run).
 
 ### Stand-in photos (replace before launch)
