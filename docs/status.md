@@ -9,7 +9,8 @@ Read this first when continuing the business work on a new computer or session.
   third-party ones (see `.claude/skills/THIRD_PARTY.md`; taste-skill installed with `OVERRIDES.md`).
 - Figma MCP registered in `.mcp.json` (each computer signs in once with `/mcp`).
 - Prospect research for the Doral/Hialeah/Miami Lakes area (user is in 33178): `prospects/leads-2026-11-30.md`.
-- Demo site for the top lead, Pineiro Auto Care (EN + ES), tested: `prospects/pineiro-auto-care/`.
+- Demo site for the top lead, Pineiro Auto Care (EN + ES), rebuilt with design-taste-frontend (gate PASS):
+  `prospects/pineiro-auto-care/`. Uses stand-in photos until the shop sends its own.
 - Bilingual outreach drafts (call/visit script + follow-up text) for Pineiro, Trebol, El Patron:
   `prospects/outreach-2026-11-30.md`. Not sent; needs the user's name and number filled in.
 

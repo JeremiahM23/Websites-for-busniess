@@ -1,158 +1,198 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-type="service" data-radius="soft" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pineiro Auto Care — Taller mecánico en Hialeah, FL</title>
-<meta name="description" content="Cambio de aceite, frenos, alineación láser y gomas nuevas en Hialeah. 5.0 estrellas en 1,280 reseñas. 3623 E 4th Ave. Llame al (305) 456-6807.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#dfdedb">
+<title>Pineiro Auto Care: taller mecánico en Hialeah, FL</title>
+<meta name="description" content="Cambio de aceite, frenos, alineación láser y gomas nuevas en la East 4th Avenue de Hialeah. Llame al (305) 456-6807 o venga de lunes a sábado.">
+<!-- prospect demo: never indexed, never published under their name before they agree -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pineiro Auto Care: taller mecánico en Hialeah">
+<meta property="og:description" content="Cambio de aceite, frenos, alineación láser y gomas nuevas en la East 4th Avenue de Hialeah.">
+<meta property="og:image" content="../share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f1e7">
+<!-- <link rel="canonical" href="https://[their domain, once they have one]/"> -->
 <link rel="alternate" hreflang="en" href="../">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoRepair","name":"Pineiro Auto Care","telephone":"+1-305-456-6807",
- "address":{"@type":"PostalAddress","streetAddress":"3623 E 4th Ave","addressLocality":"Hialeah","addressRegion":"FL","postalCode":"33013","addressCountry":"US"},
- "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"},
- {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"12:00"}]}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f6f1e7; --p-surface: #ebe3d4; --p-ink: #2b241e; --p-muted: #6a5f54;
+  --p-accent: #a3472b; --p-accent-ink: #ffffff; --p-action: #a3472b; --p-action-ink: #ffffff;
+  --p-inv-bg: #2b241e; --p-inv-surface: #37302a; --p-inv-ink: #f6f1e7; --p-inv-muted: #a29c94;
+  --p-inv-accent: #f6f1e7; --p-inv-accent-ink: #2b241e; --p-inv-action: #f6f1e7; --p-inv-action-ink: #2b241e;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-text: "Manrope", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+</style>
+<style>
+  /* a phone stacks the four services above their photograph: two phone screens, the photograph a tall crop */
+  @media (max-width: 639px) { #services { --hm: 2; } #services .frame { height: 520px; } #visit { --hm: 2; } #visit .frame { height: 600px; } }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/word-highlight/moment.js">
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<!-- DEMO: sample site prepared to pitch Pineiro Auto Care. Facts from their public listings (see ../README.md). Not published. -->
-<div class="demo-note">Sitio de muestra preparado para Pineiro Auto Care · no es el sitio oficial</div>
+<!-- type: service (auto repair shop)
+     deal: hero split, nav nav-split, close close-type, footer footer-dark, rhythm surface-pairs, buttons block, mark stack, grounds none
+     palette flour-terracotta: a warm off-white like a swept shop floor, with the brick red of lifts and tool chests as the one accent; type manrope
+     moments: word-highlight in #reviews
+     photographs: all stand-ins from Wikimedia Commons until the shop sends its own (HANDOFF lists them) -->
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Pineiro Auto Care, inicio"><span class="brand-mark" aria-hidden="true">P</span>Pineiro Auto Care</a>
-    <nav class="nav" aria-label="Principal">
-      <a href="#services">Servicios</a>
-      <a href="#visit">Horario y ubicación</a>
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#services">Servicios <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-3" href="#services"><div class="panel"><img class="frame__img" src="../assets/img/photo-f196345761-500.jpg" alt="Una mano saca la varilla del aceite de un motor abierto" loading="lazy" data-source="stand-in" data-subject="oil change"></div><span class="t-card">Cambio de aceite</span></a>
+            <a class="menu-card span-3" href="#services"><div class="panel"><img class="frame__img" src="../assets/img/photo-f198038562-500.jpg" alt="El disco y la mordaza del freno delantero de un carro, sin la rueda" loading="lazy" data-source="stand-in" data-subject="brakes"></div><span class="t-card">Frenos</span></a>
+            <a class="menu-card span-3" href="#services"><div class="panel"><img class="frame__img" src="../assets/img/photo-f194512646-500.jpg" alt="Un mecánico con guantes trabaja en la suspensión de un carro desde abajo" loading="lazy" data-source="stand-in" data-subject="alignment"></div><span class="t-card">Alineación láser</span></a>
+            <a class="menu-card span-3" href="#services"><div class="panel"><img class="frame__img" src="../assets/img/photo-f148154690-500.jpg" alt="Una gomera con estantes de gomas y un carro en el elevador" loading="lazy" data-source="stand-in" data-subject="tires"></div><span class="t-card">Gomas nuevas</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#reviews">Reseñas</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Visítenos</a></div>
+      <div class="nav__item"><a class="nav__link" href="../" hreflang="en" lang="en">English</a></div>
     </nav>
-    <a class="lang" href="../" hreflang="en" lang="en">English</a>
-    <a class="btn btn-primary" href="tel:+13054566807">Llame al (305) 456-6807</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Pineiro Auto Care</a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="tel:+13054566807">Llamar al (305) 456-6807</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
-<main id="main">
-  <div class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Taller mecánico · Hialeah, FL</p>
-        <h1>Cambio de aceite, frenos, alineación y gomas en Hialeah</h1>
-        <p class="lead">Llámenos y díganos qué necesita su carro, o venga a la East 4th Avenue de lunes a sábado.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="tel:+13054566807">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-            Llame al (305) 456-6807</a>
-          <a class="btn btn-ghost" href="https://maps.google.com/?q=Pineiro+Auto+Care,+3623+E+4th+Ave,+Hialeah,+FL+33013" target="_blank" rel="noopener">Cómo llegar</a>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>3623 E 4th Ave, Hialeah</p>
+        <h1 id="hero-h">Taller mecánico en Hialeah</h1>
+        <p class="hero__lead">Cambio de aceite, frenos, alineación láser y gomas nuevas. Llámenos y díganos qué necesita su carro, o venga de lunes a sábado.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="tel:+13054566807">Llamar al (305) 456-6807<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://www.google.com/maps/search/?api=1&amp;query=3623+E+4th+Ave+Hialeah+FL+33013">Cómo llegar</a>
         </div>
       </div>
-      <aside class="proof" aria-label="Reseñas y horario">
-        <div class="stars" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+      <div class="hero__media span-6 start-7">
+        <img src="../assets/img/photo-f201752795-960.jpg" srcset="../assets/img/photo-f201752795-500.jpg 500w, ../assets/img/photo-f201752795-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="1434" alt="Un mecánico camina junto a un carro subido en el elevador, en un taller con luz de sol" style="--ly-pos: 50% 55%" fetchpriority="high" data-source="stand-in" data-subject="repair bay">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">Lun a vie</span><span>8 am a 5 pm</span></div>
+          <div class="ly-float__title">Sábado de 8 am a 12 pm</div>
         </div>
-        <div class="proof-num">5.0</div>
-        <p class="proof-sub">en 1,280 reseñas de clientes en <a href="https://reviews.birdeye.com/pineiro-auto-care-166070682196913" target="_blank" rel="noopener">Birdeye</a></p>
-        <div class="proof-rows">
-          <div><span>Lun – Vie</span><span>8:00 a.m. – 5:00 p.m.</span></div>
-          <div><span>Sábado</span><span>8:00 a.m. – 12:00 p.m.</span></div>
-          <div><span>Domingo</span><span>Cerrado</span></div>
-        </div>
-      </aside>
-    </div>
-  </div>
+      </div>
+    </div></div>
+  </section>
 
-  <section class="services" id="services" aria-labelledby="services-h">
+  <section class="section ground-surface" id="services" aria-labelledby="services-h">
     <div class="wrap">
-      <h2 id="services-h">Nuestros servicios</h2>
-      <p class="section-lead">Los cuatro trabajos que más hacemos. Si su carro necesita otra cosa, llame y pregunte.</p>
-      <div class="cards">
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S6 9.3 6 14a6 6 0 0 0 12 0c0-4.7-6-11.3-6-11.3z"/></svg></div>
-          <h3>Cambio de aceite</h3>
-          <p>Aceite nuevo y filtro nuevo para que el motor funcione como debe.</p>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
-          <h3>Frenos</h3>
-          <p>¿Chillan, raspan o el pedal está suave? Tráigalo y revisamos los frenos.</p>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4M4 4h6M14 20h6M4 4v6M20 20v-6"/></svg></div>
-          <h3>Alineación láser</h3>
-          <p>¿El carro se va hacia un lado o el timón está torcido? Lo alineamos con equipo láser.</p>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 7v10M7 12h10"/></svg></div>
-          <h3>Gomas nuevas</h3>
-          <p>Venta e instalación de gomas nuevas. Llame para saber qué hay disponible para su carro.</p>
-        </article>
-      </div>
-      <div class="services-cta">
-        <p>¿No sabe qué tiene? Explíquenos por teléfono.</p>
-        <a class="btn btn-primary" href="tel:+13054566807">Llame al (305) 456-6807</a>
+      <div class="section-head"><h2 id="services-h">Servicios del taller</h2><p>Los cuatro trabajos que más nos piden. Llame con el año y modelo de su carro para darle un precio.</p></div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-5">
+          <li data-peek-to="oil" tabindex="0"><span class="rows__name">Cambio de aceite</span><p>Díganos el año y modelo cuando llame, para tener listo el aceite correcto cuando llegue.</p></li>
+          <li data-peek-to="brakes" tabindex="0"><span class="rows__name">Frenos</span><p>Si chillan, rechinan o el pedal está blando, traiga el carro y revisamos las pastillas y los discos.</p></li>
+          <li data-peek-to="align" tabindex="0"><span class="rows__name">Alineación láser</span><p>Para el carro que se va hacia un lado o gasta las gomas por un solo borde.</p></li>
+          <li data-peek-to="tires" tabindex="0"><span class="rows__name">Gomas nuevas</span><p>Pregunte qué medidas conseguimos para su carro, y se las montamos en el taller.</p></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" data-peek-for="oil" src="../assets/img/photo-f196345761-960.jpg" srcset="../assets/img/photo-f196345761-500.jpg 500w, ../assets/img/photo-f196345761-960.jpg 960w, ../assets/img/photo-f196345761.jpg 1280w" sizes="(max-width: 639px) 320vw, (max-width: 1023px) 100vw, 50vw" alt="Una mano saca la varilla del aceite de un motor abierto" data-source="stand-in" data-subject="oil change">
+          <img class="frame__img" data-peek-for="brakes" src="../assets/img/photo-f198617437-960.jpg" srcset="../assets/img/photo-f198617437-500.jpg 500w, ../assets/img/photo-f198617437-960.jpg 960w" sizes="(max-width: 639px) 320vw, (max-width: 1023px) 100vw, 50vw" alt="Manos con guantes trabajando en el buje y las piezas del freno" data-source="stand-in" data-subject="brakes" hidden>
+          <img class="frame__img" data-peek-for="align" src="../assets/img/photo-f194512646-960.jpg" srcset="../assets/img/photo-f194512646-500.jpg 500w, ../assets/img/photo-f194512646-960.jpg 960w" sizes="(max-width: 639px) 320vw, (max-width: 1023px) 100vw, 50vw" alt="Un mecánico con guantes trabaja en la suspensión de un carro desde abajo" data-source="stand-in" data-subject="alignment" hidden>
+          <img class="frame__img" data-peek-for="tires" src="../assets/img/photo-f148154690-960.jpg" srcset="../assets/img/photo-f148154690-500.jpg 500w, ../assets/img/photo-f148154690-960.jpg 960w" sizes="(max-width: 639px) 320vw, (max-width: 1023px) 100vw, 50vw" alt="Una gomera con estantes de gomas y un carro en el elevador" data-source="stand-in" data-subject="tires" hidden>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="visit" aria-labelledby="visit-h">
-    <div class="wrap visit-grid">
-      <div>
-        <h2 id="visit-h">Horario y ubicación</h2>
-        <address class="address">3623 E 4th Ave<br>Hialeah, FL 33013</address>
-        <div class="actions">
-          <a class="btn btn-ghost" href="https://maps.google.com/?q=Pineiro+Auto+Care,+3623+E+4th+Ave,+Hialeah,+FL+33013" target="_blank" rel="noopener">Cómo llegar</a>
-        </div>
-      </div>
-      <table class="hours">
-        <caption class="skip">Horario</caption>
-        <tbody>
-          <tr><th scope="row">Lunes</th><td>8:00 a.m. – 5:00 p.m.</td></tr>
-          <tr><th scope="row">Martes</th><td>8:00 a.m. – 5:00 p.m.</td></tr>
-          <tr><th scope="row">Miércoles</th><td>8:00 a.m. – 5:00 p.m.</td></tr>
-          <tr><th scope="row">Jueves</th><td>8:00 a.m. – 5:00 p.m.</td></tr>
-          <tr><th scope="row">Viernes</th><td>8:00 a.m. – 5:00 p.m.</td></tr>
-          <tr><th scope="row">Sábado</th><td>8:00 a.m. – 12:00 p.m.</td></tr>
-          <tr class="closed"><th scope="row">Domingo</th><td>Cerrado</td></tr>
-        </tbody>
-      </table>
+  <section class="section statement" id="reviews" data-moment="word-highlight" aria-label="Reseñas">
+    <div class="wrap">
+      <p class="t-label">Reseñas</p>
+      <p class="mo-wh__text">Los clientes han dejado 1,280 reseñas de Pineiro Auto Care en Birdeye, con un promedio de <strong>5.0 estrellas</strong>. Llame antes de venir y cuéntenos qué le pasa al carro.</p>
     </div>
   </section>
 
-  <section class="close" aria-labelledby="close-h">
+  <section class="section" id="visit" aria-labelledby="visit-h">
     <div class="wrap">
-      <h2 id="close-h">¿Problemas con el carro? Llame al taller.</h2>
-      <div class="actions">
-        <a class="btn btn-primary" href="tel:+13054566807">Llame al (305) 456-6807</a>
-        <a class="btn btn-ghost" href="../" hreflang="en" lang="en">View in English</a>
+      <div class="section-head"><h2 id="visit-h">Visite el taller</h2></div>
+      <div class="grid grid--top fill">
+        <div class="visit visit--card span-6">
+          <div class="visit__head"><p class="t-label muted">Dirección y horario</p><p class="t-small" data-open-now></p></div>
+          <div class="visit__cols">
+            <div class="visit__col stack-4">
+              <address class="visit__address">3623 E 4th Ave<br>Hialeah, FL 33013</address>
+              <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=3623+E+4th+Ave+Hialeah+FL+33013">Abrir en Google Maps</a>
+            </div>
+            <div class="visit__col">
+              <dl class="hours" data-tz="America/New_York"><dt data-days="mon-fri">Lun a vie</dt><dd>8 am a 5 pm</dd><dt data-days="sat">Sáb</dt><dd>8 am a 12 pm</dd><dt data-days="sun">Dom</dt><dd>Cerrado</dd></dl>
+            </div>
+          </div>
+        </div>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" src="../assets/img/photo-f186889537-960.jpg" srcset="../assets/img/photo-f186889537-500.jpg 500w, ../assets/img/photo-f186889537-960.jpg 960w" sizes="(max-width: 639px) 320vw, (max-width: 1023px) 100vw, 50vw" alt="Un elevador azul de dos columnas junto a un carro plateado en el taller" loading="lazy" data-source="stand-in" data-subject="repair bay">
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="footer closing footer--dark ground-inverse g2m" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <span>Pineiro Auto Care · 3623 E 4th Ave, Hialeah, FL 33013 · <a href="tel:+13054566807">(305) 456-6807</a></span>
-    <span>Sitio de muestra · no afiliado ni publicado por Pineiro Auto Care</span>
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Llame a Pineiro Auto Care</h2>
+        <p>Lunes a viernes de 8 am a 5 pm, sábado de 8 am a 12 pm.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="tel:+13054566807">Llamar al (305) 456-6807<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Pineiro Auto Care</a>
+          <p class="footer__lede">Taller mecánico en la East 4th Avenue de Hialeah, Florida.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Servicios</h3><ul><li><a href="#services">Aceite</a></li><li><a href="#services">Frenos</a></li><li><a href="#services">Alineación</a></li><li><a href="#services">Gomas</a></li></ul></div>
+        <div class="span-2 start-9 footer__col"><h3>Taller</h3><ul><li><a href="#reviews">Reseñas</a></li><li><a href="#visit">Horario y dirección</a></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Idioma</h3><ul><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="#top">Español</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Pineiro Auto Care &nbsp; Sitio de muestra preparado para Pineiro Auto Care, no es el sitio oficial.</span>
+        <div class="socials"></div>
+        <a class="credits" href="../credits.html">Fotografías de Wikimedia Commons</a>
+      </div>
+    </div>
   </div>
 </footer>
 
-<div class="callbar" aria-label="Acciones rápidas">
-  <a class="btn btn-primary" href="tel:+13054566807">Llamar</a>
-  <a class="btn btn-ghost" href="https://maps.google.com/?q=Pineiro+Auto+Care,+3623+E+4th+Ave,+Hialeah,+FL+33013" target="_blank" rel="noopener">Cómo llegar</a>
-</div>
-<script>
-// Show the mobile call bar once the hero's buttons have scrolled away.
-(() => { const bar = document.querySelector('.callbar'), hero = document.querySelector('.hero .actions');
-  if (!bar || !hero || !('IntersectionObserver' in window)) { bar && bar.classList.add('show'); return; }
-  new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(hero); })();
-</script>
+<nav class="actionbar" aria-label="Acciones rápidas">
+  <a class="btn btn--primary" href="tel:+13054566807">Llamar al (305) 456-6807</a>
+</nav>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+<script type="module" src="../assets/layout/layout.js"></script>
 </body>
 </html>
