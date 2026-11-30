@@ -56,6 +56,12 @@ Then open http://localhost:8000 (Español at /es/).
 - Not checked: tapping Call on a real phone; Firefox (the template's scroll scenes are off there by design).
 
 ### Photos
+**Cover (`demo/assets/img/owner/cover-ai.jpg`) is an AI-made image of the shop at sunset, supplied by Jeremiah.**
+It shows the real building, but its small signs carry invented or garbled text, including services we have not
+confirmed ("Mecánica general, Diagnóstico electrónico, Sistema de A/C"). The crop hides most of it. It may be
+derived from a customer's Google photo (Frank Quintana). Owner must approve it, or replace it with a real photo, before
+launch, and confirm or strike those services.
+
 Five of the shop's own photos, posted by the business on its Google profile ("By owner"), are in
 `demo/assets/img/owner/` (sources in `owner-sources.txt`): shopfront by day (hero) and night (contact), lifts (oil
 changes), Hunter alignment machine (alignment), alignment rack (call section). Used in the private demo only; ask the

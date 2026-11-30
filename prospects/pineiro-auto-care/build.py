@@ -29,9 +29,9 @@ T = {
     menu_links=[("#services", "Services"), ("#visit", "How a visit goes"), ("#call", "Call"), ("#contact", "Hours and address")],
     menu="Menu", close="Close menu", call="Call the shop", sample="Sample site",
     h1=["Auto repair", "shop in", "Hialeah"],
-    tag="Call or drive in,<br>Monday to Saturday", tag2="3623 E 4th Ave, Hialeah. Since 2007.",
+    tag="Call or drive in,<br>Monday to Saturday", tag2="Hialeah, since 2007.",
     note="Fast service on American and Asian cars: oil changes, brakes, laser alignment and new tires. Rated 5.0 out of 5 from 1,280 reviews on Birdeye.",
-    hero_alt="The Piñeiro Auto Care sign over the open bays at night, lifts lit up against red and blue walls",
+    hero_alt="The Piñeiro Auto Care shop at sunset, with its red and blue signs over the open bays",
     st=["Oil, brakes,", "alignment", "and tires."], st_tag="Fast service. American and Asian cars only.",
     sides=[("Under the hood", "Oil changes. Tell us the year and model when you call, so the right oil is ready."),
            ("At the wheels", "Brakes, laser alignment and new tires, fitted in the bay.")],
@@ -66,9 +66,9 @@ T = {
     menu_links=[("#services", "Servicios"), ("#visit", "Cómo es la visita"), ("#call", "Llamar"), ("#contact", "Horario y dirección")],
     menu="Menú", close="Cerrar menú", call="Llamar al taller", sample="Sitio de muestra",
     h1=["Taller", "mecánico en", "Hialeah"],
-    tag="Llame o venga,<br>de lunes a sábado", tag2="3623 E 4th Ave, Hialeah. Desde 2007.",
+    tag="Llame o venga,<br>de lunes a sábado", tag2="Hialeah, desde 2007.",
     note="Servicio rápido. Solo autos americanos y asiáticos: cambio de aceite, frenos, alineamiento láser y gomas nuevas. 5.0 de 5 en 1,280 reseñas en Birdeye.",
-    hero_alt="El letrero de Piñeiro Auto Care sobre los bays abiertos de noche, con los elevadores iluminados",
+    hero_alt="El taller Piñeiro Auto Care al atardecer, con sus letreros rojos y azules sobre los bays abiertos",
     st=["Aceite, frenos,", "alineamiento", "y gomas."], st_tag="Servicio rápido. Solo autos americanos y asiáticos.",
     sides=[("Bajo el capó", "Cambio de aceite. Díganos el año y modelo cuando llame, para tener listo el aceite correcto."),
            ("En las ruedas", "Frenos, alineamiento láser y gomas nuevas, montados en el taller.")],
@@ -160,7 +160,7 @@ def page(t):
     <div class="op__spacer" aria-hidden="true"></div>
     <div class="op__frame">
       <div class="op__band">
-        <div class="op__drift">{img(r, "owner/shop-night.jpg", t['hero_alt'], 'fetchpriority="high" style="object-position: 50% 27%"', 1600, 1599).replace('<img ', '<img class="op__img" ')}</div>
+        <div class="op__drift">{img(r, "owner/cover-ai.jpg", t['hero_alt'], 'fetchpriority="high" style="object-position: 50% 30%"', 1360, 1020).replace('<img ', '<img class="op__img" ')}</div>
         <div class="op__shade" aria-hidden="true"></div>
       </div>
     </div>
