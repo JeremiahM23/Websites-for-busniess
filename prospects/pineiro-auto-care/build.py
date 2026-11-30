@@ -16,6 +16,12 @@ HERE = Path(__file__).parent
 SRC = (HERE / "template-ferrule" / "index.html").read_text(encoding="utf-8")
 PHONE, TEL = "(305) 456-6807", "tel:+13054566807"
 MAPS = "https://www.google.com/maps/search/?api=1&amp;query=3623+E+4th+Ave+Hialeah+FL+33013"
+
+# Launch switches. Leave SITE_URL empty and PUBLISH False while this is a private demo.
+# At launch: SITE_URL = "https://their-domain.com" (no trailing slash) and PUBLISH = True, then rebuild.
+# That removes noindex and adds the canonical link, absolute hreflang links, og:url, sitemap.xml and robots.txt.
+SITE_URL = ""
+PUBLISH = False
 STAR = '<svg class="m-star" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M-13 -22.52L-13 -44A13 13 0 0 1 13 -44L13 -22.52L31.61 -33.26A13 13 0 0 1 44.61 -10.74L26 0L44.61 10.74A13 13 0 0 1 31.61 33.26L13 22.52L13 44A13 13 0 0 1 -13 44L-13 22.52L-31.61 33.26A13 13 0 0 1 -44.61 10.74L-26 0L-44.61 -10.74A13 13 0 0 1 -31.61 -33.26Z"/></svg>'
 ARROW = '<svg class="m-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'
 FAVICON = "data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23e3262f'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%23ffffff'%3EP%3C%2Ftext%3E%3C%2Fsvg%3E"
@@ -98,6 +104,39 @@ T = {
 }
 
 
+def schema(t):
+    """AutoRepair structured data (schema.org) from the confirmed facts. No aggregateRating: Google does not show
+    stars for reviews a business marks up about itself, and the 5.0 comes from Birdeye, not this site."""
+    import json
+    es = t["lang"] == "es"
+    services = (["Cambio de aceite", "Frenos", "Alineamiento láser", "Gomas nuevas"] if es
+                else ["Oil changes", "Brakes", "Laser alignment", "New tires"])
+    data = {
+        "@context": "https://schema.org",
+        "@type": "AutoRepair",
+        "name": "Piñeiro Auto Care",
+        "alternateName": "Pineiro Auto Care",
+        "description": t["desc"],
+        "telephone": "+1-305-456-6807",
+        "address": {"@type": "PostalAddress", "streetAddress": "3623 E 4th Ave", "addressLocality": "Hialeah",
+                    "addressRegion": "FL", "postalCode": "33013", "addressCountry": "US"},
+        "areaServed": {"@type": "City", "name": "Hialeah"},
+        "foundingDate": "2007",
+        "knowsLanguage": ["es", "en"],
+        "openingHoursSpecification": [
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00"},
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:00", "closes": "11:30"}],
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Servicios" if es else "Services",
+                            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in services]},
+        "inLanguage": "es" if es else "en",
+    }
+    if SITE_URL:
+        data["url"] = SITE_URL + ("/es/" if es else "/")
+        data["image"] = SITE_URL + "/share.jpg"
+        data["@id"] = SITE_URL + "/#business"
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+
+
 def img(r, pid, alt, extra='loading="lazy"', w=1600, h=1067):
     src = f"{r}assets/img/{pid}" if "/" in pid else f"{r}assets/img/photo-{pid}-960.jpg"
     return f'<img src="{src}" width="{w}" height="{h}" alt="{alt}" {extra}>'
@@ -123,9 +162,23 @@ def page(t):
     h = re.sub(r"<title>.*?</title>", f"<title>{t['title']}</title>", h)
     h = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m.group(1) + t["desc"], h)
     h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + t["title"], h)
-    h = h.replace('<meta property="og:image" content="https://your-domain.example/preview.png" data-8b-placeholder="og-image">', f'<meta property="og:image" content="{r}share.jpg">')
+    h = h.replace('<meta property="og:image" content="https://your-domain.example/preview.png" data-8b-placeholder="og-image">', f'<meta property="og:image" content="{(SITE_URL + "/") if SITE_URL else r}share.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">')
     h = re.sub(r'<link rel="icon" href="[^"]*" data-8b-placeholder="favicon">', f'<link rel="icon" href="{FAVICON}">', h)
-    h = h.replace('<meta name="generator" content="8B Templates">', '<meta name="generator" content="8B Templates">\n<meta name="robots" content="noindex, nofollow">\n' + f'<link rel="alternate" hreflang="{t["other_lang"]}" href="{t["other"]}">')
+    head = ['<meta name="generator" content="8B Templates">']
+    if not PUBLISH:
+        head.append('<meta name="robots" content="noindex, nofollow">')
+    if SITE_URL:
+        here = SITE_URL + ("/" if t["lang"] == "en" else "/es/")
+        head += [f'<link rel="canonical" href="{here}">',
+                 f'<link rel="alternate" hreflang="en" href="{SITE_URL}/">',
+                 f'<link rel="alternate" hreflang="es" href="{SITE_URL}/es/">',
+                 f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/">',
+                 f'<meta property="og:url" content="{here}">']
+    else:
+        head.append(f'<link rel="alternate" hreflang="{t["other_lang"]}" href="{t["other"]}">')
+    head.append(f'<meta property="og:locale" content="{"en_US" if t["lang"] == "en" else "es_US"}">')
+    head.append(schema(t))
+    h = h.replace('<meta name="generator" content="8B Templates">', "\n".join(head))
 
     nav_links = "".join(f'<li><a class="m-btn-3" href="{a}"><span>{b}</span></a></li>' for a, b in t["nav"])
     nav_links += f'<li><a class="m-btn-3" href="{t["other"]}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}"><span>{t["other_label"]}</span></a></li>'
@@ -304,3 +357,16 @@ for key, out in (("en", HERE / "demo" / "index.html"), ("es", HERE / "demo" / "e
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page(T[key]), encoding="utf-8")
     print("wrote", out.relative_to(HERE))
+
+if SITE_URL and PUBLISH:
+    (HERE / "demo" / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>{SITE_URL}/</loc><xhtml:link rel="alternate" hreflang="es" href="{SITE_URL}/es/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}/"/></url>
+  <url><loc>{SITE_URL}/es/</loc><xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}/"/><xhtml:link rel="alternate" hreflang="es" href="{SITE_URL}/es/"/></url>
+</urlset>
+""", encoding="utf-8")
+    (HERE / "demo" / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    print("wrote sitemap.xml and robots.txt")
+else:
+    for f in ("sitemap.xml", "robots.txt"):
+        (HERE / "demo" / f).unlink(missing_ok=True)

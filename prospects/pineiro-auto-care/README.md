@@ -63,7 +63,7 @@ derived from a customer's Google photo (Frank Quintana). Owner must approve it, 
 launch, and confirm or strike those services.
 
 Five of the shop's own photos, posted by the business on its Google profile ("By owner"), are in
-`demo/assets/img/owner/` (sources in `owner-sources.txt`): shopfront by day (hero) and night (contact), lifts (oil
+`demo/assets/img/owner/` (sources in `owner-sources.txt`): shopfront by day (contact), lifts (oil
 changes), Hunter alignment machine (alignment), alignment rack (call section). Used in the private demo only; ask the
 owner to approve them, or send originals, before launch. Brakes and tires still use stand-ins.
 
@@ -74,6 +74,19 @@ Shot list for real photos: a brake job and a tire on the changer in their own ba
 
 ### Copy to confirm with the owner
 Service lines describe each job in general terms; confirm them, plus Saturday hours, before showing.
+
+## SEO (set up 2026-11-30)
+- In the page now: title and description with services, city and phone; one h1; alt text on every photo; English and
+  Spanish linked with hreflang; schema.org **AutoRepair** data (name, address, phone, hours, services, since 2007,
+  Spanish and English) in each language; a 1200x630 share image (`demo/share.jpg`, from the cover); images
+  compressed (about 1.6 MB total).
+- No review stars in the data on purpose: Google ignores reviews a business marks up about itself, and the 5.0 is
+  Birdeye's.
+- **At launch**, in `build.py`: set `SITE_URL = "https://their-domain"` and `PUBLISH = True`, then rebuild. That
+  removes `noindex` and adds the canonical link, absolute hreflang links, og:url, `sitemap.xml` and `robots.txt`
+  (tested with a fake domain).
+- **Off-site, biggest local win:** change the website link on their Google Business Profile from the dead
+  `business.site` address to the new domain (owner's account), and submit the sitemap in Google Search Console.
 
 ## Before it could go live (only if they sign)
 - Owner confirms every fact above, hours especially; approves services wording.
