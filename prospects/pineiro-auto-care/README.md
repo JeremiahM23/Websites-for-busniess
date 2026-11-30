@@ -25,6 +25,9 @@ Not used (unconfirmed): "since 2007", AC repair specialty (mentioned by one revi
 scroll animation and layout are untouched; the script swaps in Pineiro's content following `template-ferrule/AGENTS.md`.
 Edit copy or facts in `build.py`, then run `python3 prospects/pineiro-auto-care/build.py`.
 
+Colors (v4.1): signal yellow #ffc21a on deep garage green #0c1f1a, teal green #0b7a5e, concrete ground #eef0ec
+(the template's orange and cobalt replaced through its color tokens in `build.py`).
+
 Sections kept: giant staggered headline over a photo band with the Call button; a dark second screen ("Oil, brakes,
 alignment and tires."); the four services as giant words with photos; how a visit goes (3 steps on a line that fills
 blue to orange); a huge orange phone number with the 5.0 rating and three call tips; contact with hours and

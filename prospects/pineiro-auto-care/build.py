@@ -18,7 +18,7 @@ PHONE, TEL = "(305) 456-6807", "tel:+13054566807"
 MAPS = "https://www.google.com/maps/search/?api=1&amp;query=3623+E+4th+Ave+Hialeah+FL+33013"
 STAR = '<svg class="m-star" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M-13 -22.52L-13 -44A13 13 0 0 1 13 -44L13 -22.52L31.61 -33.26A13 13 0 0 1 44.61 -10.74L26 0L44.61 10.74A13 13 0 0 1 31.61 33.26L13 22.52L13 44A13 13 0 0 1 -13 44L-13 22.52L-31.61 33.26A13 13 0 0 1 -44.61 10.74L-26 0L-44.61 -10.74A13 13 0 0 1 -31.61 -33.26Z"/></svg>'
 ARROW = '<svg class="m-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'
-FAVICON = "data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23ff5b1f'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%230e0e0e'%3EP%3C%2Ftext%3E%3C%2Fsvg%3E"
+FAVICON = "data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23ffc21a'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%230c1f1a'%3EP%3C%2Ftext%3E%3C%2Fsvg%3E"
 
 T = {
   "en": dict(
@@ -271,6 +271,11 @@ def page(t):
   </div>
 </footer>''')
 
+    # palette v4.1: signal yellow on garage green (was hot orange and cobalt on black)
+    for k, v in {"--color-1": "#eef0ec", "--color-2": "#0c1f1a", "--color-3": "#ffc21a", "--color-4": "#7a5200",
+                 "--color-6": "#0b7a5e", "--color-7": "#c5ccc7", "--color-8": "#4c5853"}.items():
+        h, n = re.subn(k + r": #[0-9a-fA-F]{6};", f"{k}: {v};", h, count=1)
+        assert n, k
     # bigger tap areas on the small text links (footer, menu, "see the services")
     h = h.replace("</head>", "<style>#footer .m-link, #footer .ft__base a, .op__more, .nav__overlay-links a { display: inline-flex; align-items: center; min-height: 44px; }</style>\n</head>", 1)
     # scripts for removed parts
