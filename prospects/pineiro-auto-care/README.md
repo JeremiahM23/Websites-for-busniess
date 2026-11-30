@@ -75,6 +75,14 @@ Shot list for real photos: a brake job and a tire on the changer in their own ba
 ### Copy to confirm with the owner
 Service lines describe each job in general terms; confirm them, plus Saturday hours, before showing.
 
+## Live demo
+Unlisted link: **https://shop-preview-1e484d1c.netlify.app** (noindex, random address, sample-site note).
+Redeploy after any change (from the repo root, after `python3 prospects/pineiro-auto-care/build.py`):
+```bash
+npx -y netlify-cli deploy --site eea3dbe9-0d59-4e18-9c0a-125741f27f8d --dir prospects/pineiro-auto-care/demo --prod --no-build
+```
+If the owner says no, delete the site in Netlify (Project configuration > Delete project).
+
 ## SEO (set up 2026-11-30)
 - In the page now: title and description with services, city and phone; one h1; alt text on every photo; English and
   Spanish linked with hreflang; schema.org **AutoRepair** data (name, address, phone, hours, services, since 2007,

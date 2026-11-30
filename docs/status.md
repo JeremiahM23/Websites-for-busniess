@@ -18,7 +18,9 @@ Read this first when continuing the business work on a new computer or session.
 - Static HTML/CSS sites, hosted on Netlify, one folder per client; no WordPress.
 - Lead niche: auto repair shops (call/quote-driven, established, many with no website).
 - Bilingual English/Spanish is a selling point in this area.
-- Demo sites are never published online under a real business's name before they agree.
+- Demo sites are never published under a real business's name before they agree, with one exception (decided
+  2026-11-30): an unlisted demo at a random Netlify address, marked noindex, with the "sample site" note, shared only
+  with that owner. Take it down if they say no.
 - Password manager: Bitwarden (not set up yet).
 
 ## Waiting on the user

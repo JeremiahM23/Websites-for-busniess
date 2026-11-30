@@ -29,9 +29,12 @@ Who: **C** = Claude does it, **J** = Jeremiah does it.
 - [ ] **J** Open it on your own phone and tap Call, Directions and the language switch.
 
 ## D. Ready to show
-- [ ] **J** Netlify account (free) so the demo can live at a private link like `pineiro-demo.netlify.app`
+- [x] **J** Netlify account (free) so the demo can live at a private link like `pineiro-demo.netlify.app`
       (still marked noindex). Showing it from a link on your phone beats a laptop.
-- [ ] **C** Deploy the demo to that private link once the account exists.
+- [x] **C** Deploy the demo to that private link once the account exists.
+      Live (unlisted, noindex): https://shop-preview-1e484d1c.netlify.app (Spanish: /es/). Netlify site id
+      eea3dbe9-0d59-4e18-9c0a-125741f27f8d. Badge turned off, form detection on; the call-back form was tested live
+      and works (one "TEST - setup check" entry in Netlify > Forms, safe to delete).
 - [x] **C** (`prospects/outreach-2026-11-30.md`, with a 2-minute show-it-on-your-phone order) Update the outreach script with what we now know (since 2007, American and Asian cars, their sign's words).
 - [x] **C** (`leave-behind.html`: Spanish front, English back; open it and print, or show it on your phone; fill in your name, number and the demo link) One-page leave-behind (EN/ES): what he gets, the $1,500 Launch Site and $99/month Care Plan, next steps.
 - [x] **C** (`visit-questions.md`, 10 questions in Spanish and English) List of questions to ask him in person: Saturday hours, A/C and diagnostics, the guarantee, permission
