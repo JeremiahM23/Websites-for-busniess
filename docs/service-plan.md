@@ -68,10 +68,11 @@ Now:
 - Intake questionnaire
 - Launch checklist (main-action test on mobile + desktop)
 - One demo site for a real or sample business, plus the "close at 4" demo
+- Starter skills (written 2026-11-30, untested on a real client): client-intake, site-audit, launch-check, content-update
 
 Later, only when someone is paying:
 - Inbound SMS/email channel for the agent
 - Per-client permission config for auto-publish
 - Per-client credential isolation tooling beyond separate repos and Netlify sites
 - Usage/credit tracking per client
-- Skills for repeated work (intake, audit, launch test, content update) once we've done each 2–3 times
+- Revise the four starter skills after the first client; add new skills (e.g. brand setup) once a workflow repeats 2–3 times

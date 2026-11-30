@@ -5,6 +5,9 @@
 2. Read only the relevant client's `clients/<name>/HANDOFF.md` and `CLIENT.md`. Load only the files and skills the task needs.
 3. Business decisions live in `docs/service-plan.md`; read it only when the task needs them.
 
+## Skills
+Use the matching skill in `.claude/skills/` (client-intake, site-audit, launch-check, content-update). When a workflow repeats 2–3 times without a skill, suggest one; keep client facts out of skills.
+
 ## Never commit
 Passwords, API keys, hosting tokens, `.env` files, form submissions, customer records, analytics exports.
 Commit `.env.example` with variable names and a pointer to where an authorized person gets values

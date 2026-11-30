@@ -10,7 +10,12 @@ CLAUDE.md                 Rules every Claude session follows (start checks, comm
 docs/service-plan.md      What we sell, prices, tech defaults, build-now vs. later
 docs/secrets-and-access.md Where credentials live and who can reach what
 templates/                Reusable starter site and components (copied into new clients)
-.claude/skills/           Reusable agent skills (added once a workflow has repeated 2–3 times)
+.claude/skills/           Reusable agent skills (loaded by Claude Code automatically):
+  client-intake/          New client → CLIENT.md + short plan
+  site-audit/             One-page audit of an existing site (sales lead-in)
+  launch-check/           Fresh-clone + main-action test before "ready"
+  content-update/         Client change request → edit, preview/publish, log, reply
+prospects/<name>/         Audits for businesses that aren't clients yet
 clients/_template/        Copy this to start a new client
 clients/<client-name>/    One folder per client:
   CLIENT.md               Stable facts: goal, primary action, contacts, publishing permissions

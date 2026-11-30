@@ -1,7 +1,7 @@
 # Secrets and access
 
 ## Where credentials live
-- **Password manager** (shared agency vault; owner: TBD — decide which manager): hosting logins, domain registrar
+- **Password manager** (Bitwarden, shared agency organization vault; set up by the agency owner): hosting logins, domain registrar
   delegate access, form/booking tool logins. One vault entry per client, named `client-<name>`.
 - **Hosting provider secret store** (Netlify environment variables per site): any key the deployed site needs at build or run time.
 - **Local `.env`** (git-ignored): copied from the client's `.env.example`, filled from the vault. Never committed.
