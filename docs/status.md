@@ -33,6 +33,7 @@ Read this first when continuing the business work on a new computer or session.
   (prospect research and demo are visible to anyone while public).
 
 ## Next actions
+0. Work through `prospects/pineiro-auto-care/CHECKLIST.md` (sections A–D) before presenting the demo.
 1. If Trebol or El Patron want a sample: build a demo like Pineiro's (El Patron: link their existing booking tool).
 2. If Pineiro is interested: run `client-intake`, move `prospects/pineiro-auto-care` to `clients/pineiro-auto-care`.
 3. First real client site → verify setup from a fresh clone (`launch-check`) and build the reusable template.
