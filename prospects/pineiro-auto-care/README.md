@@ -67,12 +67,10 @@ Five of the shop's own photos, posted by the business on its Google profile ("By
 changes), Hunter alignment machine (alignment), alignment rack (call section). Used in the private demo only; ask the
 owner to approve them, or send originals, before launch. Brakes and tires still use stand-ins.
 
-### Stand-in photos (replace before launch)
-Wikimedia Commons, credited in `demo/credits.html`: hero (mechanic beside a car on a lift), oil (dipstick),
-brakes (hands on a hub), alignment (suspension work), tires (a tire shop), the call section (a two-post lift),
-contact (an old car in a lamp-lit workshop). Shot list for the owner: shopfront and
-its sign from the street, the bays from the door, a car on the lift, the alignment machine, hands on a brake job,
-the tire rack, the team (with permission).
+### AI images (replace or approve before launch)
+Brakes (`demo/assets/img/ai/brakes.jpg`) and tires (`demo/assets/img/ai/tires.jpg`) are AI-made images of generic
+shop work, supplied by Jeremiah; they don't claim to be this shop. No Wikimedia stand-ins remain.
+Shot list for real photos: a brake job and a tire on the changer in their own bays, the shopfront at sunset.
 
 ### Copy to confirm with the owner
 Service lines describe each job in general terms; confirm them, plus Saturday hours, before showing.
