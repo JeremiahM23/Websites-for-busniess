@@ -94,3 +94,18 @@ working with no change on Google's side (needs access to his domain account). Re
 "The website button on your Google listing opens an error page. Here's what customers could see instead, in Spanish and
 English." Lead with the 404 (show it on the phone), then the demo. Mention the free TPMS check banner and TechNet sign
 are now on the site too.
+
+## Design skills pass (2026-12-01)
+Skills run: impeccable (polish + craft floor; its launcher downloads a binary, so its "launcher unavailable" path was
+used and its detector did not run), mobile-native, emil-design-eng, design-taste-frontend (`consistency.mjs`, the
+gate's checker, at 1440 and 390 px).
+Fixed: body and label contrast to 7:1 (`--color-3` #4a4c47, open-now green #155c35, ink on the blue "Free" tab);
+sharper photos (1920 px shopfront and lift, `sizes` per placement, including the tall phone crops); thumb-sized
+footer and inline links; a skip link; no gray tap flash, no double-tap delay, unselectable button labels;
+press feedback (scale .97, 140 ms ease-out); themed text selection, scrollbar, caret and form accent; a theme-color
+for the phone status bar.
+Checker FAILs left on purpose: real phone, street and postcode (OVERRIDES §1); section height, one-section,
+hero-screen, flush, off-grid, container-edges and other layout rhythm items from the Ohmstead template (OVERRIDES §3,
+advisory); button-shape (the template's clip-path hover fill); "collide" on phones (the rooms list scrolls under the
+sticky photo frame by design, a moment at a time). Not checked: real-phone feel (tap, keyboard), scroll motion (the
+in-app browser has reduced motion on).

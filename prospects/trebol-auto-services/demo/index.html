@@ -15,9 +15,10 @@
 <meta name="generator" content="8B Templates">
 <meta name="robots" content="noindex, nofollow">
 <link rel="alternate" hreflang="es" href="es/">
+<meta name="theme-color" content="#0f2a1c">
 <meta property="og:locale" content="en_US">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "Trebol Auto Services", "alternateName": "Trebol Auto Service Inc", "description": "TechNet Professional auto repair shop in Hialeah, in business since 1993: repairs, oil changes, new and used tires, flat repair and a free tire pressure light check at 1710 W 41st St. Rated 5.0 on Google. Call (305) 825-8144.", "telephone": "+1-305-825-8144", "address": {"@type": "PostalAddress", "streetAddress": "1710 W 41st St, Bay 1 & 2", "addressLocality": "Hialeah", "addressRegion": "FL", "postalCode": "33012", "addressCountry": "US"}, "areaServed": {"@type": "City", "name": "Hialeah"}, "foundingDate": "1993", "legalName": "Trebol Auto Service, Inc.", "knowsLanguage": ["es", "en"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "16:00"}], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Auto repair"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Oil changes"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "New and used tires"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Flat tire repair"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "TPMS light check"}}]}, "inLanguage": "en", "paymentAccepted": "Credit card, debit card, NFC mobile payments", "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Wheelchair-accessible entrance", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wheelchair-accessible parking lot", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Restroom", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Waiting room", "value": true}]}</script>
-<link rel="preload" as="image" href="assets/img/shop/shopfront.jpg" imagesrcset="assets/img/shop/shopfront-640.jpg 640w, assets/img/shop/shopfront-960.jpg 960w, assets/img/shop/shopfront.jpg 1280w" imagesizes="(max-width: 760px) 100vw, 60vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/shop/shopfront.jpg" imagesrcset="assets/img/shop/shopfront-640.jpg 640w, assets/img/shop/shopfront-960.jpg 960w, assets/img/shop/shopfront.jpg 1280w, assets/img/shop/shopfront-1920.jpg 1920w" imagesizes="(max-width: 760px) 130vw, 84vw" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trebol Auto Services — Certified auto repair in Hialeah, FL">
 <meta property="og:description" content="TechNet Professional auto repair shop in Hialeah, in business since 1993: repairs, oil changes, new and used tires, flat repair and a free tire pressure light check at 1710 W 41st St. Rated 5.0 on Google. Call (305) 825-8144.">
@@ -56,7 +57,7 @@
 :root {
   --color-1: #f7f6f2;
   --color-2: #1b2420;
-  --color-3: #575953;
+  --color-3: #4a4c47;
   --color-4: #dfdcd4;
   --color-5: #a9c1f2;
   --color-6: #0f2a1c;
@@ -554,15 +555,33 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 #footer .footer__word { margin-bottom: 0; }
 #footer .footer__sub { margin: clamp(4px, 1vw, 14px) 0 clamp(40px, 6vw, 80px) .06em; font-size: clamp(13px, 2.7vw, 40px); font-weight: 400; letter-spacing: .34em; line-height: 1; text-transform: uppercase; color: var(--color-7); }
 #opening .op-photo > img { object-position: 50% 12%; }
-#opening .op-aside b { font-weight: 500; color: #1f7a45; }
+#opening .op-aside b { font-weight: 500; color: #155c35; }
 #opening .op-photo .m-notch__tab .m-btn { min-height: 52px; font-size: 17px; }
-#charge .charge__tab strong { color: #1b2420; }
+#charge .charge__tab strong, #charge .charge__tab span { color: #1b2420; }
 .contact__status:empty { display: none; }
 @media (max-width: 760px) { #opening .op-photo > img { object-position: 50% 20%; } }
+/* phone feel (mobile-native): no gray tap flash, no double-tap delay, button labels not selectable */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, summary, select { touch-action: manipulation; }
+.m-btn, .m-btn-2, .m-icon-btn, summary { -webkit-user-select: none; user-select: none; }
+/* press feedback (emil-design-eng): answers the finger on press, not on release */
+.m-btn, .m-btn-2, .m-icon-btn { transition: transform 140ms cubic-bezier(.23, 1, .32, 1), color .3s, border-color .3s; }
+.m-btn:active, .m-btn-2:active, .m-icon-btn:active { transform: scale(.97); }
+/* browser surfaces in the palette (impeccable craft floor) */
+::selection { background: #a9c1f2; color: #1b2420; }
+html { scrollbar-color: #1f8a5a #0f2a1c; accent-color: #1f8a5a; }
+.m-field__input { caret-color: #1f8a5a; }
+/* thumb-sized tap targets for the small text links */
+#footer .m-link-2, #opening .op-second__cta .m-link, #contact .contact__details .m-link, #opening .op-aside .m-link { display: inline-flex; align-items: center; min-height: 44px; }
+#footer .footer__col ul { display: grid; gap: 4px; }
+/* skip link: first tab stop, visible only on focus */
+.skip-link { position: fixed; z-index: 100; top: 10px; left: 10px; padding: 12px 18px; border-radius: 6px; background: #1b2420; color: #f7f6f2; font-weight: 500; transform: translateY(-160%); transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
+.skip-link:focus-visible { transform: none; }
 </style>
 </head>
 <body>
 <!-- navigation: bar with the logo mark and wordmark, four links, phone and a Book a visit button; a Menu button and full-screen overlay on narrow screens -->
+<a class="skip-link" href="#opening">Skip to content</a>
 <header id="navigation" data-8b-section="navigation">
   <div class="nav__bar">
     <a class="nav__logo" href="#opening" aria-label="Trebol Auto Services, back to the top">
@@ -597,7 +616,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- opening: one aqua sheet with the h1, a short note, two links and a numbered three-step process (animation: scene:opening) -->
 <section id="opening" data-8b-section="opening" aria-labelledby="opening-title">
   <div class="op-stage">
-    <div class="op-ground"><div class="op-ground__drift"><img src="assets/img/shop/lift.jpg" srcset="assets/img/shop/lift-640.jpg 640w, assets/img/shop/lift-960.jpg 960w, assets/img/shop/lift.jpg 1280w" sizes="(max-width: 760px) 100vw, 60vw" width="1600" height="1200" alt="" loading="eager" aria-hidden="true"></div></div>
+    <div class="op-ground"><div class="op-ground__drift"><img src="assets/img/shop/lift.jpg" srcset="assets/img/shop/lift-640.jpg 640w, assets/img/shop/lift-960.jpg 960w, assets/img/shop/lift.jpg 1280w, assets/img/shop/lift-1920.jpg 1920w" sizes="(max-width: 760px) 260vw, 110vw" width="1600" height="1200" alt="" loading="eager" aria-hidden="true"></div></div>
     <div class="op-sheet m-surface">
       <div class="op-hero">
         <div class="op-title-wrap"><h1 class="m-text-2 op-title" id="opening-title">Certified auto repair in Hialeah, since 1993</h1></div>
@@ -607,7 +626,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div></div>
       </div>
       <figure class="m-notch op-photo">
-        <img src="assets/img/shop/shopfront.jpg" srcset="assets/img/shop/shopfront-640.jpg 640w, assets/img/shop/shopfront-960.jpg 960w, assets/img/shop/shopfront.jpg 1280w" sizes="(max-width: 760px) 100vw, 60vw" width="1600" height="1200" alt="The Trebol Auto Service shopfront: blue walls, the green clover sign and the TechNet Automotive Service sign over the doors" fetchpriority="high">
+        <img src="assets/img/shop/shopfront.jpg" srcset="assets/img/shop/shopfront-640.jpg 640w, assets/img/shop/shopfront-960.jpg 960w, assets/img/shop/shopfront.jpg 1280w, assets/img/shop/shopfront-1920.jpg 1920w" sizes="(max-width: 760px) 130vw, 84vw" width="1600" height="1200" alt="The Trebol Auto Service shopfront: blue walls, the green clover sign and the TechNet Automotive Service sign over the doors" fetchpriority="high">
         <div class="m-notch__tab"><a class="m-btn" href="tel:+13058258144"><span class="m-btn__label">(305) 825-8144</span><svg class="m-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
       </figure>
     </div>
@@ -679,27 +698,27 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </ol>
       <div class="rooms__frame" data-8b-items=":scope > figure" data-8b-fixed="6">
         <figure class="m-notch rooms__photo">
-          <img src="assets/img/shop/at-the-wheel.jpg" srcset="assets/img/shop/at-the-wheel-640.jpg 640w, assets/img/shop/at-the-wheel-960.jpg 960w, assets/img/shop/at-the-wheel.jpg 1280w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="1600" alt="A Trebol mechanic working at the rear wheel of a car on the lift" loading="lazy">
+          <img src="assets/img/shop/at-the-wheel.jpg" srcset="assets/img/shop/at-the-wheel-640.jpg 640w, assets/img/shop/at-the-wheel-960.jpg 960w, assets/img/shop/at-the-wheel.jpg 1280w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="1600" alt="A Trebol mechanic working at the rear wheel of a car on the lift" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Certified technician</span></div>
         </figure>
         <figure class="m-notch rooms__photo">
-          <img src="assets/img/shop/bays.jpg" srcset="assets/img/shop/bays-640.jpg 640w, assets/img/shop/bays-960.jpg 960w, assets/img/shop/bays.jpg 1280w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="1600" alt="Two blue lifts and a tool cabinet in the Trebol bays" loading="lazy">
+          <img src="assets/img/shop/bays.jpg" srcset="assets/img/shop/bays-640.jpg 640w, assets/img/shop/bays-960.jpg 960w, assets/img/shop/bays.jpg 1280w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="1600" alt="Two blue lifts and a tool cabinet in the Trebol bays" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Two bays</span></div>
         </figure>
         <figure class="m-notch rooms__photo">
-          <img src="assets/img/shop/dashboard.jpg" srcset="assets/img/shop/dashboard-640.jpg 640w, assets/img/shop/dashboard-960.jpg 960w, assets/img/shop/dashboard.jpg 1280w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="1600" alt="The gauges and steering wheel of a car, seen from the driver's seat" loading="lazy">
+          <img src="assets/img/shop/dashboard.jpg" srcset="assets/img/shop/dashboard-640.jpg 640w, assets/img/shop/dashboard-960.jpg 960w, assets/img/shop/dashboard.jpg 1280w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="1600" alt="The gauges and steering wheel of a car, seen from the driver's seat" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Free check</span></div>
         </figure>
         <figure class="m-notch rooms__photo">
-          <img src="assets/img/shop/wheel.jpg" srcset="assets/img/shop/wheel-640.jpg 640w, assets/img/shop/wheel-960.jpg 960w, assets/img/shop/wheel.jpg 1280w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="1600" alt="A front wheel and tire in the shop, the hood open above it" loading="lazy">
+          <img src="assets/img/shop/wheel.jpg" srcset="assets/img/shop/wheel-640.jpg 640w, assets/img/shop/wheel-960.jpg 960w, assets/img/shop/wheel.jpg 1280w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="1600" alt="A front wheel and tire in the shop, the hood open above it" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">New and used</span></div>
         </figure>
         <figure class="m-notch rooms__photo">
-          <img src="assets/img/shop/rear.jpg" srcset="assets/img/shop/rear-640.jpg 640w, assets/img/shop/rear-960.jpg 960w, assets/img/shop/rear.jpg 1280w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="1600" alt="The back of a car parked in the shop between the lifts" loading="lazy">
+          <img src="assets/img/shop/rear.jpg" srcset="assets/img/shop/rear-640.jpg 640w, assets/img/shop/rear-960.jpg 960w, assets/img/shop/rear.jpg 1280w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="1600" alt="The back of a car parked in the shop between the lifts" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">We repair flats</span></div>
         </figure>
         <figure class="m-notch rooms__photo">
-          <img src="assets/img/shop/bay-rear.jpg" srcset="assets/img/shop/bay-rear-640.jpg 640w, assets/img/shop/bay-rear-960.jpg 960w, assets/img/shop/bay-rear.jpg 1280w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="1600" alt="A car in the Trebol bay between the blue lift columns" loading="lazy">
+          <img src="assets/img/shop/bay-rear.jpg" srcset="assets/img/shop/bay-rear-640.jpg 640w, assets/img/shop/bay-rear-960.jpg 960w, assets/img/shop/bay-rear.jpg 1280w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="1600" alt="A car in the Trebol bay between the blue lift columns" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Diagnostics</span></div>
         </figure>
       </div>
@@ -712,11 +731,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <h2 class="m-text-2 tidy__title" id="tidy-title" data-8b-motion="lines" data-8b-split="lines">A spotless shop with a waiting room</h2>
   <div class="tidy__grid">
     <figure class="m-notch-2 tidy__wide" data-8b-motion="notch">
-      <img src="assets/img/shop/lift.jpg" srcset="assets/img/shop/lift-640.jpg 640w, assets/img/shop/lift-960.jpg 960w, assets/img/shop/lift.jpg 1280w" sizes="(max-width: 760px) 100vw, 60vw" width="1600" height="1200" alt="A car on the lift in a clean Trebol bay" loading="lazy">
+      <img src="assets/img/shop/lift.jpg" srcset="assets/img/shop/lift-640.jpg 640w, assets/img/shop/lift-960.jpg 960w, assets/img/shop/lift.jpg 1280w, assets/img/shop/lift-1920.jpg 1920w" sizes="(max-width: 760px) 92vw, 62vw" width="1600" height="1200" alt="A car on the lift in a clean Trebol bay" loading="lazy">
       <div class="m-notch-2__tab"><span class="m-text-5">Bay 1 &amp; 2, West 41st St</span></div>
     </figure>
     <figure class="m-notch-2 tidy__small" data-8b-motion="notch">
-      <img src="assets/img/shop/interior.jpg" srcset="assets/img/shop/interior-640.jpg 640w, assets/img/shop/interior-960.jpg 960w, assets/img/shop/interior.jpg 1280w" sizes="(max-width: 760px) 100vw, 60vw" width="1200" height="1600" alt="The driver's side of a car being worked on in the shop" loading="lazy">
+      <img src="assets/img/shop/interior.jpg" srcset="assets/img/shop/interior-640.jpg 640w, assets/img/shop/interior-960.jpg 960w, assets/img/shop/interior.jpg 1280w" sizes="(max-width: 760px) 92vw, 30vw" width="1200" height="1600" alt="The driver's side of a car being worked on in the shop" loading="lazy">
     </figure>
     <ul class="tidy__notes" data-8b-items=":scope > li">
       <li class="m-rule" data-8b-motion="rule">
@@ -739,7 +758,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="charge" data-8b-section="charge" aria-labelledby="charge-title">
   <div class="charge__panel">
     <div class="charge__view">
-      <img src="assets/img/shop/shopfront.jpg" srcset="assets/img/shop/shopfront-640.jpg 640w, assets/img/shop/shopfront-960.jpg 960w, assets/img/shop/shopfront.jpg 1280w" sizes="(max-width: 760px) 100vw, 60vw" width="1600" height="1200" alt="The Trebol shopfront with its banner: TPMS light on? We'll check it for free" loading="lazy" style="object-position: 8% 30%">
+      <img src="assets/img/shop/shopfront.jpg" srcset="assets/img/shop/shopfront-640.jpg 640w, assets/img/shop/shopfront-960.jpg 960w, assets/img/shop/shopfront.jpg 1280w, assets/img/shop/shopfront-1920.jpg 1920w" sizes="(max-width: 760px) 240vw, 100vw" width="1600" height="1200" alt="The Trebol shopfront with its banner: TPMS light on? We'll check it for free" loading="lazy" style="object-position: 8% 30%">
     </div>
     <div class="charge__sheet m-surface">
       <h2 class="m-text-3" id="charge-title">Tire pressure light on? We'll check it for free</h2>
@@ -840,7 +859,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- contact: a visit form and contact details on a sheet over an aerial photo of terraced houses -->
 <section id="contact" data-8b-section="contact" aria-labelledby="contact-title">
   <div class="contact__panel">
-    <img class="contact__view" src="assets/img/shop/shopfront.jpg" srcset="assets/img/shop/shopfront-640.jpg 640w, assets/img/shop/shopfront-960.jpg 960w, assets/img/shop/shopfront.jpg 1280w" sizes="(max-width: 760px) 100vw, 60vw" width="1600" height="1200" alt="The Trebol Auto Service shopfront on West 41st Street" loading="lazy">
+    <img class="contact__view" src="assets/img/shop/shopfront.jpg" srcset="assets/img/shop/shopfront-640.jpg 640w, assets/img/shop/shopfront-960.jpg 960w, assets/img/shop/shopfront.jpg 1280w, assets/img/shop/shopfront-1920.jpg 1920w" sizes="(max-width: 760px) 380vw, 100vw" width="1600" height="1200" alt="The Trebol Auto Service shopfront on West 41st Street" loading="lazy">
     <div class="contact__sheet m-surface">
       <div class="contact__head">
         <h2 class="m-text-2" id="contact-title" data-8b-motion="lines" data-8b-split="lines">Tell us what the car is doing</h2>

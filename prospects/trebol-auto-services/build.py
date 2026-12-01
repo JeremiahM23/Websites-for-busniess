@@ -52,7 +52,7 @@ T = {
     title="Trebol Auto Services — Certified auto repair in Hialeah, FL",
     desc="TechNet Professional auto repair shop in Hialeah, in business since 1993: repairs, oil changes, new and used tires, flat repair and a free tire pressure light check at 1710 W 41st St. Rated 5.0 on Google. Call (305) 825-8144.",
     nav=[("#rooms", "Services"), ("#charge", "Free tire check"), ("#reviews", "Reviews"), ("#contact", "Hours")],
-    menu="Menu", close="Close", call="Call the shop", top="Trebol Auto Services, back to the top",
+    menu="Menu", close="Close", skip="Skip to content", call="Call the shop", top="Trebol Auto Services, back to the top",
     h1="Certified auto repair in Hialeah, since 1993",
     aside="A TechNet Professional shop with an AATI certified technician on West 41st Street. Rated 5.0 on Google.",
     hero_alt="The Trebol Auto Service shopfront: blue walls, the green clover sign and the TechNet Automotive Service sign over the doors",
@@ -130,7 +130,7 @@ T = {
     title="Trebol Auto Services — Taller mecánico certificado en Hialeah, FL",
     desc="Taller TechNet Professional en Hialeah, abierto desde 1993: mecánica, cambio de aceite, gomas nuevas y usadas, ponches y revisión gratis de la luz de presión de las gomas en 1710 W 41st St. 5.0 en Google. Llame al (305) 825-8144.",
     nav=[("#rooms", "Servicios"), ("#charge", "Revisión gratis"), ("#reviews", "Reseñas"), ("#contact", "Horario")],
-    menu="Menú", close="Cerrar", call="Llamar al taller", top="Trebol Auto Services, volver arriba",
+    menu="Menú", close="Cerrar", skip="Ir al contenido", call="Llamar al taller", top="Trebol Auto Services, volver arriba",
     h1="Taller mecánico certificado en Hialeah, desde 1993",
     aside="Taller TechNet Professional con técnico certificado AATI en la calle 41 oeste. 5.0 en Google.",
     hero_alt="La fachada de Trebol Auto Service: paredes azules, el letrero verde del trébol y el letrero de TechNet sobre las puertas",
@@ -223,11 +223,12 @@ def schema(t):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
-def img(r, name, alt, w, h, extra='loading="lazy"', cls=""):
+def img(r, name, alt, w, h, extra='loading="lazy"', cls="", sizes="(max-width: 760px) 100vw, 60vw"):
     src = f"{r}assets/img/{name}"
     c = f' class="{cls}"' if cls else ""
-    return (f'<img{c} src="{src}.jpg" srcset="{src}-640.jpg 640w, {src}-960.jpg 960w, {src}.jpg 1280w" '
-            f'sizes="(max-width: 760px) 100vw, 60vw" width="{w}" height="{h}" alt="{alt}" {extra}>')
+    big = f", {src}-1920.jpg 1920w" if (HERE / "demo" / "assets" / "img" / f"{name}-1920.jpg").exists() else ""
+    return (f'<img{c} src="{src}.jpg" srcset="{src}-640.jpg 640w, {src}-960.jpg 960w, {src}.jpg 1280w{big}" '
+            f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {extra}>')
 
 
 def replace_block(html, start_pat, end_tag, new):
@@ -264,10 +265,11 @@ def page(t):
                  f'<meta property="og:url" content="{here}">']
     else:
         head.append(f'<link rel="alternate" hreflang="{t["other_lang"]}" href="{t["other"]}">')
+    head.append('<meta name="theme-color" content="#0f2a1c">')
     head.append(f'<meta property="og:locale" content="{"es_US" if es else "en_US"}">')
     head.append(schema(t))
     cov = f"{r}assets/img/shop/shopfront"
-    head.append(f'<link rel="preload" as="image" href="{cov}.jpg" imagesrcset="{cov}-640.jpg 640w, {cov}-960.jpg 960w, {cov}.jpg 1280w" imagesizes="(max-width: 760px) 100vw, 60vw" fetchpriority="high">')
+    head.append(f'<link rel="preload" as="image" href="{cov}.jpg" imagesrcset="{cov}-640.jpg 640w, {cov}-960.jpg 960w, {cov}.jpg 1280w, {cov}-1920.jpg 1920w" imagesizes="(max-width: 760px) 130vw, 84vw" fetchpriority="high">')
     h = h.replace('<meta name="generator" content="8B Templates">', "\n".join(head))
 
     # navigation
@@ -275,7 +277,8 @@ def page(t):
     links += f'<li><a class="m-link" href="{t["other"]}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other_label"]}</a></li>'
     mlinks = "".join(f'<li><a class="m-text-3" href="{a}">{b}</a></li>' for a, b in t["nav"])
     mlinks += f'<li><a class="m-text-3" href="{t["other"]}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other_label"]}</a></li>'
-    h = replace_block(h, r'<header id="navigation"', "</header>", f'''<header id="navigation" data-8b-section="navigation">
+    h = replace_block(h, r'<header id="navigation"', "</header>", f'''<a class="skip-link" href="#opening">{t['skip']}</a>
+<header id="navigation" data-8b-section="navigation">
   <div class="nav__bar">
     <a class="nav__logo" href="#opening" aria-label="{t['top']}">
       {SWOOSH}{CLOVER}
@@ -313,7 +316,7 @@ def page(t):
         </li>''' for a, b in t["steps"])
     h = replace_block(h, r'<section id="opening"', "</section>", f'''<section id="opening" data-8b-section="opening" aria-labelledby="opening-title">
   <div class="op-stage">
-    <div class="op-ground"><div class="op-ground__drift">{img(r, "shop/lift", t['ground_alt'], 1600, 1200, 'loading="eager" aria-hidden="true"').replace(f'alt="{t["ground_alt"]}"', 'alt=""')}</div></div>
+    <div class="op-ground"><div class="op-ground__drift">{img(r, "shop/lift", t['ground_alt'], 1600, 1200, 'loading="eager" aria-hidden="true"', sizes="(max-width: 760px) 260vw, 110vw").replace(f'alt="{t["ground_alt"]}"', 'alt=""')}</div></div>
     <div class="op-sheet m-surface">
       <div class="op-hero">
         <div class="op-title-wrap"><h1 class="m-text-2 op-title" id="opening-title">{t['h1']}</h1></div>
@@ -323,7 +326,7 @@ def page(t):
         </div></div>
       </div>
       <figure class="m-notch op-photo">
-        {img(r, "shop/shopfront", t['hero_alt'], 1600, 1200, 'fetchpriority="high"')}
+        {img(r, "shop/shopfront", t['hero_alt'], 1600, 1200, 'fetchpriority="high"', sizes="(max-width: 760px) 130vw, 84vw")}
         <div class="m-notch__tab"><a class="m-btn" href="{TEL}"><span class="m-btn__label">{PHONE}</span>{ARROW}</a></div>
       </figure>
     </div>
@@ -350,7 +353,7 @@ def page(t):
           <p class="m-text-6">{p}</p>
         </li>''' for n, p, *_ in t["rooms"])
     figs = "\n".join(f'''        <figure class="m-notch rooms__photo">
-          {img(r, ph, alt, 1200, 1600)}
+          {img(r, ph, alt, 1200, 1600, sizes="(max-width: 760px) 92vw, 40vw")}
           <div class="m-notch__tab"><span class="m-text-5">{tab}</span></div>
         </figure>''' for _, _, ph, alt, tab in t["rooms"])
     h = replace_block(h, r'<section id="rooms"', "</section>", f'''<section id="rooms" data-8b-section="rooms" aria-labelledby="rooms-title">
@@ -380,11 +383,11 @@ def page(t):
   <h2 class="m-text-2 tidy__title" id="tidy-title" data-8b-motion="lines" data-8b-split="lines">{t['tidy_title']}</h2>
   <div class="tidy__grid">
     <figure class="m-notch-2 tidy__wide" data-8b-motion="notch">
-      {img(r, "shop/lift", t['tidy_wide_alt'], 1600, 1200)}
+      {img(r, "shop/lift", t['tidy_wide_alt'], 1600, 1200, sizes="(max-width: 760px) 92vw, 62vw")}
       <div class="m-notch-2__tab"><span class="m-text-5">{t['tidy_tab']}</span></div>
     </figure>
     <figure class="m-notch-2 tidy__small" data-8b-motion="notch">
-      {img(r, "shop/interior", t['tidy_small_alt'], 1200, 1600)}
+      {img(r, "shop/interior", t['tidy_small_alt'], 1200, 1600, sizes="(max-width: 760px) 92vw, 30vw")}
     </figure>
     <ul class="tidy__notes" data-8b-items=":scope > li">
 {notes}
@@ -397,7 +400,7 @@ def page(t):
     h = replace_block(h, r'<section id="charge"', "</section>", f'''<section id="charge" data-8b-section="charge" aria-labelledby="charge-title">
   <div class="charge__panel">
     <div class="charge__view">
-      {img(r, "shop/shopfront", t['ch_alt'], 1600, 1200, 'loading="lazy" style="object-position: 8% 30%"')}
+      {img(r, "shop/shopfront", t['ch_alt'], 1600, 1200, 'loading="lazy" style="object-position: 8% 30%"', sizes="(max-width: 760px) 240vw, 100vw")}
     </div>
     <div class="charge__sheet m-surface">
       <h2 class="m-text-3" id="charge-title">{t['ch_title']}</h2>
@@ -484,7 +487,7 @@ def page(t):
     jobs = "".join(f"<option>{j}</option>" for j in t["jobs"])
     h = replace_block(h, r'<section id="contact"', "</section>", f'''<section id="contact" data-8b-section="contact" aria-labelledby="contact-title">
   <div class="contact__panel">
-    {img(r, "shop/shopfront", t['ct_alt'], 1600, 1200, 'loading="lazy"', "contact__view")}
+    {img(r, "shop/shopfront", t['ct_alt'], 1600, 1200, 'loading="lazy"', "contact__view", sizes="(max-width: 760px) 380vw, 100vw")}
     <div class="contact__sheet m-surface">
       <div class="contact__head">
         <h2 class="m-text-2" id="contact-title" data-8b-motion="lines" data-8b-split="lines">{t['ct_title']}</h2>
@@ -558,7 +561,7 @@ def page(t):
 </script>""", h, flags=re.S)
 
     # palette: the shop's own building and sign. Dark clover green ground, cream sheets, building blue as the accent.
-    for k, v in {"--color-1": "#f7f6f2", "--color-2": "#1b2420", "--color-4": "#dfdcd4", "--color-5": "#a9c1f2",
+    for k, v in {"--color-1": "#f7f6f2", "--color-2": "#1b2420", "--color-3": "#4a4c47", "--color-4": "#dfdcd4", "--color-5": "#a9c1f2",
                  "--color-6": "#0f2a1c", "--color-7": "#a9bdb0", "--color-8": "#1b3a28"}.items():
         h, n = re.subn(k + r": #[0-9a-fA-F]{6};", f"{k}: {v};", h, count=1)
         assert n, k
@@ -572,11 +575,28 @@ def page(t):
 #footer .footer__word { margin-bottom: 0; }
 #footer .footer__sub { margin: clamp(4px, 1vw, 14px) 0 clamp(40px, 6vw, 80px) .06em; font-size: clamp(13px, 2.7vw, 40px); font-weight: 400; letter-spacing: .34em; line-height: 1; text-transform: uppercase; color: var(--color-7); }
 #opening .op-photo > img { object-position: 50% 12%; }
-#opening .op-aside b { font-weight: 500; color: #1f7a45; }
+#opening .op-aside b { font-weight: 500; color: #155c35; }
 #opening .op-photo .m-notch__tab .m-btn { min-height: 52px; font-size: 17px; }
-#charge .charge__tab strong { color: #1b2420; }
+#charge .charge__tab strong, #charge .charge__tab span { color: #1b2420; }
 .contact__status:empty { display: none; }
 @media (max-width: 760px) { #opening .op-photo > img { object-position: 50% 20%; } }
+/* phone feel (mobile-native): no gray tap flash, no double-tap delay, button labels not selectable */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, summary, select { touch-action: manipulation; }
+.m-btn, .m-btn-2, .m-icon-btn, summary { -webkit-user-select: none; user-select: none; }
+/* press feedback (emil-design-eng): answers the finger on press, not on release */
+.m-btn, .m-btn-2, .m-icon-btn { transition: transform 140ms cubic-bezier(.23, 1, .32, 1), color .3s, border-color .3s; }
+.m-btn:active, .m-btn-2:active, .m-icon-btn:active { transform: scale(.97); }
+/* browser surfaces in the palette (impeccable craft floor) */
+::selection { background: #a9c1f2; color: #1b2420; }
+html { scrollbar-color: #1f8a5a #0f2a1c; accent-color: #1f8a5a; }
+.m-field__input { caret-color: #1f8a5a; }
+/* thumb-sized tap targets for the small text links */
+#footer .m-link-2, #opening .op-second__cta .m-link, #contact .contact__details .m-link, #opening .op-aside .m-link { display: inline-flex; align-items: center; min-height: 44px; }
+#footer .footer__col ul { display: grid; gap: 4px; }
+/* skip link: first tab stop, visible only on focus */
+.skip-link { position: fixed; z-index: 100; top: 10px; left: 10px; padding: 12px 18px; border-radius: 6px; background: #1b2420; color: #f7f6f2; font-weight: 500; transform: translateY(-160%); transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
+.skip-link:focus-visible { transform: none; }
 </style>
 </head>""", 1)
 
