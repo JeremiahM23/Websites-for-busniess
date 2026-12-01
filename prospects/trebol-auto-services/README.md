@@ -111,9 +111,9 @@ sticky photo frame by design, a moment at a time). Not checked: real-phone feel 
 in-app browser has reduced motion on).
 
 ## Logo (2026-12-01)
-The menu bar and footer use **Trebol's own logo**: `tas-logo.png` (320x172) from their old Weebly website (saved by the
-Internet Archive in May 2024; the file is still served at weebly.com/uploads/1/3/0/8/13089199/tas-logo.png). It is traced
-to vector (`demo/assets/img/trebol-logo.svg`, light version for the dark footer) by `logo-source/trace-logo.py`; the
-original is in `logo-source/`. Colors follow the shop sign: solid green swoosh (the web file fades it out), charcoal
-letters, white clover. Ask Sonny for the original vector file at launch; the trace is close but not the master.
+The menu bar and footer use `trebol-auto-service.svg`, a vector logo supplied by Jeremiah (copy in `logo-source/`):
+green #087449 swoosh and badge, white clover, near-black #181a1b lettering. `demo/assets/img/trebol-logo.svg` is that
+file unchanged; `trebol-logo-light.svg` is the same file with cream letters and a lighter green for the dark footer.
+Earlier attempts (a trace of their old Weebly `tas-logo.png`, kept in `logo-source/` with `trace-logo.py`) are no
+longer used. At launch, ask Sonny to confirm the logo (or send his master file).
 Their archived site (about, services, contact pages from May 2024) is another source to mine for facts.

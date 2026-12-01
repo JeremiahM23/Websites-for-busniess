@@ -275,7 +275,7 @@ def page(t):
 <header id="navigation" data-8b-section="navigation">
   <div class="nav__bar">
     <a class="nav__logo" href="#opening" aria-label="{t['top']}">
-      <img class="nav__logoimg" src="{r}assets/img/trebol-logo.svg" width="320" height="98" alt="Trebol Auto Service Inc">
+      <img class="nav__logoimg" src="{r}assets/img/trebol-logo.svg" width="2129" height="584" alt="Trebol Auto Service Inc">
     </a>
     <nav class="nav__links" aria-label="Main">
       <ul>{links}</ul>
@@ -510,7 +510,7 @@ def page(t):
 
     flinks = "".join(f'<li><a class="m-link-2" href="{a}">{b}</a></li>' for a, b in t["nav"])
     h = replace_block(h, r'<footer id="footer"', "</footer>", f'''<footer id="footer" class="u-ground" data-8b-section="footer">
-  <div class="footer__logo"><img src="{r}assets/img/trebol-logo-light.svg" width="320" height="98" alt="Trebol Auto Service Inc" loading="lazy"></div>
+  <div class="footer__logo"><img src="{r}assets/img/trebol-logo-light.svg" width="2129" height="584" alt="Trebol Auto Service Inc" loading="lazy"></div>
   <div class="footer__cols">
     <div class="footer__col m-rule" data-8b-motion="rule">
       <h2 class="m-text-4">{NAME}</h2>
