@@ -109,3 +109,11 @@ hero-screen, flush, off-grid, container-edges and other layout rhythm items from
 advisory); button-shape (the template's clip-path hover fill); "collide" on phones (the rooms list scrolls under the
 sticky photo frame by design, a moment at a time). Not checked: real-phone feel (tap, keyboard), scroll motion (the
 in-app browser has reduced motion on).
+
+## Logo (2026-12-01)
+The menu bar and footer use **Trebol's own logo**: `tas-logo.png` (320x172) from their old Weebly website (saved by the
+Internet Archive in May 2024; the file is still served at weebly.com/uploads/1/3/0/8/13089199/tas-logo.png). It is traced
+to vector (`demo/assets/img/trebol-logo.svg`, light version for the dark footer) by `logo-source/trace-logo.py`; the
+original is in `logo-source/`. Colors follow the shop sign: solid green swoosh (the web file fades it out), charcoal
+letters, white clover. Ask Sonny for the original vector file at launch; the trace is close but not the master.
+Their archived site (about, services, contact pages from May 2024) is another source to mine for facts.

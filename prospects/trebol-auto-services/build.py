@@ -37,12 +37,6 @@ _CLOVER_INNER = ('<circle cx="50" cy="50" r="49" fill="#1f8a5a"/><g fill="#fffff
                  '<path d="M48.8 50 C51 61 51.2 73 47.4 86 L51.6 86.6 C55 73 54.4 61 51.8 50 Z"/>'
                  '<g transform="translate(50 45) scale(.84) translate(-50 -50)">'
                  + "".join(f'<path d="{_HEART}" transform="rotate({a} 50 50)"/>' for a in (-45, 45, 135, 225)) + "</g></g>")
-# the green car-roof swoosh from their sign: hugs the clover on the left, runs low over "TR" (the hood), rises over
-# "EB" (windshield and roof) and comes down past the "L" to a point. Traced from the shopfront photo, in logo pixels.
-SWOOSH = ('<svg class="nav__swoosh" viewBox="0 0 200 55" aria-hidden="true">'
-          '<path d="M-2 41 C-10 37 -11 25 -6 20 C-1 15 10 13 22 12.4 C40 11.6 52 11.5 60 9 C68 6.5 76 2.5 88 1.6 '
-          'C100 0.8 112 1 124 3 C140 5.6 160 10 178 15 C184 16.7 189 18.5 193 20" fill="none" stroke="#1f8a5a" '
-          'stroke-width="4.4" stroke-linecap="round"/></svg>')
 CLOVER = f'<svg class="nav__mark" viewBox="0 0 100 100" aria-hidden="true">{_CLOVER_INNER}</svg>'
 FAVICON = "data:image/svg+xml," + urllib.parse.quote(f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>{_CLOVER_INNER}</svg>".replace('"', "'"), safe="")
 
@@ -281,8 +275,7 @@ def page(t):
 <header id="navigation" data-8b-section="navigation">
   <div class="nav__bar">
     <a class="nav__logo" href="#opening" aria-label="{t['top']}">
-      {SWOOSH}{CLOVER}
-      <span class="nav__word">Trebol<small class="nav__sub">Auto Service Inc</small></span>
+      <img class="nav__logoimg" src="{r}assets/img/trebol-logo.svg" width="320" height="98" alt="Trebol Auto Service Inc">
     </a>
     <nav class="nav__links" aria-label="Main">
       <ul>{links}</ul>
@@ -517,8 +510,7 @@ def page(t):
 
     flinks = "".join(f'<li><a class="m-link-2" href="{a}">{b}</a></li>' for a, b in t["nav"])
     h = replace_block(h, r'<footer id="footer"', "</footer>", f'''<footer id="footer" class="u-ground" data-8b-section="footer">
-  <p class="footer__word" style="--len:6" aria-hidden="true" data-8b-motion="lines" data-8b-split="lines">Trebol</p>
-  <p class="footer__sub" aria-hidden="true">Auto Service Inc</p>
+  <div class="footer__logo"><img src="{r}assets/img/trebol-logo-light.svg" width="320" height="98" alt="Trebol Auto Service Inc" loading="lazy"></div>
   <div class="footer__cols">
     <div class="footer__col m-rule" data-8b-motion="rule">
       <h2 class="m-text-4">{NAME}</h2>
@@ -566,14 +558,12 @@ def page(t):
         h, n = re.subn(k + r": #[0-9a-fA-F]{6};", f"{k}: {v};", h, count=1)
         assert n, k
     h = h.replace("</head>", """<style>
-#navigation .nav__mark { width: 34px; height: 34px; flex: none; }
-#navigation .nav__logo { position: relative; padding: 16px 38px 4px 0; }
-#navigation .nav__swoosh { position: absolute; left: 0; top: 0; width: 200px; height: 55px; overflow: visible; pointer-events: none; }
-/* the name set like the sign: TREBOL, with AUTO SERVICE INC small underneath */
-#navigation .nav__word { display: grid; justify-items: start; gap: 4px; text-transform: uppercase; letter-spacing: .04em; font-size: 24px; line-height: .9; }
-#navigation .nav__sub { font-size: 9.5px; font-weight: 500; letter-spacing: .2em; line-height: 1; color: #2f7a4c; }
-#footer .footer__word { margin-bottom: 0; }
-#footer .footer__sub { margin: clamp(4px, 1vw, 14px) 0 clamp(40px, 6vw, 80px) .06em; font-size: clamp(13px, 2.7vw, 40px); font-weight: 400; letter-spacing: .34em; line-height: 1; text-transform: uppercase; color: var(--color-7); }
+/* their logo: the file from their old website (Weebly), traced to vector, colored like the shop sign */
+#navigation .nav__logo { padding: 2px 0; }
+#navigation .nav__logoimg { display: block; width: 240px; height: auto; }
+@media (max-width: 760px) { #navigation .nav__logoimg { width: 176px; } }
+#footer .footer__logo { margin: 0 0 clamp(40px, 6vw, 80px); }
+#footer .footer__logo img { display: block; width: min(100%, 980px); height: auto; }
 #opening .op-photo > img { object-position: 50% 12%; }
 #opening .op-aside b { font-weight: 500; color: #155c35; }
 #opening .op-photo .m-notch__tab .m-btn { min-height: 52px; font-size: 17px; }
