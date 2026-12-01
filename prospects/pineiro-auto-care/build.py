@@ -33,7 +33,7 @@ T = {
     title="Piñeiro Auto Care — Auto repair shop in Hialeah, FL",
     desc="Fast service on American and Asian cars since 2007: oil changes, brakes, laser alignment and new tires at 3623 E 4th Ave, Hialeah. Rated 5.0 on Google. Call (305) 456-6807.",
     nav=[("#services", "Services"), ("#visit", "How it works"), ("#contact", "Hours")],
-    menu_links=[("#services", "Services"), ("#visit", "How a visit goes"), ("#call", "Call"), ("#contact", "Hours and address")],
+    menu_links=[("#services", "Services"), ("#visit", "How a visit goes"), ("#tools", "Car check and oil reminder"), ("#call", "Call"), ("#contact", "Hours and address")],
     menu="Menu", close="Close menu", call="Call the shop", sample="Sample site",
     h1=["Auto repair", "shop in", "Hialeah"],
     tag="Call or drive in,<br>Monday to Saturday", tag2="Hialeah, since 2007.",
@@ -74,6 +74,18 @@ T = {
     topics=[("Cleanliness and a clean workshop come up in more than 75 reviews.", "Google review topics", "Clean"),
             ("Oil changes are mentioned in 29 reviews; honest workers in 7; guaranteed work in 3.", "Google review topics", "Oil")],
     rv_note="Quotes are from public Google and Yelp reviews, as written.",
+    tools=dict(title=["Two quick", "checks"], lead="Does the shop work on your car? And when is your next oil change due?",
+               mk_h="Do you work on my car?", mk_p="Type the make. The shop works on American and Asian cars only.",
+               mk_label="Make of your car", mk_ph="Like Toyota or Ford",
+               yes="Yes. The shop works on {m}. Call for a price.", no="Sorry, {m} isn't one the shop works on. Piñeiro takes American and Asian cars only.",
+               ask="Call the shop to ask about {m}.", unknown="That make isn't on our list. Call the shop to ask.",
+               oil_h="When is my next oil change?", oil_p="Enter your last oil change. Check the sticker on your windshield or your owner's manual for the miles.",
+               last="Date of your last oil change", every="Change it every", per="Miles you drive a week",
+               miles="miles", calc="Work it out",
+               due="Next oil change: around {d}. Add it to your calendar so you don't forget.",
+               overdue="It's already due. Call the shop.", ics="Add to my calendar", gcal="Google Calendar",
+               ev="Oil change at Piñeiro Auto Care", ev_d="Call (305) 456-6807 or drive in. Mon to Fri 8 am to 5 pm, Sat 7 to 11:30 am.",
+               bad="Please enter the date and the miles you drive a week."),
     form=dict(title="Ask for a call back", intro="Can't call right now, or the shop is closed? Leave your number and what the car is doing, and the shop will call you back during business hours.", name="Your name", phone="Phone", car="Year, make and model", msg="What is the car doing?",
               send="Send", invalid="Please add your name and a phone number.", done="Thanks. The shop will call you back.",
               fail="It didn't send. Please call (305) 456-6807."),
@@ -85,7 +97,7 @@ T = {
     title="Piñeiro Auto Care — Taller mecánico en Hialeah, FL",
     desc="Servicio rápido para autos americanos y asiáticos desde 2007: cambio de aceite, frenos, alineamiento láser y gomas nuevas en 3623 E 4th Ave, Hialeah. 5.0 en Google. Llame al (305) 456-6807.",
     nav=[("#services", "Servicios"), ("#visit", "Cómo funciona"), ("#contact", "Horario")],
-    menu_links=[("#services", "Servicios"), ("#visit", "Cómo es la visita"), ("#call", "Llamar"), ("#contact", "Horario y dirección")],
+    menu_links=[("#services", "Servicios"), ("#visit", "Cómo es la visita"), ("#tools", "Su carro y el aceite"), ("#call", "Llamar"), ("#contact", "Horario y dirección")],
     menu="Menú", close="Cerrar menú", call="Llamar al taller", sample="Sitio de muestra",
     h1=["Taller", "mecánico en", "Hialeah"],
     tag="Llame o venga,<br>de lunes a sábado", tag2="Hialeah, desde 2007.",
@@ -126,6 +138,18 @@ T = {
     topics=[("La limpieza y el taller limpio salen en más de 75 reseñas.", "Temas de las reseñas de Google", "Limpio"),
             ("El cambio de aceite sale en 29 reseñas; trabajadores honestos en 7; trabajo garantizado en 3.", "Temas de las reseñas de Google", "Aceite")],
     rv_note="Las citas son de reseñas públicas, en su idioma original.",
+    tools=dict(title=["Dos consultas", "rápidas"], lead="¿El taller trabaja su carro? ¿Y cuándo le toca el próximo cambio de aceite?",
+               mk_h="¿Trabajan mi carro?", mk_p="Escriba la marca. El taller trabaja solo autos americanos y asiáticos.",
+               mk_label="Marca de su carro", mk_ph="Como Toyota o Ford",
+               yes="Sí. El taller trabaja {m}. Llame para el precio.", no="Lo sentimos, el taller no trabaja {m}. Piñeiro trabaja solo autos americanos y asiáticos.",
+               ask="Llame al taller para preguntar por {m}.", unknown="Esa marca no está en nuestra lista. Llame al taller para preguntar.",
+               oil_h="¿Cuándo me toca el cambio de aceite?", oil_p="Ponga su último cambio de aceite. Las millas están en la etiqueta del parabrisas o en el manual del carro.",
+               last="Fecha del último cambio de aceite", every="Cambiarlo cada", per="Millas que maneja a la semana",
+               miles="millas", calc="Calcular",
+               due="Próximo cambio de aceite: alrededor del {d}. Póngalo en su calendario para que no se le olvide.",
+               overdue="Ya le toca. Llame al taller.", ics="Agregar a mi calendario", gcal="Google Calendar",
+               ev="Cambio de aceite en Piñeiro Auto Care", ev_d="Llame al (305) 456-6807 o venga. Lun a vie 8 am a 5 pm, sáb 7 a 11:30 am.",
+               bad="Por favor, ponga la fecha y las millas que maneja a la semana."),
     form=dict(title="Pida que le llamen", intro="¿No puede llamar ahora, o el taller está cerrado? Deje su número y qué le pasa al carro, y el taller le llama en horario de trabajo.", name="Su nombre", phone="Teléfono", car="Año, marca y modelo", msg="¿Qué le pasa al carro?",
               send="Enviar", invalid="Por favor, ponga su nombre y un teléfono.", done="Gracias. El taller le va a llamar.",
               fail="No se pudo enviar. Por favor, llame al (305) 456-6807."),
@@ -191,6 +215,61 @@ def drop(html, pat):
     new, n = re.subn(pat, "", html, flags=re.S)
     assert n, pat
     return new
+
+
+# make checker: the shop's sign says American and Asian cars only. EV-only brands: ask (not confirmed).
+MAKES_YES = ["Acura", "Buick", "Cadillac", "Chevrolet", "Chrysler", "Dodge", "Ford", "Genesis", "GMC", "Honda", "Hummer", "Hyundai",
+             "Infiniti", "Isuzu", "Jeep", "Kia", "Lexus", "Lincoln", "Mazda", "Mercury", "Mitsubishi", "Nissan", "Pontiac", "Ram",
+             "Saturn", "Scion", "Subaru", "Suzuki", "Toyota"]
+MAKES_NO = ["Alfa Romeo", "Aston Martin", "Audi", "Bentley", "BMW", "Ferrari", "Fiat", "Jaguar", "Lamborghini", "Land Rover",
+            "Maserati", "Mercedes-Benz", "Mini", "Peugeot", "Porsche", "Rolls-Royce", "Saab", "Smart", "Volkswagen", "Volvo"]
+MAKES_ASK = ["Tesla", "Rivian", "Lucid", "Polestar"]
+ALIASES = {"chevy": "Chevrolet", "vw": "Volkswagen", "mercedes": "Mercedes-Benz", "benz": "Mercedes-Benz", "range rover": "Land Rover",
+           "dodge ram": "Ram", "infinity": "Infiniti", "hyndai": "Hyundai", "hiunday": "Hyundai", "toyta": "Toyota", "mini cooper": "Mini"}
+
+
+def tools_section(t):
+    k = t["tools"]
+    title = "".join(f'<span style="--len:{len(x)}">{x}</span>' for x in k["title"])
+    opts = "".join(f'<option value="{m}"></option>' for m in sorted(MAKES_YES + MAKES_NO + MAKES_ASK))
+    every = "".join(f'<option value="{n}"{" selected" if n == 5000 else ""}>{n:,} {k["miles"]}</option>' for n in (3000, 5000, 7500, 10000))
+    data = json.dumps(dict(yes=MAKES_YES, no=MAKES_NO, ask=MAKES_ASK, alias=ALIASES, s=k, lang=t["lang"]), ensure_ascii=False)
+    return f'''<section id="tools" class="l-clip" aria-labelledby="tools-title">
+  <div class="tl__head">
+    <h2 class="tl__title m-text-2" id="tools-title" data-8b-motion="relay" data-8b-items=":scope > span">{title}</h2>
+    <p class="tl__lead m-text-6">{k['lead']}</p>
+  </div>
+  <div class="tl__grid">
+    <form class="tl__card m-surface" data-make novalidate>
+      <h3 class="m-text-5">{k['mk_h']}</h3>
+      <p class="m-text-4 tl__sub">{k['mk_p']}</p>
+      <label class="tl__field"><span class="m-text-4">{k['mk_label']}</span>
+        <input class="m-field" name="make" list="tl-makes" placeholder="{k['mk_ph']}" autocomplete="off" autocapitalize="words" enterkeyhint="go"></label>
+      <datalist id="tl-makes">{opts}</datalist>
+      <div class="tl__answer" role="status" aria-live="polite"><p class="m-text-6" data-out></p>
+        <a class="m-btn" href="{TEL}" data-call hidden><span class="m-btn__label">{PHONE}</span>{ARROW}</a></div>
+    </form>
+    <form class="tl__card m-surface" data-oil novalidate>
+      <h3 class="m-text-5">{k['oil_h']}</h3>
+      <p class="m-text-4 tl__sub">{k['oil_p']}</p>
+      <label class="tl__field"><span class="m-text-4">{k['last']}</span><input class="m-field" type="date" name="last" required></label>
+      <div class="tl__pair">
+        <label class="tl__field"><span class="m-text-4">{k['every']}</span><select class="m-field tl__select" name="every">{every}</select></label>
+        <label class="tl__field"><span class="m-text-4">{k['per']}</span><input class="m-field" type="number" name="per" inputmode="numeric" min="10" max="3000" step="10" value="250" required></label>
+      </div>
+      <button class="m-btn" type="submit"><span class="m-btn__label">{k['calc']}</span>{ARROW}</button>
+      <div class="tl__answer" role="status" aria-live="polite"><p class="m-text-6" data-out></p>
+        <div class="tl__cal" data-cal hidden><button class="m-btn" type="button" data-ics><span class="m-btn__label">{k['ics']}</span>{ARROW}</button>
+        <a class="m-btn-3" data-gcal target="_blank" rel="noopener"><span>{k['gcal']}</span></a></div>
+        <a class="m-btn" href="{TEL}" data-call hidden><span class="m-btn__label">{PHONE}</span>{ARROW}</a></div>
+    </form>
+  </div>
+  <script type="application/json" id="tl-data">{data}</script>
+</section>
+'''
+
+
+TOOLS_JS = "<script>\n(() => {\n  const el = document.getElementById('tl-data'); if (!el) return;\n  const D = JSON.parse(el.textContent), S = D.s;\n  const norm = x => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\\s+/g, ' ').trim();\n  const index = {};\n  for (const [kind, list] of [['yes', D.yes], ['no', D.no], ['ask', D.ask]]) for (const m of list) index[norm(m)] = [kind, m];\n  for (const [a, m] of Object.entries(D.alias)) index[norm(a)] = index[norm(m)];\n  // make checker\n  const mk = document.querySelector('#tools [data-make]');\n  if (mk) {\n    const input = mk.querySelector('input'), out = mk.querySelector('[data-out]'), call = mk.querySelector('[data-call]');\n    const check = final => {\n      const q = norm(input.value);\n      let hit = index[q];\n      if (!hit && q.length >= 3) { const keys = Object.keys(index).filter(k => k.startsWith(q)); if (keys.length === 1) hit = index[keys[0]]; }\n      if (!hit && q && final === false) { out.textContent = ''; out.className = 'm-text-6'; call.hidden = true; return; }\n      if (!q) { out.textContent = ''; call.hidden = true; return; }\n      const [kind, name] = hit || ['unknown', input.value.trim()];\n      out.textContent = S[kind].replace('{m}', name);\n      out.className = 'm-text-6' + (kind === 'no' ? ' is-no' : '');\n      call.hidden = kind === 'no';\n    };\n    input.addEventListener('input', () => check(false));\n    input.addEventListener('change', () => check(true));\n    mk.addEventListener('submit', e => { e.preventDefault(); check(true); });\n  }\n  // oil reminder\n  const oil = document.querySelector('#tools [data-oil]');\n  if (oil) {\n    const out = oil.querySelector('[data-out]'), cal = oil.querySelector('[data-cal]'), call = oil.querySelector('[data-call]'), gcal = oil.querySelector('[data-gcal]');\n    const pad = n => String(n).padStart(2, '0');\n    const ymd = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());\n    const today = new Date(); today.setHours(0, 0, 0, 0);\n    oil.last.value = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());\n    let due = null;\n    oil.addEventListener('submit', e => {\n      e.preventDefault();\n      const [y, m, d] = (oil.last.value || '').split('-').map(Number), per = +oil.per.value, every = +oil.every.value;\n      cal.hidden = call.hidden = true; out.className = 'm-text-6';\n      if (!y || !per || per < 1) { out.textContent = S.bad; out.className = 'm-text-6 is-no'; return; }\n      const last = new Date(y, m - 1, d);\n      const byMiles = new Date(last); byMiles.setDate(byMiles.getDate() + Math.round(every / per * 7));\n      const bySix = new Date(last); bySix.setMonth(bySix.getMonth() + 6);\n      due = byMiles < bySix ? byMiles : bySix;\n      if (due <= today) { out.textContent = S.overdue; out.className = 'm-text-6 is-no'; call.hidden = false; return; }\n      const nice = due.toLocaleDateString(D.lang === 'es' ? 'es-US' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });\n      out.textContent = S.due.replace('{d}', nice);\n      const next = new Date(due); next.setDate(next.getDate() + 1);\n      gcal.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(S.ev) + '&dates=' + ymd(due) + '/' + ymd(next)\n        + '&details=' + encodeURIComponent(S.ev_d) + '&location=' + encodeURIComponent('3623 E 4th Ave, Hialeah, FL 33013');\n      cal.hidden = false;\n    });\n    oil.querySelector('[data-ics]').addEventListener('click', () => {\n      if (!due) return;\n      const next = new Date(due); next.setDate(next.getDate() + 1);\n      const esc = x => x.replace(/[\\;,]/g, m => '\\\\' + m);\n      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pineiro Auto Care//Oil reminder//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',\n        'UID:oil-' + ymd(due) + '-' + Date.now() + '@pineiro-auto-care', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\\.\\d+/, ''),\n        'DTSTART;VALUE=DATE:' + ymd(due), 'DTEND;VALUE=DATE:' + ymd(next), 'SUMMARY:' + esc(S.ev), 'DESCRIPTION:' + esc(S.ev_d),\n        'LOCATION:' + esc('3623 E 4th Ave, Hialeah, FL 33013'), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(S.ev), 'TRIGGER:-PT15H', 'END:VALARM',\n        'END:VEVENT', 'END:VCALENDAR'].join('\\r\\n');\n      const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));\n      const a = document.createElement('a'); a.href = url; a.download = 'oil-change-pineiro.ics'; document.body.appendChild(a); a.click(); a.remove();\n      setTimeout(() => URL.revokeObjectURL(url), 2000);\n    });\n  }\n})();\n</script>\n"
 
 
 def page(t):
@@ -329,6 +408,8 @@ def page(t):
   </div>
 </section>''')
 
+    h = h.replace('<section id="emergency"', tools_section(t) + '<section id="emergency"', 1)
+
     ct_title = "".join(f'<span class="ct__l{i+1}" style="--len:{len(x)}">{x}</span>' for i, x in enumerate(t["ct_title"]))
     h = replace_block(h, r'<section id="contact"', "</section>", f'''<section id="contact" class="l-clip" data-8b-section="contact" aria-labelledby="contact-title">
   <div class="ct__frame"><figure class="ct__band m-band">{img(r, "owner/shop-day.jpg", t['ct_alt'], 'loading="lazy" style="object-position: 50% 16%"', 1600, 1200)}</figure></div>
@@ -387,6 +468,34 @@ def page(t):
     # white labels on the red fills (the template sets dark text on its accent), and the checkered band from the shop floor
     h = h.replace("</head>", """<style>
 .m-btn, .m-badge-3 { color: #ffffff; }
+#tools { padding: clamp(72px, 9vw, 140px) var(--space-1); background: var(--color-1); }
+#tools .tl__head { container-type: inline-size; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 12px; align-items: end; margin-bottom: clamp(36px, 5vw, 72px); }
+#tools .tl__title { grid-column: 1 / 9; display: grid; }
+#tools .tl__title > span { display: block; white-space: nowrap; font-size: min(10cqw, calc(66cqw / (var(--len) * 0.53))); }
+#tools .tl__title > span:nth-child(2) { padding-left: 18cqw; color: var(--color-3); }
+#tools .tl__lead { grid-column: 9 / -1; max-width: 32ch; padding-bottom: .4em; }
+#tools .tl__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); max-width: 1180px; margin: 0 auto; align-items: start; }
+#tools .tl__card { display: grid; gap: 16px; border-top: 6px solid var(--color-6); }
+#tools .tl__card + .tl__card { border-top-color: var(--color-3); }
+#tools .tl__card h3 { margin: 0; }
+#tools .tl__sub { margin: -6px 0 0; color: var(--color-8); }
+#tools .tl__field { display: grid; gap: 6px; }
+#tools .tl__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#tools .tl__select { background: var(--color-5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230d1b3d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center; padding-right: 40px; }
+#tools .m-btn { justify-self: start; color: #fff; }
+#tools [hidden] { display: none !important; }
+#tools .tl__answer { display: grid; gap: 12px; }
+#tools .tl__answer p:empty { display: none; }
+#tools .tl__answer p { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--color-1); border-left: 4px solid var(--color-6); }
+#tools .tl__answer p.is-no { border-left-color: var(--color-3); }
+#tools .tl__cal { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#tools .tl__cal .m-btn-3 { min-height: 48px; }
+@media (max-width: 860px) {
+  #tools .tl__head { grid-template-columns: 1fr; row-gap: 18px; }
+  #tools .tl__title, #tools .tl__lead { grid-column: 1; }
+  #tools .tl__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) { #tools .tl__pair { grid-template-columns: 1fr; } }
 #contact .ct__intro h3 { margin: 0 0 6px; color: var(--color-2); } #contact .ct__intro p { margin: 0; max-width: 52ch; }
 #emergency .em__tag { color: #ff8f8f; }
 .nav__brand { background: #e3262f; border-color: #e3262f; color: #ffffff; }
@@ -434,6 +543,7 @@ def page(t):
   });
 })();
 </script>""", h, flags=re.S)
+    h = h.replace("</body>", TOOLS_JS + "</body>", 1)
     # live open / closed line, from the hours (Miami time)
     st = t["status"]
     h = h.replace("</body>", f"""<script>

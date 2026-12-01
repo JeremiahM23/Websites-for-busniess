@@ -127,3 +127,7 @@ If the owner says no, delete the site in Netlify (Project configuration > Delete
 ## Pitch angle
 "Your Google listing's website link is broken — here's what customers could see instead, in English and Spanish."
 Lead with the dead link and the 1,280 reviews nobody sees on a site. Don't send the demo URL publicly; show it in person or as screenshots.
+
+## Customer tools (added 2026-12-01)
+- **"Do you work on my car?"**: type a make; American and Asian makes say yes (with the Call button), European makes say no, electric-only brands (Tesla, Rivian, Lucid, Polestar) say "call to ask". Lists are `MAKES_*` in `build.py`; confirm with the owner (visit question 14).
+- **Oil change reminder**: last change date + interval + miles a week gives the next date (capped at 6 months), with an "Add to my calendar" .ics file and a Google Calendar link. Nothing is sent anywhere; it all runs in the visitor's browser.

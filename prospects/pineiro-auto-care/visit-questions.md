@@ -19,5 +19,6 @@ Ask in Spanish unless he answers in English. Write each answer down; it goes str
 | 11 | ¿Trabajan transmisión y suspensión? | Do you do transmission and suspension work? | Openbay lists them; unconfirmed. |
 | 12 | ¿Tienen Wi-Fi para los clientes? | Free Wi-Fi for customers? | Listed on Yelp; easy add to the site. |
 | 13 | ¿Quiere que reclamemos su página en Yelp y Birdeye? | Want us to claim your Yelp and Birdeye pages? | Both are unclaimed; one Yelp review is negative and unanswered. Care Plan add-on. |
+| 14 | ¿Trabajan híbridos o eléctricos (Tesla)? ¿Algún carro europeo? | Hybrids or electric cars (Tesla)? Any European makes? | The "Do you work on my car?" checker says yes to American and Asian makes, no to European, and "call to ask" for electric-only brands. |
 
 If he says yes: run `client-intake`, collect the 50% deposit, then follow section E of `CHECKLIST.md`.

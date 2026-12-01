@@ -737,6 +737,34 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </script>
 <style>
 .m-btn, .m-badge-3 { color: #ffffff; }
+#tools { padding: clamp(72px, 9vw, 140px) var(--space-1); background: var(--color-1); }
+#tools .tl__head { container-type: inline-size; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 12px; align-items: end; margin-bottom: clamp(36px, 5vw, 72px); }
+#tools .tl__title { grid-column: 1 / 9; display: grid; }
+#tools .tl__title > span { display: block; white-space: nowrap; font-size: min(10cqw, calc(66cqw / (var(--len) * 0.53))); }
+#tools .tl__title > span:nth-child(2) { padding-left: 18cqw; color: var(--color-3); }
+#tools .tl__lead { grid-column: 9 / -1; max-width: 32ch; padding-bottom: .4em; }
+#tools .tl__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); max-width: 1180px; margin: 0 auto; align-items: start; }
+#tools .tl__card { display: grid; gap: 16px; border-top: 6px solid var(--color-6); }
+#tools .tl__card + .tl__card { border-top-color: var(--color-3); }
+#tools .tl__card h3 { margin: 0; }
+#tools .tl__sub { margin: -6px 0 0; color: var(--color-8); }
+#tools .tl__field { display: grid; gap: 6px; }
+#tools .tl__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#tools .tl__select { background: var(--color-5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230d1b3d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center; padding-right: 40px; }
+#tools .m-btn { justify-self: start; color: #fff; }
+#tools [hidden] { display: none !important; }
+#tools .tl__answer { display: grid; gap: 12px; }
+#tools .tl__answer p:empty { display: none; }
+#tools .tl__answer p { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--color-1); border-left: 4px solid var(--color-6); }
+#tools .tl__answer p.is-no { border-left-color: var(--color-3); }
+#tools .tl__cal { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#tools .tl__cal .m-btn-3 { min-height: 48px; }
+@media (max-width: 860px) {
+  #tools .tl__head { grid-template-columns: 1fr; row-gap: 18px; }
+  #tools .tl__title, #tools .tl__lead { grid-column: 1; }
+  #tools .tl__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) { #tools .tl__pair { grid-template-columns: 1fr; } }
 #contact .ct__intro h3 { margin: 0 0 6px; color: var(--color-2); } #contact .ct__intro p { margin: 0; max-width: 52ch; }
 #emergency .em__tag { color: #ff8f8f; }
 .nav__brand { background: #e3262f; border-color: #e3262f; color: #ffffff; }
@@ -766,7 +794,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a class="m-btn-3 nav__brand" href="#opening"><span>Piñeiro Auto Care</span></a>
       <button class="m-icon-btn nav__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
-    <ul class="nav__overlay-links" data-8b-items=":scope > li"><li><a class="m-text-2" href="#services">Services</a></li><li><a class="m-text-2" href="#visit">How a visit goes</a></li><li><a class="m-text-2" href="#call">Call</a></li><li><a class="m-text-2" href="#contact">Hours and address</a></li><li><a class="m-text-2" href="es/" hreflang="es" lang="es">Español</a></li></ul>
+    <ul class="nav__overlay-links" data-8b-items=":scope > li"><li><a class="m-text-2" href="#services">Services</a></li><li><a class="m-text-2" href="#visit">How a visit goes</a></li><li><a class="m-text-2" href="#tools">Car check and oil reminder</a></li><li><a class="m-text-2" href="#call">Call</a></li><li><a class="m-text-2" href="#contact">Hours and address</a></li><li><a class="m-text-2" href="es/" hreflang="es" lang="es">Español</a></li></ul>
     <div class="nav__overlay-foot">
       <a class="m-btn-3" href="https://www.google.com/maps/search/?api=1&amp;query=3623+E+4th+Ave+Hialeah+FL+33013"><span>Get directions</span></a>
       <a class="m-btn-2" href="tel:+13054566807"><span>(305) 456-6807</span></a>
@@ -870,6 +898,38 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 <!-- emergency: dark emergency block: heading, the phone number as a giant orange link filling the width, three first steps and a gas flame photo (animation: scene:emergency) -->
+<section id="tools" class="l-clip" aria-labelledby="tools-title">
+  <div class="tl__head">
+    <h2 class="tl__title m-text-2" id="tools-title" data-8b-motion="relay" data-8b-items=":scope > span"><span style="--len:9">Two quick</span><span style="--len:6">checks</span></h2>
+    <p class="tl__lead m-text-6">Does the shop work on your car? And when is your next oil change due?</p>
+  </div>
+  <div class="tl__grid">
+    <form class="tl__card m-surface" data-make novalidate>
+      <h3 class="m-text-5">Do you work on my car?</h3>
+      <p class="m-text-4 tl__sub">Type the make. The shop works on American and Asian cars only.</p>
+      <label class="tl__field"><span class="m-text-4">Make of your car</span>
+        <input class="m-field" name="make" list="tl-makes" placeholder="Like Toyota or Ford" autocomplete="off" autocapitalize="words" enterkeyhint="go"></label>
+      <datalist id="tl-makes"><option value="Acura"></option><option value="Alfa Romeo"></option><option value="Aston Martin"></option><option value="Audi"></option><option value="BMW"></option><option value="Bentley"></option><option value="Buick"></option><option value="Cadillac"></option><option value="Chevrolet"></option><option value="Chrysler"></option><option value="Dodge"></option><option value="Ferrari"></option><option value="Fiat"></option><option value="Ford"></option><option value="GMC"></option><option value="Genesis"></option><option value="Honda"></option><option value="Hummer"></option><option value="Hyundai"></option><option value="Infiniti"></option><option value="Isuzu"></option><option value="Jaguar"></option><option value="Jeep"></option><option value="Kia"></option><option value="Lamborghini"></option><option value="Land Rover"></option><option value="Lexus"></option><option value="Lincoln"></option><option value="Lucid"></option><option value="Maserati"></option><option value="Mazda"></option><option value="Mercedes-Benz"></option><option value="Mercury"></option><option value="Mini"></option><option value="Mitsubishi"></option><option value="Nissan"></option><option value="Peugeot"></option><option value="Polestar"></option><option value="Pontiac"></option><option value="Porsche"></option><option value="Ram"></option><option value="Rivian"></option><option value="Rolls-Royce"></option><option value="Saab"></option><option value="Saturn"></option><option value="Scion"></option><option value="Smart"></option><option value="Subaru"></option><option value="Suzuki"></option><option value="Tesla"></option><option value="Toyota"></option><option value="Volkswagen"></option><option value="Volvo"></option></datalist>
+      <div class="tl__answer" role="status" aria-live="polite"><p class="m-text-6" data-out></p>
+        <a class="m-btn" href="tel:+13054566807" data-call hidden><span class="m-btn__label">(305) 456-6807</span><svg class="m-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+    </form>
+    <form class="tl__card m-surface" data-oil novalidate>
+      <h3 class="m-text-5">When is my next oil change?</h3>
+      <p class="m-text-4 tl__sub">Enter your last oil change. Check the sticker on your windshield or your owner's manual for the miles.</p>
+      <label class="tl__field"><span class="m-text-4">Date of your last oil change</span><input class="m-field" type="date" name="last" required></label>
+      <div class="tl__pair">
+        <label class="tl__field"><span class="m-text-4">Change it every</span><select class="m-field tl__select" name="every"><option value="3000">3,000 miles</option><option value="5000" selected>5,000 miles</option><option value="7500">7,500 miles</option><option value="10000">10,000 miles</option></select></label>
+        <label class="tl__field"><span class="m-text-4">Miles you drive a week</span><input class="m-field" type="number" name="per" inputmode="numeric" min="10" max="3000" step="10" value="250" required></label>
+      </div>
+      <button class="m-btn" type="submit"><span class="m-btn__label">Work it out</span><svg class="m-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+      <div class="tl__answer" role="status" aria-live="polite"><p class="m-text-6" data-out></p>
+        <div class="tl__cal" data-cal hidden><button class="m-btn" type="button" data-ics><span class="m-btn__label">Add to my calendar</span><svg class="m-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+        <a class="m-btn-3" data-gcal target="_blank" rel="noopener"><span>Google Calendar</span></a></div>
+        <a class="m-btn" href="tel:+13054566807" data-call hidden><span class="m-btn__label">(305) 456-6807</span><svg class="m-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+    </form>
+  </div>
+  <script type="application/json" id="tl-data">{"yes": ["Acura", "Buick", "Cadillac", "Chevrolet", "Chrysler", "Dodge", "Ford", "Genesis", "GMC", "Honda", "Hummer", "Hyundai", "Infiniti", "Isuzu", "Jeep", "Kia", "Lexus", "Lincoln", "Mazda", "Mercury", "Mitsubishi", "Nissan", "Pontiac", "Ram", "Saturn", "Scion", "Subaru", "Suzuki", "Toyota"], "no": ["Alfa Romeo", "Aston Martin", "Audi", "Bentley", "BMW", "Ferrari", "Fiat", "Jaguar", "Lamborghini", "Land Rover", "Maserati", "Mercedes-Benz", "Mini", "Peugeot", "Porsche", "Rolls-Royce", "Saab", "Smart", "Volkswagen", "Volvo"], "ask": ["Tesla", "Rivian", "Lucid", "Polestar"], "alias": {"chevy": "Chevrolet", "vw": "Volkswagen", "mercedes": "Mercedes-Benz", "benz": "Mercedes-Benz", "range rover": "Land Rover", "dodge ram": "Ram", "infinity": "Infiniti", "hyndai": "Hyundai", "hiunday": "Hyundai", "toyta": "Toyota", "mini cooper": "Mini"}, "s": {"title": ["Two quick", "checks"], "lead": "Does the shop work on your car? And when is your next oil change due?", "mk_h": "Do you work on my car?", "mk_p": "Type the make. The shop works on American and Asian cars only.", "mk_label": "Make of your car", "mk_ph": "Like Toyota or Ford", "yes": "Yes. The shop works on {m}. Call for a price.", "no": "Sorry, {m} isn't one the shop works on. Piñeiro takes American and Asian cars only.", "ask": "Call the shop to ask about {m}.", "unknown": "That make isn't on our list. Call the shop to ask.", "oil_h": "When is my next oil change?", "oil_p": "Enter your last oil change. Check the sticker on your windshield or your owner's manual for the miles.", "last": "Date of your last oil change", "every": "Change it every", "per": "Miles you drive a week", "miles": "miles", "calc": "Work it out", "due": "Next oil change: around {d}. Add it to your calendar so you don't forget.", "overdue": "It's already due. Call the shop.", "ics": "Add to my calendar", "gcal": "Google Calendar", "ev": "Oil change at Piñeiro Auto Care", "ev_d": "Call (305) 456-6807 or drive in. Mon to Fri 8 am to 5 pm, Sat 7 to 11:30 am.", "bad": "Please enter the date and the miles you drive a week."}, "lang": "en"}</script>
+</section>
 <section id="emergency" class="l-clip" data-8b-section="emergency" aria-labelledby="emergency-title">
   <span id="call"></span>
   <div class="em__top">
@@ -1169,6 +1229,75 @@ motionKit.scene('reviews', () => {
   });
   viewport.classList.add('is-looping');
 });
+</script>
+<script>
+(() => {
+  const el = document.getElementById('tl-data'); if (!el) return;
+  const D = JSON.parse(el.textContent), S = D.s;
+  const norm = x => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const index = {};
+  for (const [kind, list] of [['yes', D.yes], ['no', D.no], ['ask', D.ask]]) for (const m of list) index[norm(m)] = [kind, m];
+  for (const [a, m] of Object.entries(D.alias)) index[norm(a)] = index[norm(m)];
+  // make checker
+  const mk = document.querySelector('#tools [data-make]');
+  if (mk) {
+    const input = mk.querySelector('input'), out = mk.querySelector('[data-out]'), call = mk.querySelector('[data-call]');
+    const check = final => {
+      const q = norm(input.value);
+      let hit = index[q];
+      if (!hit && q.length >= 3) { const keys = Object.keys(index).filter(k => k.startsWith(q)); if (keys.length === 1) hit = index[keys[0]]; }
+      if (!hit && q && final === false) { out.textContent = ''; out.className = 'm-text-6'; call.hidden = true; return; }
+      if (!q) { out.textContent = ''; call.hidden = true; return; }
+      const [kind, name] = hit || ['unknown', input.value.trim()];
+      out.textContent = S[kind].replace('{m}', name);
+      out.className = 'm-text-6' + (kind === 'no' ? ' is-no' : '');
+      call.hidden = kind === 'no';
+    };
+    input.addEventListener('input', () => check(false));
+    input.addEventListener('change', () => check(true));
+    mk.addEventListener('submit', e => { e.preventDefault(); check(true); });
+  }
+  // oil reminder
+  const oil = document.querySelector('#tools [data-oil]');
+  if (oil) {
+    const out = oil.querySelector('[data-out]'), cal = oil.querySelector('[data-cal]'), call = oil.querySelector('[data-call]'), gcal = oil.querySelector('[data-gcal]');
+    const pad = n => String(n).padStart(2, '0');
+    const ymd = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    oil.last.value = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
+    let due = null;
+    oil.addEventListener('submit', e => {
+      e.preventDefault();
+      const [y, m, d] = (oil.last.value || '').split('-').map(Number), per = +oil.per.value, every = +oil.every.value;
+      cal.hidden = call.hidden = true; out.className = 'm-text-6';
+      if (!y || !per || per < 1) { out.textContent = S.bad; out.className = 'm-text-6 is-no'; return; }
+      const last = new Date(y, m - 1, d);
+      const byMiles = new Date(last); byMiles.setDate(byMiles.getDate() + Math.round(every / per * 7));
+      const bySix = new Date(last); bySix.setMonth(bySix.getMonth() + 6);
+      due = byMiles < bySix ? byMiles : bySix;
+      if (due <= today) { out.textContent = S.overdue; out.className = 'm-text-6 is-no'; call.hidden = false; return; }
+      const nice = due.toLocaleDateString(D.lang === 'es' ? 'es-US' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      out.textContent = S.due.replace('{d}', nice);
+      const next = new Date(due); next.setDate(next.getDate() + 1);
+      gcal.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(S.ev) + '&dates=' + ymd(due) + '/' + ymd(next)
+        + '&details=' + encodeURIComponent(S.ev_d) + '&location=' + encodeURIComponent('3623 E 4th Ave, Hialeah, FL 33013');
+      cal.hidden = false;
+    });
+    oil.querySelector('[data-ics]').addEventListener('click', () => {
+      if (!due) return;
+      const next = new Date(due); next.setDate(next.getDate() + 1);
+      const esc = x => x.replace(/[\;,]/g, m => '\\' + m);
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pineiro Auto Care//Oil reminder//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+        'UID:oil-' + ymd(due) + '-' + Date.now() + '@pineiro-auto-care', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+        'DTSTART;VALUE=DATE:' + ymd(due), 'DTEND;VALUE=DATE:' + ymd(next), 'SUMMARY:' + esc(S.ev), 'DESCRIPTION:' + esc(S.ev_d),
+        'LOCATION:' + esc('3623 E 4th Ave, Hialeah, FL 33013'), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(S.ev), 'TRIGGER:-PT15H', 'END:VALARM',
+        'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      const a = document.createElement('a'); a.href = url; a.download = 'oil-change-pineiro.ics'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    });
+  }
+})();
 </script>
 <script>
 (() => {
