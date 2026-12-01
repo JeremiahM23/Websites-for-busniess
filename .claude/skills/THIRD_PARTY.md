@@ -14,6 +14,7 @@ skills are instructions Claude follows.
 | gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-utils, gsap-performance, gsap-frameworks, gsap-react | github.com/greensock/gsap-skills (skills/) | aed9cfd | MIT |
 | transitions-dev, transitions-polish, transitions-ui-generation | github.com/Jakubantalik/transitions.dev (skills/) | 88b2ba2 | Transitions.dev License (use in client sites OK; don't redistribute the library) |
 | extract-design | github.com/Manavarya09/design-extract (skills/extract-design) | 25fa810 | MIT |
+| scroll-craft | github.com/nateherkai/scroll-craft (plugins/nateherk-design/skills/scroll-craft) | 75d81f7 | MIT |
 
 ## Local modifications
 - **design-taste-frontend:** Stop hook removed from SKILL.md frontmatter; description edited; a pointer to
@@ -24,6 +25,12 @@ skills are instructions Claude follows.
   every edit) and its subagents. Its launcher downloads a platform binary on first run; that has not been run here,
   so sessions follow its "launcher unavailable" path (read PRODUCT.md/DESIGN.md and the references directly).
 - **extract-design:** needs `npx designlang` (an npm package) when used; only useful for copying an existing site's look.
+
+- **scroll-craft** (installed 2026-12-01): copied the skill folder only (not the plugin wrapper, README media or
+  `.env.example`). Its `scripts/kie.mjs` generates images and video through kie.ai, a paid service, and only runs with a
+  `KIE_AI_API_KEY`; none is set here, and our rules allow AI images only as stand-ins listed for replacement. Its
+  verification scripts need `npm i playwright-core` and Chrome; `encode.sh` needs ffmpeg. Our rules win: real
+  photos and facts, no invented content, and the Call button on the first phone screen beats its scroll scenes.
 
 `playwright-cli` needs the CLI installed: `npm install -g @playwright/cli@0.1.25` (tested version).
 
