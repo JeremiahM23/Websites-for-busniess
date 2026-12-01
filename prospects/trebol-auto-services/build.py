@@ -15,6 +15,7 @@ Run:  python3 prospects/trebol-auto-services/build.py
 """
 import json
 import re
+import urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -29,8 +30,15 @@ SITE_URL = ""
 PUBLISH = False
 
 ARROW = '<svg class="m-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'
-CLOVER = '<svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.4" cy="7.4" r="5.4"/><circle cx="16.6" cy="7.4" r="5.4"/><circle cx="7.4" cy="16.6" r="5.4"/><circle cx="16.6" cy="16.6" r="5.4"/></svg>'
-FAVICON = "data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230f2a1c'%2F%3E%3Cg%20fill%3D'%2345b36b'%3E%3Ccircle%20cx%3D'23'%20cy%3D'23'%20r%3D'10'%2F%3E%3Ccircle%20cx%3D'41'%20cy%3D'23'%20r%3D'10'%2F%3E%3Ccircle%20cx%3D'23'%20cy%3D'41'%20r%3D'10'%2F%3E%3Ccircle%20cx%3D'41'%20cy%3D'41'%20r%3D'10'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+# their logo, redrawn as a vector from the shop sign: a green disc with a white four-leaf clover (heart-shaped
+# leaves on the diagonals, thin gaps between them) and a stem curving out below the bottom leaves.
+_HEART = "M50 47 C45 42 31 35 31 25 C31 17 37 12 43 12 C46.5 12 48.8 14 50 16.5 C51.2 14 53.5 12 57 12 C63 12 69 17 69 25 C69 35 55 42 50 47 Z"
+_CLOVER_INNER = ('<circle cx="50" cy="50" r="49" fill="#1f8a5a"/><g fill="#ffffff">'
+                 '<path d="M48.8 50 C51 61 51.2 73 47.4 86 L51.6 86.6 C55 73 54.4 61 51.8 50 Z"/>'
+                 '<g transform="translate(50 45) scale(.84) translate(-50 -50)">'
+                 + "".join(f'<path d="{_HEART}" transform="rotate({a} 50 50)"/>' for a in (-45, 45, 135, 225)) + "</g></g>")
+CLOVER = f'<svg class="nav__mark" viewBox="0 0 100 100" aria-hidden="true">{_CLOVER_INNER}</svg>'
+FAVICON = "data:image/svg+xml," + urllib.parse.quote(f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>{_CLOVER_INNER}</svg>".replace('"', "'"), safe="")
 
 T = {
   "en": dict(
@@ -549,7 +557,7 @@ def page(t):
         h, n = re.subn(k + r": #[0-9a-fA-F]{6};", f"{k}: {v};", h, count=1)
         assert n, k
     h = h.replace("</head>", """<style>
-#navigation .nav__mark { fill: #2f9a58; width: 26px; height: 26px; }
+#navigation .nav__mark { width: 34px; height: 34px; flex: none; }
 /* the name set like the sign: TREBOL, with AUTO SERVICE INC small underneath */
 #navigation .nav__word { display: grid; justify-items: start; gap: 4px; text-transform: uppercase; letter-spacing: .04em; font-size: 24px; line-height: .9; }
 #navigation .nav__sub { font-size: 9.5px; font-weight: 500; letter-spacing: .2em; line-height: 1; color: #2f7a4c; }
