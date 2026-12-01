@@ -10,30 +10,32 @@ Status: **prospect, not a client.** Demo site built 2026-12-01 for the pitch (le
 - The leads file said "Facebook page only"; that was from Birdeye. Google's listing has the broken site.
 - No other agency mockup found for them (unlike Pineiro).
 
-## Facts used on the demo
+## Facts used on the demo (fact-checked 2026-12-01)
 | Fact | Value | Source |
 |---|---|---|
-| Name | Trebol Auto Services (listing); "Trebol Auto Service Inc" on the sign | Google Maps; shopfront photo |
-| Phone | (305) 825-8144 | Google Maps |
-| Address | 1710 W 41st St, Bay 1 & 2, Hialeah, FL 33012 | Google Maps |
-| Hours | Mon–Sat 9 am–4 pm, Sun closed | Google Maps; the door sign in the shopfront photo reads "Mon–Sat 9 AM–4 PM" |
-| Since | 1995 | MapQuest description; a 2022 review says "established 30 years ago" |
-| TechNet Professional | sign over the door | shopfront photo; MapQuest description |
+| Legal name | Trebol Auto Service, Inc. (active; 2026 annual report filed) | Florida Sunbiz, doc P93000075004 |
+| Owner | Sonny Trujillo, president and registered agent | Sunbiz; "Sonny" also named in 3 Google reviews |
+| In business since | 1993: corporation filed 10/25/1993 as Trebol Auto Center Corp., renamed Trebol Auto Service, Inc. in 2011 | Sunbiz. A MapQuest blurb once said "since 1995" (no longer on the page); a 2022 review says "established 30 years ago". Site uses 1993; confirm with Sonny |
+| Address | 1710 W 41st St, Bay 1 & 2, Hialeah, FL 33012 | Google, Sunbiz, TechNet (Sunbiz shows this address since 2011, so no "same street for 30 years" claim) |
+| Phone | (305) 825-8144 | Google, TechNet, MapQuest |
+| Hours | Mon–Sat 9 am–4 pm, Sun closed | Google and the shop's door sign ("MON – SAT 9 AM – 4 PM") in its shopfront photo. MapQuest/Yelp say Mon–Fri 8:30–4, Sat closed: out of date |
+| TechNet Professional | current member, listed in TechNet's shop finder | technetprofessional.com/find-shop (searched the address); sign over the door |
+| TechNet profile services | Diagnostic, General Repair, Tire, Towing, Electric, Import, Synchrony | TechNet shop finder |
 | AATI certified technician | sign by the door | shopfront photo |
-| Free TPMS light check | banner: "TPMS light on? We'll check it for FREE (ask us for further details / available on most vehicles)" | shopfront photo |
-| Tires | banner: "Tires: new & used, most major brands, we repair flats" | shopfront photo |
-| Oil change, mechanic, restroom | Google "About" | Google Maps |
-| Appointments recommended | Google "About" | Google Maps |
+| Free TPMS light check | "TPMS light on? We'll check it for FREE (ask us for further details / available on most vehicles)" | banner, shopfront photo |
+| Tires | "New & used, most major brands, we repair flats" | banner, shopfront photo |
+| Oil change, mechanic, restroom, appointments recommended | Google "About" | Google Maps |
 | Payments | credit and debit cards, NFC mobile payments | Google Maps |
 | Accessibility | wheelchair-accessible entrance and parking lot | Google Maps |
-| Waiting room | review (Richard M.) | Google review |
-| Mechanic's name | "Sonny" (in 3 reviews) | Google reviews; only shown inside the quotes |
-| Fleets | "my personal car and work's fleet get repaired" (Pedro P.) | Google review |
-| Review topics | honesty 7, mechanic 11 | Google Maps |
+| Waiting room, clean shop | reviews (Richard M.) | Google reviews |
+| Rating | 5.0, 78 reviews | Google Maps, 1 Dec 2026 |
+| Review quotes | 8 quotes, exact text incl. original spelling | Google Maps |
 
-Not used (unconfirmed): owner's full name and legal entity (not found on Sunbiz by search), prices, any warranty
-(TechNet shops often offer a nationwide warranty, but nothing says Trebol does), custom work (one visitor post about a
-custom steering wheel), the man in the gym-pose photo (not identified).
+On the site from the TechNet profile: diagnostics (a service row) and imports (an FAQ). Not used, ask Sonny first:
+towing and "Electric" (could mean electrical work or electric cars), Synchrony financing, the TechNet nationwide warranty
+(TechNet advertises 24 months / 24,000 miles for member shops), and "family-run, started with his dad" (one Yelp review).
+Removed in the fact-check: "since 1995", "thirty years on the same street", "one certified mechanic", the fleets service
+row (based on one review), and invented process lines ("so the right oil is ready", "shows you before the work starts").
 
 ## Copy to confirm with the owner
 - "A certified mechanic checks it and explains every step and every price before the work starts" and "We explain,
