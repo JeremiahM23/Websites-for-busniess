@@ -265,7 +265,7 @@ def page(t):
   <div class="nav__bar">
     <a class="nav__logo" href="#opening" aria-label="{t['top']}">
       {CLOVER}
-      <span class="nav__word">Trebol</span>
+      <span class="nav__word">Trebol<small class="nav__sub">Auto Service Inc</small></span>
     </a>
     <nav class="nav__links" aria-label="Main">
       <ul>{links}</ul>
@@ -501,6 +501,7 @@ def page(t):
     flinks = "".join(f'<li><a class="m-link-2" href="{a}">{b}</a></li>' for a, b in t["nav"])
     h = replace_block(h, r'<footer id="footer"', "</footer>", f'''<footer id="footer" class="u-ground" data-8b-section="footer">
   <p class="footer__word" style="--len:6" aria-hidden="true" data-8b-motion="lines" data-8b-split="lines">Trebol</p>
+  <p class="footer__sub" aria-hidden="true">Auto Service Inc</p>
   <div class="footer__cols">
     <div class="footer__col m-rule" data-8b-motion="rule">
       <h2 class="m-text-4">{NAME}</h2>
@@ -548,7 +549,12 @@ def page(t):
         h, n = re.subn(k + r": #[0-9a-fA-F]{6};", f"{k}: {v};", h, count=1)
         assert n, k
     h = h.replace("</head>", """<style>
-#navigation .nav__mark { fill: #2f9a58; }
+#navigation .nav__mark { fill: #2f9a58; width: 26px; height: 26px; }
+/* the name set like the sign: TREBOL, with AUTO SERVICE INC small underneath */
+#navigation .nav__word { display: grid; justify-items: start; gap: 4px; text-transform: uppercase; letter-spacing: .04em; font-size: 24px; line-height: .9; }
+#navigation .nav__sub { font-size: 9.5px; font-weight: 500; letter-spacing: .2em; line-height: 1; color: #2f7a4c; }
+#footer .footer__word { margin-bottom: 0; }
+#footer .footer__sub { margin: clamp(4px, 1vw, 14px) 0 clamp(40px, 6vw, 80px) .06em; font-size: clamp(13px, 2.7vw, 40px); font-weight: 400; letter-spacing: .34em; line-height: 1; text-transform: uppercase; color: var(--color-7); }
 #opening .op-photo > img { object-position: 50% 12%; }
 #opening .op-aside b { font-weight: 500; color: #1f7a45; }
 #opening .op-photo .m-notch__tab .m-btn { min-height: 52px; font-size: 17px; }
