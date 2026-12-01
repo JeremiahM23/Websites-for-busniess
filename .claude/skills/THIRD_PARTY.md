@@ -15,6 +15,7 @@ skills are instructions Claude follows.
 | transitions-dev, transitions-polish, transitions-ui-generation | github.com/Jakubantalik/transitions.dev (skills/) | 88b2ba2 | Transitions.dev License (use in client sites OK; don't redistribute the library) |
 | extract-design | github.com/Manavarya09/design-extract (skills/extract-design) | 25fa810 | MIT |
 | scroll-craft | github.com/nateherkai/scroll-craft (plugins/nateherk-design/skills/scroll-craft) | 75d81f7 | MIT |
+| ai-prompt-research, ai-visibility-audit, competitive-landscape, competitor-analysis, keyword-clustering, keyword-research, link-prospecting, local-seo, seo-audit, seo-coach, seo-project-setup, seo-report | github.com/every-app/open-seo (plugins/openseo/skills) | 6f68494 | MIT |
 
 ## Local modifications
 - **design-taste-frontend:** Stop hook removed from SKILL.md frontmatter; description edited; a pointer to
@@ -31,6 +32,13 @@ skills are instructions Claude follows.
   `KIE_AI_API_KEY`; none is set here, and our rules allow AI images only as stand-ins listed for replacement. Its
   verification scripts need `npm i playwright-core` and Chrome; `encode.sh` needs ffmpeg. Our rules win: real
   photos and facts, no invented content, and the Call button on the first phone screen beats its scroll scenes.
+
+- **OpenSEO skills** (installed 2026-12-01): the 12 skills of its Claude plugin, instructions only, no scripts. They all
+  work through the OpenSEO MCP server, added to `.mcp.json` as `openseo` (https://app.openseo.so/mcp). Nothing works
+  until someone signs in with `/mcp` to an OpenSEO account, and SEO data costs money: the hosted plan ($10/month,
+  openseo.so) or your own pay-as-you-go DataForSEO key. Most useful here: `local-seo` (Maps ranking, unclaimed listings
+  for prospecting) and `seo-audit`. Not installed: the app itself (a Cloudflare/Docker web app) and the repo's
+  internal developer skills in `.agents/skills`. Our `site-audit` is a different skill (phone usability for a pitch).
 
 `playwright-cli` needs the CLI installed: `npm install -g @playwright/cli@0.1.25` (tested version).
 
