@@ -737,6 +737,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </script>
 <style>
 .m-btn, .m-badge-3 { color: #ffffff; }
+#contact .ct__intro h3 { margin: 0 0 6px; color: var(--color-2); } #contact .ct__intro p { margin: 0; max-width: 52ch; }
 #emergency .em__tag { color: #ff8f8f; }
 .nav__brand { background: #e3262f; border-color: #e3262f; color: #ffffff; }
 @media (hover: hover) { .nav__brand:hover { background: #b0161f; border-color: #b0161f; color: #ffffff; } }
@@ -898,6 +899,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <form class="ct__form m-surface" name="callback" method="post" action="#contact" data-netlify="true" netlify-honeypot="company" novalidate aria-label="Pida que le llamen">
       <input type="hidden" name="form-name" value="callback">
       <p hidden><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <div class="ct__field--wide ct__intro"><h3 class="m-text-3">Pida que le llamen</h3><p class="m-text-4">¿No puede llamar ahora, o el taller está cerrado? Deje su número y qué le pasa al carro, y el taller le llama en horario de trabajo.</p></div>
       <label class="ct__field"><span class="m-text-4">Su nombre</span><input class="m-field" type="text" name="name" autocomplete="name" required></label>
       <label class="ct__field"><span class="m-text-4">Teléfono</span><input class="m-field" type="tel" name="phone" autocomplete="tel" required></label>
       <label class="ct__field ct__field--wide"><span class="m-text-4">Año, marca y modelo</span><input class="m-field" type="text" name="car" autocomplete="off"></label>

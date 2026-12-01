@@ -74,7 +74,7 @@ T = {
     topics=[("Cleanliness and a clean workshop come up in more than 75 reviews.", "Google review topics", "Clean"),
             ("Oil changes are mentioned in 29 reviews; honest workers in 7; guaranteed work in 3.", "Google review topics", "Oil")],
     rv_note="Quotes are from public Google and Yelp reviews, as written.",
-    form=dict(title="Ask for a call back", name="Your name", phone="Phone", car="Year, make and model", msg="What is the car doing?",
+    form=dict(title="Ask for a call back", intro="Can't call right now, or the shop is closed? Leave your number and what the car is doing, and the shop will call you back during business hours.", name="Your name", phone="Phone", car="Year, make and model", msg="What is the car doing?",
               send="Send", invalid="Please add your name and a phone number.", done="Thanks. The shop will call you back.",
               fail="It didn't send. Please call (305) 456-6807."),
     status=dict(open="Open now, until {t}", opens_today="Closed, opens today at {t}", opens="Closed, opens {d} at {t}", tomorrow="tomorrow",
@@ -126,7 +126,7 @@ T = {
     topics=[("La limpieza y el taller limpio salen en más de 75 reseñas.", "Temas de las reseñas de Google", "Limpio"),
             ("El cambio de aceite sale en 29 reseñas; trabajadores honestos en 7; trabajo garantizado en 3.", "Temas de las reseñas de Google", "Aceite")],
     rv_note="Las citas son de reseñas públicas, en su idioma original.",
-    form=dict(title="Pida que le llamen", name="Su nombre", phone="Teléfono", car="Año, marca y modelo", msg="¿Qué le pasa al carro?",
+    form=dict(title="Pida que le llamen", intro="¿No puede llamar ahora, o el taller está cerrado? Deje su número y qué le pasa al carro, y el taller le llama en horario de trabajo.", name="Su nombre", phone="Teléfono", car="Año, marca y modelo", msg="¿Qué le pasa al carro?",
               send="Enviar", invalid="Por favor, ponga su nombre y un teléfono.", done="Gracias. El taller le va a llamar.",
               fail="No se pudo enviar. Por favor, llame al (305) 456-6807."),
     status=dict(open="Abierto ahora, hasta las {t}", opens_today="Cerrado, abre hoy a las {t}", opens="Cerrado, abre {d} a las {t}", tomorrow="mañana",
@@ -345,6 +345,7 @@ def page(t):
     <form class="ct__form m-surface" name="callback" method="post" action="#contact" data-netlify="true" netlify-honeypot="company" novalidate aria-label="{t['form']['title']}">
       <input type="hidden" name="form-name" value="callback">
       <p hidden><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <div class="ct__field--wide ct__intro"><h3 class="m-text-3">{t['form']['title']}</h3><p class="m-text-4">{t['form']['intro']}</p></div>
       <label class="ct__field"><span class="m-text-4">{t['form']['name']}</span><input class="m-field" type="text" name="name" autocomplete="name" required></label>
       <label class="ct__field"><span class="m-text-4">{t['form']['phone']}</span><input class="m-field" type="tel" name="phone" autocomplete="tel" required></label>
       <label class="ct__field ct__field--wide"><span class="m-text-4">{t['form']['car']}</span><input class="m-field" type="text" name="car" autocomplete="off"></label>
@@ -386,6 +387,7 @@ def page(t):
     # white labels on the red fills (the template sets dark text on its accent), and the checkered band from the shop floor
     h = h.replace("</head>", """<style>
 .m-btn, .m-badge-3 { color: #ffffff; }
+#contact .ct__intro h3 { margin: 0 0 6px; color: var(--color-2); } #contact .ct__intro p { margin: 0; max-width: 52ch; }
 #emergency .em__tag { color: #ff8f8f; }
 .nav__brand { background: #e3262f; border-color: #e3262f; color: #ffffff; }
 @media (hover: hover) { .nav__brand:hover { background: #b0161f; border-color: #b0161f; color: #ffffff; } }
