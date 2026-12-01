@@ -41,21 +41,26 @@ custom steering wheel), the man in the gym-pose photo (not identified).
 - The four service lines, and whether to add more (brakes, A/C, diagnostics are likely but not confirmed).
 - Whether Sonny is the owner, and if he wants his name on the site.
 
-## Demo
-`demo/index.html` (English) and `demo/es/index.html` (Spanish) are written by `build.py` from `template-ferrule/`
-(the free MIT "Ferrule" template by 8B, same base as the Pineiro demo). Edit copy or facts in `build.py`, then:
+## Demo (v2, 2026-12-01: redesigned on the 8B "Ohmstead" template)
+v1 reused Pineiro's Ferrule layout; the user's rule is one design per business, so v2 is a full redesign on a
+different free MIT template: Ohmstead by 8B (https://8b.com/templates/ohmstead/), copied to `template-ohmstead/`.
+`demo/index.html` (English) and `demo/es/index.html` (Spanish) are written by `build.py`. Edit copy or facts there, then:
 ```bash
 python3 prospects/trebol-auto-services/build.py
 ```
-Look: the shop's own colors — building blue `#3559b8`, clover green `#157a3e` (buttons, brand pill), dark navy
-`#14213d`, a yellow-and-black stripe from their parking-lot lines, a four-leaf clover replacing the template's
-asterisk, and the clover as the tab icon. The cover is their real shopfront, cropped so the TREBOL sign, TechNet sign
-and both banners show.
+Look: cream sheets on a dark clover-green ground (from their sign), the building's blue as the accent (step sheet,
+buttons, the "Free" tab), a clover mark in the nav and tab icon, Host Grotesk type, photos opening from notched corners.
 
-Sections: hero (shopfront, "Certified auto repair in Hialeah", live open/closed line, Call); dark second screen
-("Repairs, oil, tires and flats.", free TPMS check, tires); four services as giant words with photos; how a visit goes;
-real Google reviews; "Two quick checks" (TPMS light explainer with a Call button, oil change reminder with calendar
-file); big phone number; contact with hours, address, payments and a call-back form (Netlify Forms); footer wordmark.
+First screen: the template's photo stage (styled in its CSS but missing from its markup; we added the markup). A cream
+sheet over a darkened photo of their bay, with the h1 "Certified auto repair in Hialeah, since 1995", the live
+open/closed line, the address, and their real shopfront with the Call button in the photo's notch.
+
+Sections: three steps (call, drive in, we explain then fix) on a blue sheet; "What we fix" with six services and a
+sticky photo frame (repairs, oil changes, tire pressure light, tires, flats, work vehicles); "A spotless shop with a
+waiting room"; the free tire-pressure-light check over their own "We'll check it for FREE" banner; "Why drivers keep
+coming back" checklist (TechNet, AATI, since 1995, explained prices, 5.0); FAQ from listing facts; "Light on the dash?"
+phone stage; eight real Google review quotes; call-back form (Netlify Forms) over the shopfront; "Trebol" wordmark
+footer. Removed (no real material): prices, team.
 
 ### Photos
 All from the Trebol listing on Google Maps (`demo/assets/img/shop-sources.txt`). The shopfront photo appears to be posted
@@ -63,10 +68,10 @@ by the business; the Camaro photos may be a customer's. Private demo only: owner
 before launch. No AI images, no stock photos.
 
 ### Verified 2026-12-01
-- Local and live, EN and ES, at 1440x900 and 375x812: no console errors, no missing images, no sideways scroll, Call
-  button on the first screen, phone link `tel:+13058258144`, live "Open now, until 4 pm" line.
-- Oil reminder works (Spanish date, calendar link). Scroll motion seen only in its still version (in-app browser has
-  reduce motion on).
+- v2, local and live, EN and ES, at 1440x900 and 375x812: no console errors (after fixing the template's scroll-spy,
+  which broke on the Español link), no missing images, no sideways scroll, Call button on the first screen, phone link
+  `tel:+13058258144`, live open/closed line. Scroll motion seen only in its still version (in-app browser has reduce
+  motion on). v2 has no oil reminder (that tool is Pineiro's).
 - Not checked: Lighthouse; tapping Call on a real phone; the call-back form live (Netlify form detection may need turning
   on for this new site: Netlify > Project configuration > Forms > Enable form detection, then redeploy).
 

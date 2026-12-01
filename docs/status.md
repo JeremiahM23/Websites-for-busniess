@@ -16,8 +16,8 @@ Read this first when continuing the business work on a new computer or session.
 - 2026-12-01: Pineiro pitched remotely (no visit or call possible): email to pineiroautocare@gmail.com (address
   supplied by Jeremiah) with the /es/ demo link. Waiting for a reply. Backup: Facebook page message, then a mailed letter
   with a QR code to Rodolfo Pineiro at the shop.
-- 2026-12-01: Demo site for lead #2, **Trebol Auto Services** (EN + ES), same Ferrule template in the shop's blue and
-  clover green, with its real shopfront and bay photos from Google, real reviews, free TPMS check, oil reminder and
+- 2026-12-01: Demo site for lead #2, **Trebol Auto Services** (EN + ES), on the 8B Ohmstead template (new design, not Pineiro's) in the shop's
+  clover green, with its real shopfront and bay photos from Google, real reviews, free TPMS check and a
   call-back form: `prospects/trebol-auto-services/`. Live, unlisted and noindex: https://shop-preview-09a74e27.netlify.app
   (ES: /es/). Their Google listing's website, trebolautoservice.com, shows a 404 error: that's the pitch.
 - Bilingual outreach drafts (call/visit script + follow-up text) for Pineiro, Trebol, El Patron:
