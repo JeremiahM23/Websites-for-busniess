@@ -9,8 +9,13 @@ Read this first when continuing the business work on a new computer or session.
   third-party ones (see `.claude/skills/THIRD_PARTY.md`; taste-skill installed with `OVERRIDES.md`).
 - Figma MCP registered in `.mcp.json` (each computer signs in once with `/mcp`).
 - Prospect research for the Doral/Hialeah/Miami Lakes area (user is in 33178): `prospects/leads-2026-11-30.md`.
-- Demo site for the top lead, Pineiro Auto Care (EN + ES), rebuilt with design-taste-frontend (gate PASS):
-  `prospects/pineiro-auto-care/`. Uses stand-in photos until the shop sends its own.
+- Demo site for the top lead, Pineiro Auto Care (EN + ES), built on the 8B Ferrule template in the shop's red and blue,
+  with its own Google photos plus AI images, reviews, call-back form, live open/closed line, "Do you work on my car?"
+  checker and oil change reminder: `prospects/pineiro-auto-care/`. Live, unlisted and noindex:
+  https://shop-preview-1e484d1c.netlify.app (ES: /es/). Final QA passed 2026-12-01 (Lighthouse 99/100/100).
+- 2026-12-01: Pineiro pitched remotely (no visit or call possible): email to pineiroautocare@gmail.com (address
+  supplied by Jeremiah) with the /es/ demo link. Waiting for a reply. Backup: Facebook page message, then a mailed letter
+  with a QR code to Rodolfo Pineiro at the shop.
 - Bilingual outreach drafts (call/visit script + follow-up text) for Pineiro, Trebol, El Patron:
   `prospects/outreach-2026-11-30.md`. Not sent; needs the user's name and number filled in.
 
@@ -35,7 +40,7 @@ Read this first when continuing the business work on a new computer or session.
   (prospect research and demo are visible to anyone while public).
 
 ## Next actions
-0. Work through `prospects/pineiro-auto-care/CHECKLIST.md` (sections A–D) before presenting the demo.
+0. Pineiro: if no reply to the email in 4–5 days, send one follow-up and message the Facebook page; offer the mailed letter.
 1. If Trebol or El Patron want a sample: build a demo like Pineiro's (El Patron: link their existing booking tool).
 2. If Pineiro is interested: run `client-intake`, move `prospects/pineiro-auto-care` to `clients/pineiro-auto-care`.
 3. First real client site → verify setup from a fresh clone (`launch-check`) and build the reusable template.
