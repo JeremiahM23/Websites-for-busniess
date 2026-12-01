@@ -47,6 +47,11 @@ Who: **C** = Claude does it, **J** = Jeremiah does it.
 - Google's listing also shows Saturday 7:00–11:30 AM, matching the owner's sign (Birdeye says 8–12).
 - The form posts to Netlify Forms; on the local test server it shows the honest "didn't send, please call" message.
 
+## Final check (2026-12-01, after the car checker and oil reminder)
+- Lighthouse on the live Spanish page: phone 99 speed / 100 accessibility / 100 best practices; desktop 99/100/100.
+- Live EN and ES at 375, 768 and 1440 px: no sideways scroll, nothing off-screen, Call visible on the first screen, new section fits, no console errors.
+- Left for Jeremiah: the C-section phone test (also tap "Add to my calendar"), and fill in name and number on the leave-behind and texts.
+
 ## E. After he says yes (not before presenting)
 Intake → deposit → domain in his name → real photos → confirmed facts → launch switch in `build.py` →
 launch-check → Google Business Profile link → Search Console.
