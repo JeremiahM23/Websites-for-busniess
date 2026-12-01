@@ -16,6 +16,10 @@ Read this first when continuing the business work on a new computer or session.
 - 2026-12-01: Pineiro pitched remotely (no visit or call possible): email to pineiroautocare@gmail.com (address
   supplied by Jeremiah) with the /es/ demo link. Waiting for a reply. Backup: Facebook page message, then a mailed letter
   with a QR code to Rodolfo Pineiro at the shop.
+- 2026-12-01: Demo site for lead #2, **Trebol Auto Services** (EN + ES), same Ferrule template in the shop's blue and
+  clover green, with its real shopfront and bay photos from Google, real reviews, free TPMS check, oil reminder and
+  call-back form: `prospects/trebol-auto-services/`. Live, unlisted and noindex: https://shop-preview-09a74e27.netlify.app
+  (ES: /es/). Their Google listing's website, trebolautoservice.com, shows a 404 error: that's the pitch.
 - Bilingual outreach drafts (call/visit script + follow-up text) for Pineiro, Trebol, El Patron:
   `prospects/outreach-2026-11-30.md`. Not sent; needs the user's name and number filled in.
 
@@ -41,7 +45,8 @@ Read this first when continuing the business work on a new computer or session.
 
 ## Next actions
 0. Pineiro: if no reply to the email in 4–5 days, send one follow-up and message the Facebook page; offer the mailed letter.
-1. If Trebol or El Patron want a sample: build a demo like Pineiro's (El Patron: link their existing booking tool).
+1. Trebol: pitch it (lead with the 404 on their Google listing). Before that: enable Netlify form detection on its
+   project and redeploy, and run Lighthouse. El Patron: build a demo if wanted (link their existing booking tool).
 2. If Pineiro is interested: run `client-intake`, move `prospects/pineiro-auto-care` to `clients/pineiro-auto-care`.
 3. First real client site → verify setup from a fresh clone (`launch-check`) and build the reusable template.
 
