@@ -75,6 +75,27 @@ Shot list for real photos: a brake job and a tire on the changer in their own ba
 ### Copy to confirm with the owner
 Service lines describe each job in general terms; confirm them, plus Saturday hours, before showing.
 
+## Research (2026-11-30): everything public about the business
+| Fact | Value | Source |
+|---|---|---|
+| Legal name | Pineiro Auto Care Corp., active Florida corporation, filed 2018 (an earlier corp of the same name is inactive) | Sunbiz |
+| Owner | Rodolfo Pineiro (officer, director and registered agent) | Sunbiz |
+| Google rating | 5.0 from 1,215 reviews (1,210 five-star, 4 one-star) | Google Maps |
+| Google review topics | cleanliness 63, oil change 29, clean workshop 15, clean place 12, honest workers 7, guaranteed work 3, friendly service 4, wait time 4 | Google Maps |
+| Payments | Credit and debit cards | Google Maps (About) |
+| Accessibility | Wheelchair-accessible entrance, parking lot and restroom; restroom on site | Google Maps (About) |
+| Wi-Fi | Listed | MapQuest/Yelp (confirm) |
+| Facebook | facebook.com/p/Pineiro-Auto-Care-100063471731056 (login needed to read) | Facebook |
+| Yelp | 7 reviews, about 4 stars, unclaimed; one negative (3 years ago: oil filter not fitted correctly) | Yelp via MapQuest |
+| Birdeye | 5.0, about 1,277 reviews, unclaimed | Birdeye |
+| Other services listed | diagnostics, A/C service, transmission diagnosis, suspension | Openbay (unconfirmed) |
+| Saturday hours | 7:00–11:30 (owner's sign, Google) · 7:30–11:30 (Yelp) · 8–12 (Birdeye) · 8–2 (Yellow Pages) | ask the owner |
+| Competition | another agency's mockup at pineiro-auto-care-hialeah.pages.dev (tech style, "1,135 reviews"); a scraper "website" at pineiro-auto-care.com-place.com | search |
+
+On the site now from this research: payments, accessibility, the Facebook link, named Yelp quotes (incl. one in Spanish),
+schema.org payment, accessibility and sameAs. Held back until the owner confirms: Wi-Fi, the extra services, the
+owner's name.
+
 ## Live demo
 Unlisted link: **https://shop-preview-1e484d1c.netlify.app** (noindex, random address, sample-site note).
 Redeploy after any change (from the repo root, after `python3 prospects/pineiro-auto-care/build.py`):

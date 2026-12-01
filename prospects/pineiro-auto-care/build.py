@@ -59,19 +59,21 @@ T = {
     em_alt="The red alignment rack in the shop, under a Jeep sign",
     ct_title=["Tell us what", "the car is", "doing"], ct_tag="Call or drive in,<br>Monday to Saturday",
     ct_hours="Mon to Fri 8 am to 5 pm, Sat 7 to 11:30 am, Sun closed.", directions="Get directions",
-    ct_p="3623 E 4th Ave, Hialeah, FL 33013.", ct_alt="The Piñeiro Auto Care shopfront on East 4th Avenue by day",
+    ct_p="3623 E 4th Ave, Hialeah, FL 33013. Credit and debit cards accepted. Wheelchair-accessible entrance, parking and restroom.", ct_alt="The Piñeiro Auto Care shopfront on East 4th Avenue by day",
     ft_lead="Piñeiro Auto Care. Fast service for American and Asian cars on East 4th Avenue in Hialeah, Florida, since 2007.",
     ft_links=[("#services", "Services"), ("#visit", "How a visit goes"), ("#call", "Call"), ("#contact", "Hours and address")],
     ft_note="Sample site prepared for Piñeiro Auto Care, not the official website. Photos: the shop's own Google photos and AI images",
     credits="credits",
     rv_title=["What drivers", "say on Google"], rv_lead="In Hialeah since 2007. Rated 5.0 out of 5 from more than 1,200 Google reviews.",
-    reviews=[("Outstanding service, very honest mechanic.", "Google review", "Honest"),
-             ("Excellent service, professionalism, and fantastic prices. I am very grateful for the service.", "Google review", "Service"),
-             ("10/10 Service. Fast. Reliable. Best prices, service and quality in Dade County.", "Google review", "Fast"),
-             ("I came to align my car and the service was amazing. They explained everything so well and were extremely patient with me.", "Customer review", "Alignment")],
+    reviews=[("Outstanding service, very honest mechanic.", "Google review", "Honest", "en"),
+             ("Excellent service, professionalism, and fantastic prices. I am very grateful for the service.", "Google review", "Service", "en"),
+             ("10/10 Service. Fast. Reliable. Best prices, service and quality in Dade County.", "Google review", "Fast", "en"),
+             ("Muy buen servicio, son muy profesionales en lo que hacen. Siempre vengo aquí desde que me lo recomendaron.", "Evelio G., Yelp", "En español", "es"),
+             ("I came to align my car and the service was amazing. They explained everything so well and were extremely patient with me.", "Nahian F., Yelp", "Alignment", "en"),
+             ("Professionals and honest. They always complete the job with an excellent quality.", "Roberto M., Yelp", "Quality", "en")],
     topics=[("Cleanliness and a clean workshop come up in more than 75 reviews.", "Google review topics", "Clean"),
             ("Oil changes are mentioned in 29 reviews; honest workers in 7; guaranteed work in 3.", "Google review topics", "Oil")],
-    rv_note="Quotes are from public reviews.",
+    rv_note="Quotes are from public Google and Yelp reviews, as written.",
     form=dict(title="Ask for a call back", name="Your name", phone="Phone", car="Year, make and model", msg="What is the car doing?",
               send="Send", invalid="Please add your name and a phone number.", done="Thanks. The shop will call you back.",
               fail="It didn't send. Please call (305) 456-6807."),
@@ -109,16 +111,18 @@ T = {
     em_alt="La rampa roja de alineamiento del taller, bajo un letrero de Jeep",
     ct_title=["Cuéntenos", "qué le pasa", "al carro"], ct_tag="Llame o venga,<br>de lunes a sábado",
     ct_hours="Lun a vie 8 am a 5 pm, sáb 7 a 11:30 am, dom cerrado.", directions="Cómo llegar",
-    ct_p="3623 E 4th Ave, Hialeah, FL 33013.", ct_alt="La fachada de Piñeiro Auto Care en la East 4th Avenue de día",
+    ct_p="3623 E 4th Ave, Hialeah, FL 33013. Aceptamos tarjetas de crédito y débito. Entrada, parqueo y baño accesibles para silla de ruedas.", ct_alt="La fachada de Piñeiro Auto Care en la East 4th Avenue de día",
     ft_lead="Piñeiro Auto Care. Servicio rápido para autos americanos y asiáticos en la East 4th Avenue de Hialeah, Florida, desde 2007.",
     ft_links=[("#services", "Servicios"), ("#visit", "Cómo es la visita"), ("#call", "Llamar"), ("#contact", "Horario y dirección")],
     ft_note="Sitio de muestra preparado para Piñeiro Auto Care, no es el sitio oficial. Fotos: las del taller en Google e imágenes de IA",
     credits="créditos",
     rv_title=["Lo que dicen", "en Google"], rv_lead="En Hialeah desde 2007. Calificación de 5.0 de 5 en más de 1,200 reseñas de Google.",
-    reviews=[("Outstanding service, very honest mechanic.", "Reseña de Google", "Honesto"),
-             ("Excellent service, professionalism, and fantastic prices. I am very grateful for the service.", "Reseña de Google", "Servicio"),
-             ("10/10 Service. Fast. Reliable. Best prices, service and quality in Dade County.", "Reseña de Google", "Rápido"),
-             ("I came to align my car and the service was amazing. They explained everything so well and were extremely patient with me.", "Reseña de cliente", "Alineamiento")],
+    reviews=[("Muy buen servicio, son muy profesionales en lo que hacen. Siempre vengo aquí desde que me lo recomendaron.", "Evelio G., Yelp", "Servicio", "es"),
+             ("Outstanding service, very honest mechanic.", "Reseña de Google", "Honesto", "en"),
+             ("Excellent service, professionalism, and fantastic prices. I am very grateful for the service.", "Reseña de Google", "Precios", "en"),
+             ("10/10 Service. Fast. Reliable. Best prices, service and quality in Dade County.", "Reseña de Google", "Rápido", "en"),
+             ("I came to align my car and the service was amazing. They explained everything so well and were extremely patient with me.", "Nahian F., Yelp", "Alineamiento", "en"),
+             ("Professionals and honest. They always complete the job with an excellent quality.", "Roberto M., Yelp", "Calidad", "en")],
     topics=[("La limpieza y el taller limpio salen en más de 75 reseñas.", "Temas de las reseñas de Google", "Limpio"),
             ("El cambio de aceite sale en 29 reseñas; trabajadores honestos en 7; trabajo garantizado en 3.", "Temas de las reseñas de Google", "Aceite")],
     rv_note="Las citas son de reseñas públicas, en su idioma original.",
@@ -156,6 +160,10 @@ def schema(t):
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Servicios" if es else "Services",
                             "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in services]},
         "inLanguage": "es" if es else "en",
+        "paymentAccepted": "Credit card, debit card",
+        "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in
+                           ("Wheelchair-accessible entrance", "Wheelchair-accessible parking lot", "Wheelchair-accessible restroom")],
+        "sameAs": ["https://www.facebook.com/p/Pineiro-Auto-Care-100063471731056/"],
     }
     if SITE_URL:
         data["url"] = SITE_URL + ("/es/" if es else "/")
@@ -358,6 +366,7 @@ def page(t):
       <span>3623 E 4th Ave<br>Hialeah, FL 33013</span>
       <a class="m-link" href="{TEL}">{PHONE}</a>
       <a class="m-link" href="{t['other']}" hreflang="{t['other_lang']}" lang="{t['other_lang']}">{t['other_label']}</a>
+      <a class="m-link" href="https://www.facebook.com/p/Pineiro-Auto-Care-100063471731056/" rel="noopener">Facebook</a>
     </address>
   </div>
   <div class="ft__rule" data-8b-motion="leader" aria-hidden="true" data-8b-enter="92%"></div>
@@ -393,7 +402,7 @@ def page(t):
     h = h.replace("</head>", "<style>#footer .m-link, #footer .ft__base a, .op__more, .nav__overlay-links a { display: inline-flex; align-items: center; min-height: 44px; }</style>\n</head>", 1)
     # reviews: real quotes from their public reviews (quoted as written) and Google's review topics
     rv_title = "".join(f'<span style="--len:{len(x)}">{x}</span>' for x in t["rv_title"])
-    cards = "\n".join(f'      <li class="rv__item"><blockquote class="rv__card m-surface"><p class="m-text-6" lang="en">“{q}”</p><footer class="rv__who"><span class="m-text-4">{who}</span><span class="m-badge">{tag}</span></footer></blockquote></li>' for q, who, tag in t["reviews"])
+    cards = "\n".join(f'      <li class="rv__item"><blockquote class="rv__card m-surface"><p class="m-text-6" lang="{ql}">“{q}”</p><footer class="rv__who"><span class="m-text-4">{who}</span><span class="m-badge">{tag}</span></footer></blockquote></li>' for q, who, tag, ql in t["reviews"])
     cards += "\n" + "\n".join(f'      <li class="rv__item"><blockquote class="rv__card m-surface"><p class="m-text-6">{q}</p><footer class="rv__who"><span class="m-text-4">{who}</span><span class="m-badge">{tag}</span></footer></blockquote></li>' for q, who, tag in t["topics"])
     h = replace_block(h, r'<section id="reviews"', "</section>", f'''<section id="reviews" class="l-clip" data-8b-section="reviews" aria-labelledby="reviews-title">
   <div class="rv__head">
