@@ -6,7 +6,20 @@
 3. Business decisions live in `docs/service-plan.md`; read it only when the task needs them.
 
 ## Skills
-Use the matching skill in `.claude/skills/` (client-intake, site-audit, launch-check, content-update; design: design-taste-frontend (read its OVERRIDES.md), mobile-native, emil-design-eng; browser testing: playwright-cli). Our rules win over third-party skills: real phone numbers, real client facts, no invented content. When a workflow repeats 2–3 times without a skill, suggest one; keep client facts out of skills.
+Load every skill in `.claude/skills/` that fits the task on your own; the user should never have to name one. Say in
+the wrap-up which skills you used. Our rules win over third-party skills: real phone numbers, real client facts, no
+invented content.
+- **New demo or site design:** scroll-craft (plan the page, signature move, uniqueness check against earlier demos),
+  design-taste-frontend (read its OVERRIDES.md), impeccable, emil-design-eng, mobile-native; transitions-* and gsap-*
+  for motion. Pick a template no earlier demo used (`prospects/README.md` lists them).
+- **Prospecting and pitches:** local-seo (Maps ranking, local competitors, unclaimed listings), competitor-analysis,
+  keyword-research; site-audit for a prospect's existing site.
+- **Client work:** client-intake, content-update, launch-check; seo-project-setup, seo-audit and seo-report once a
+  site is live.
+- **Browser testing:** playwright-cli.
+- OpenSEO skills need the `openseo` MCP server signed in (`/mcp`) and paid SEO data; if it isn't connected, say so once
+  and carry on with the rest.
+When a workflow repeats 2–3 times without a skill, suggest one; keep client facts out of skills.
 
 ## Never commit
 Passwords, API keys, hosting tokens, `.env` files, form submissions, customer records, analytics exports.
