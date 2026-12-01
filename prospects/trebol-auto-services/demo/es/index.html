@@ -546,6 +546,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <style>#opening .op-ground::after { content: ''; position: absolute; inset: 0; background: rgb(15 42 28 / .55); }</style>
 <style>
 #navigation .nav__mark { width: 34px; height: 34px; flex: none; }
+#navigation .nav__logo { position: relative; padding: 16px 38px 4px 0; }
+#navigation .nav__swoosh { position: absolute; left: 0; top: 0; width: 200px; height: 55px; overflow: visible; pointer-events: none; }
 /* the name set like the sign: TREBOL, with AUTO SERVICE INC small underneath */
 #navigation .nav__word { display: grid; justify-items: start; gap: 4px; text-transform: uppercase; letter-spacing: .04em; font-size: 24px; line-height: .9; }
 #navigation .nav__sub { font-size: 9.5px; font-weight: 500; letter-spacing: .2em; line-height: 1; color: #2f7a4c; }
@@ -564,7 +566,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <header id="navigation" data-8b-section="navigation">
   <div class="nav__bar">
     <a class="nav__logo" href="#opening" aria-label="Trebol Auto Services, volver arriba">
-      <svg class="nav__mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#1f8a5a"/><g fill="#ffffff"><path d="M48.8 50 C51 61 51.2 73 47.4 86 L51.6 86.6 C55 73 54.4 61 51.8 50 Z"/><g transform="translate(50 45) scale(.84) translate(-50 -50)"><path d="M50 47 C45 42 31 35 31 25 C31 17 37 12 43 12 C46.5 12 48.8 14 50 16.5 C51.2 14 53.5 12 57 12 C63 12 69 17 69 25 C69 35 55 42 50 47 Z" transform="rotate(-45 50 50)"/><path d="M50 47 C45 42 31 35 31 25 C31 17 37 12 43 12 C46.5 12 48.8 14 50 16.5 C51.2 14 53.5 12 57 12 C63 12 69 17 69 25 C69 35 55 42 50 47 Z" transform="rotate(45 50 50)"/><path d="M50 47 C45 42 31 35 31 25 C31 17 37 12 43 12 C46.5 12 48.8 14 50 16.5 C51.2 14 53.5 12 57 12 C63 12 69 17 69 25 C69 35 55 42 50 47 Z" transform="rotate(135 50 50)"/><path d="M50 47 C45 42 31 35 31 25 C31 17 37 12 43 12 C46.5 12 48.8 14 50 16.5 C51.2 14 53.5 12 57 12 C63 12 69 17 69 25 C69 35 55 42 50 47 Z" transform="rotate(225 50 50)"/></g></g></svg>
+      <svg class="nav__swoosh" viewBox="0 0 200 55" aria-hidden="true"><path d="M-2 41 C-10 37 -11 25 -6 20 C-1 15 10 13 22 12.4 C40 11.6 52 11.5 60 9 C68 6.5 76 2.5 88 1.6 C100 0.8 112 1 124 3 C140 5.6 160 10 178 15 C184 16.7 189 18.5 193 20" fill="none" stroke="#1f8a5a" stroke-width="4.4" stroke-linecap="round"/></svg><svg class="nav__mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#1f8a5a"/><g fill="#ffffff"><path d="M48.8 50 C51 61 51.2 73 47.4 86 L51.6 86.6 C55 73 54.4 61 51.8 50 Z"/><g transform="translate(50 45) scale(.84) translate(-50 -50)"><path d="M50 47 C45 42 31 35 31 25 C31 17 37 12 43 12 C46.5 12 48.8 14 50 16.5 C51.2 14 53.5 12 57 12 C63 12 69 17 69 25 C69 35 55 42 50 47 Z" transform="rotate(-45 50 50)"/><path d="M50 47 C45 42 31 35 31 25 C31 17 37 12 43 12 C46.5 12 48.8 14 50 16.5 C51.2 14 53.5 12 57 12 C63 12 69 17 69 25 C69 35 55 42 50 47 Z" transform="rotate(45 50 50)"/><path d="M50 47 C45 42 31 35 31 25 C31 17 37 12 43 12 C46.5 12 48.8 14 50 16.5 C51.2 14 53.5 12 57 12 C63 12 69 17 69 25 C69 35 55 42 50 47 Z" transform="rotate(135 50 50)"/><path d="M50 47 C45 42 31 35 31 25 C31 17 37 12 43 12 C46.5 12 48.8 14 50 16.5 C51.2 14 53.5 12 57 12 C63 12 69 17 69 25 C69 35 55 42 50 47 Z" transform="rotate(225 50 50)"/></g></g></svg>
       <span class="nav__word">Trebol<small class="nav__sub">Auto Service Inc</small></span>
     </a>
     <nav class="nav__links" aria-label="Main">
