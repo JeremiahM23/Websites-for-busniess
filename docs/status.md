@@ -1,4 +1,4 @@
-# Where we are (updated 2026-11-30, second session)
+# Where we are (updated 2026-12-03)
 
 Read this first when continuing the business work on a new computer or session.
 
@@ -20,6 +20,12 @@ Read this first when continuing the business work on a new computer or session.
   clover green, with its real shopfront and bay photos from Google, real reviews, free TPMS check and a
   call-back form: `prospects/trebol-auto-services/`. Live, unlisted and noindex: https://shop-preview-09a74e27.netlify.app
   (ES: /es/). Their Google listing's website, trebolautoservice.com, shows a 404 error: that's the pitch.
+- 2026-12-03: Demo site for lead #3. "El Patron BarberShop Doral" is now **Elite Barbershop Doral** (Sunbiz LLC 2023,
+  same suite, new phone (305) 639-8260). 4.9 from 510 reviews, first on Maps near the shop, no website. Built on the
+  8B Undertone template in the shop's black and gold, with its own Google and Booksy photos, real reviews, the service
+  menu and Booksy/Call buttons: `prospects/elite-barbershop-doral/`. Live, unlisted and noindex:
+  https://shop-preview-e7b3c41a.netlify.app (ES: /es/). Outreach text, DM and email in its README; leave-behind
+  `seo-report.html`. Not contacted yet.
 - Bilingual outreach drafts (call/visit script + follow-up text) for Pineiro, Trebol, El Patron:
   `prospects/outreach-2026-11-30.md`. Not sent; needs the user's name and number filled in.
 
@@ -46,7 +52,8 @@ Read this first when continuing the business work on a new computer or session.
 ## Next actions
 0. Pineiro: if no reply to the email in 4–5 days, send one follow-up and message the Facebook page; offer the mailed letter.
 1. Trebol: pitch it (lead with the 404 on their Google listing). Before that: enable Netlify form detection on its
-   project and redeploy, and run Lighthouse. El Patron: build a demo if wanted (link their existing booking tool).
+   project and redeploy, and run Lighthouse.
+1b. Elite Barbershop Doral: visit the shop (or DM Instagram) with the demo; drafts in its README. Ask the owner list there.
 2. If Pineiro is interested: run `client-intake`, move `prospects/pineiro-auto-care` to `clients/pineiro-auto-care`.
 3. First real client site → verify setup from a fresh clone (`launch-check`) and build the reusable template.
 

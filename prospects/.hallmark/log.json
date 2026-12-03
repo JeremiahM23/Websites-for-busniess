@@ -1,0 +1,20 @@
+[
+ {
+  "theme": "8b-undertone",
+  "prompt": "Elite Barbershop Doral, book a chair (Booksy) or call",
+  "genre": "editorial",
+  "shape": "stage",
+  "axes": "cream/condensed-display/gold",
+  "hero": "black ground, display h1 over the shop sign photo, Book + Call",
+  "nav": "wordmark, section links, phone, language, Book; hides on scroll",
+  "footer": "mast with ELITE wordmark",
+  "imagery": "shop photos from Google and Booksy",
+  "entry": "none (static, no build reveal)",
+  "fingerprint": "editorial stage, held photo scene, word-mask peak, booking close on gold",
+  "sections": "opening, cuts, reviews, room (ELITE mask), menu, contact, footer",
+  "signature": "the shop room seen through the letters of ELITE, held on scroll",
+  "job": "book",
+  "date": "2026-12-03",
+  "mode": "build"
+ }
+]

@@ -123,7 +123,7 @@ L = {
     "en": {
         "lang": "en", "prefix": "", "other": "es/", "other_label": "Español", "other_short": "ES", "other_lang": "es",
         "title": "Elite Barbershop Doral | Barbershop at 7902 NW 36th St, Doral FL",
-        "desc": "Fades, cut and beard, hot towel shaves and kids' cuts in Doral. Book your barber on Booksy or call (305) 639-8260. Mon to Sat 9 am to 8 pm, Sun 10 am to 3 pm.",
+        "desc": "Fades, cut and beard, hot towel shaves and kids' cuts on NW 36th St in Doral. Book on Booksy or call (305) 639-8260. Open 7 days.",
         "skip": "Skip to content", "menu_open": "Open the menu", "menu_close": "Close the menu",
         "nav": [("#shades", "Cuts"), ("#cut", "Reviews"), ("#late", "The shop"), ("#prices", "Menu")],
         "book": "Book", "book_long": "Book on Booksy",
@@ -185,7 +185,7 @@ L = {
     "es": {
         "lang": "es", "prefix": "../", "other": "../", "other_label": "English", "other_short": "EN", "other_lang": "en",
         "title": "Elite Barbershop Doral | Barbería en Doral, 7902 NW 36th St",
-        "desc": "Fades, corte y barba, afeitado con toalla caliente y cortes de niño en Doral. Reserva tu barbero en Booksy o llama al (305) 639-8260. Lunes a sábado de 9 am a 8 pm, domingo de 10 am a 3 pm.",
+        "desc": "Fades, corte y barba, toalla caliente y cortes de niño en Doral. Reserva en Booksy o llama al (305) 639-8260. Abierto los 7 días.",
         "skip": "Ir al contenido", "menu_open": "Abrir el menú", "menu_close": "Cerrar el menú",
         "nav": [("#shades", "Cortes"), ("#cut", "Reseñas"), ("#late", "El local"), ("#prices", "Menú")],
         "book": "Reservar", "book_long": "Reserva en Booksy",
