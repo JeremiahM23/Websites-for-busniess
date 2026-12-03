@@ -30,3 +30,10 @@ clients/**/shots/
 
 # Local tools for skill checkers (hallmark sloplint render)
 .tools/
+# hallmark checker screenshots and before/after records (not the shared deal log)
+**/.hallmark/shots/
+**/.hallmark/before/
+**/.hallmark/before.json
+**/.hallmark/before.txt
+**/.hallmark/compare.html
+**/.hallmark/preflight.json

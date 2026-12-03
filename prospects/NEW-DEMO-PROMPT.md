@@ -61,7 +61,7 @@ in one line, use its manual/fallback path if it has one, and move on. Do not ski
      the business's real photos, logo and sourced facts from step 1; audience = this business's local customers
      (English and Spanish); use = call the shop (or the business's main action); tone = your pick. Then Shape (read
      anatomy.md for the job) and Direction: either deal a theme with
-     `node .claude/skills/hallmark/scripts/theme.mjs deal --genre <genre> --prompt "<business + job>" --log prospects/.hallmark-log.json`
+     `node .claude/skills/hallmark/scripts/theme.mjs deal --genre <genre> --prompt "<business + job>" --log prospects/.hallmark/log.json`
      (always this shared log, so demos never converge) or choose the unused 8B template. Hold its Floor (16 rules)
      on every build. Hallmark's library photos may fill only generic-subject slots, as listed stand-ins to replace,
      credited, never presented as the business. Do not run install.mjs, install-hook.mjs or imagegen.mjs.
@@ -76,7 +76,7 @@ in one line, use its manual/fallback path if it has one, and move on. Do not ski
      same pattern as prospects/trebol-auto-services/build.py). 8B template: keep the template intact, swap content.
      Hallmark theme: start from `theme.mjs scaffold <slug>` (tokens.css, base.css, the CSS stamp), build the hero
      first and check it with `sloplint.mjs <file> --render --stage hero` before the rest, then log the build with
-     `theme.mjs log --entry '<json>' --log prospects/.hallmark-log.json`. Its fresh-context hero review
+     `theme.mjs log --entry '<json>' --log prospects/.hallmark/log.json`. Its fresh-context hero review
      (gates.md § 6) may run as one subagent.
    - gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-utils: use for the signature move or scroll scene
      if the template or plan needs JS motion; otherwise record why CSS scroll-driven animation covered it.
