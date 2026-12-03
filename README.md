@@ -45,6 +45,17 @@ git clone https://github.com/JeremiahM23/Websites-for-busniess.git
 cd Websites-for-busniess
 ```
 
+**Skills:** Claude Code loads the skills in `.claude/skills/` only when a session is opened in this repo folder.
+If you open the folder above it instead (as the desktop app setup here does), link the skills there once per computer,
+from the repo folder (macOS/Linux):
+
+```bash
+mkdir -p ../.claude && ln -sfn ../Websites-for-busniess/.claude/skills ../.claude/skills
+```
+
+The link points at the whole folder, so skills added to the repo later load too, with no extra step. Check: the
+Skill tool can load `client-intake`.
+
 Start with `docs/status.md` for where things stand. Then for the client you're working on, follow the "Run locally" section of `clients/<client-name>/HANDOFF.md`.
 Copy that client's `.env.example` to `.env` and fill in values from the password manager
 (see `docs/secrets-and-access.md`). `.env` is git-ignored.

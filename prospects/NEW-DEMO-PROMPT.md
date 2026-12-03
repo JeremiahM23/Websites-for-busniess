@@ -32,6 +32,11 @@ named below.
   `npm install --prefix .tools --no-audit --no-fund puppeteer-core@23` (.tools/ is git-ignored). Run hallmark's
   checker with HALLMARK_PUPPETEER set to that folder's full path (on Windows: `set HALLMARK_PUPPETEER=...` in cmd,
   `$env:HALLMARK_PUPPETEER="..."` in PowerShell). Chrome must be installed.
+- Skills check, first thing: load `client-intake` with the Skill tool. If it says "Unknown skill", the session was
+  opened outside the repo folder: from the repo folder run
+  `mkdir -p ../.claude && ln -sfn ../Websites-for-busniess/.claude/skills ../.claude/skills` (see README "Set up on a
+  new computer"), then load it again. Any skill in .claude/skills, including ones added after this prompt was written,
+  counts as installed: load every one that fits the step, not only the ones listed below.
 
 ## Skills — you MUST load every one of these with the Skill tool, in this order
 Load each skill at its step, follow it (our rules above win where they conflict), and log it. If a skill cannot do
