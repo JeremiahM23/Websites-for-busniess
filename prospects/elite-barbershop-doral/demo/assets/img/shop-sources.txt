@@ -1,0 +1,17 @@
+Photos on this demo, all from Elite Barbershop Doral's own public listings (captured 2026-12-03).
+Private demo only: the owners must approve them, or send their own, before launch.
+
+sign.jpg        Google Maps listing photo: the gold ELITE BARBERSHOP sign on the Boykin Center building
+fade.jpg        Google Maps listing photo: curly top with a high fade
+hot-towel.jpg   Google Maps listing photo: barber with a client under a hot towel
+kids-cut.jpg    Google Maps listing photo: a boy's taper cut
+design.jpg      Google Maps listing photo: a cut-in line design
+cutting.jpg     Google Maps listing photo: a barber cutting a client in the chair
+barber.jpg      Google Maps listing photo: a barber in an Elite Barbershop shirt at the front desk
+pool-room.jpg   Google Maps listing photo: the pool table and the chairs
+room-*.jpg      Booksy shop cover photo (booksy.com/en-us/1134712): pool table, Pac-Man cabinet, ring lights, chairs
+cut-beard.jpg   Booksy barber page cover (centre crop, the name panels cut off): pompadour and beard
+haircut.jpg     Booksy barber page cover (left crop): textured top with a taper
+scissors.jpg    Booksy barber page cover: a barber holding scissors to the camera
+
+Google photo ids are in ../../../research/google-photo-ids.txt
