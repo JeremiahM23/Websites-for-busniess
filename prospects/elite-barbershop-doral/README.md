@@ -68,15 +68,26 @@ footer. Removed: consult, chairs, transform, care, and the contact form (Booksy 
   Hedgerow) didn't fit a black-and-gold barbershop. The build is logged in `../.hallmark/log.json`.
 - Job: book (Booksy), with Call next to it. Posture: committed. Shape: stage.
 - Colour: the template's tokens swapped for the card's black (#0c0b09) and gold (#c4953a / #d9b45c) on warm cream.
-- Hero: black ground, h1 "Exclusive, like your image", Book on Booksy and Call, live open/closed line, the gold sign photo.
+- Hero: black ground, h1 "Exclusive, like your image" with "your image" in gold, gold Book on Booksy and Call, a proof
+  line (4.9 from 510 Google reviews, 5.0 from 883 on Booksy, with drawn stars), live open/closed line, and the shop
+  floor photo (pool table, barbers at work) bleeding off the right edge with a torn-paper edge (the template's motif).
 - Peak (signature): the shop's own room (Booksy cover) seen through the letters of ELITE, held on scroll.
-- Close: contact on gold, Book first, then call, directions and three notes (parking, paying, kids).
+- Close: contact on cream, Book first, then call, directions, three gold torn notes (parking, paying, kids) and the gold
+  sign on the building ("look for this").
 - Fingerprint vs earlier demos: Pineiro (8B Ferrule: trade/quote layout, call-back form) and Trebol (8B Ohmstead:
   cream sheets on green, steps, FAQ). Elite differs in grammar (editorial stage), hero (black type over photo),
   act order, close (booking on gold, no form) and signature (word mask). No shared layout.
 
 ### Photos
 All from the shop's Google and Booksy listings: `demo/assets/img/shop-sources.txt`. No stock, no AI images.
+
+### Visual pass, 2026-12-03 (impeccable "bolder" + craft floor)
+Changed: hero photo (sign → shop floor, bleeding off the edge with a torn edge; on phones it sits under the buttons with
+a torn top edge), gold second line in the h1, rating proof line in the hero, contact off the flat mustard onto cream
+with gold notes, sign photo moved to contact, every Book button one gold style (the taste checker flagged three).
+Checked local and live, EN and ES at 1440 and 375: Call ends at 412 px of 812 on a phone, no sideways scroll, no
+console errors. sloplint still 23 template FAILs per page. Taste checker live: button-styles fixed; new advisory
+hero-screen and flush (the photo bleeds to the hero's bottom edge on purpose, OVERRIDES §3).
 
 ### Verified 2026-12-03
 - Live, EN and ES at 1440x900 and 375x812 (in-app browser): no console errors, no sideways scroll, all images 200

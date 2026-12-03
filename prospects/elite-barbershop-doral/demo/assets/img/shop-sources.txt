@@ -8,10 +8,10 @@ kids-cut.jpg    Google Maps listing photo: a boy's taper cut
 design.jpg      Google Maps listing photo: a cut-in line design
 cutting.jpg     Google Maps listing photo: a barber cutting a client in the chair
 barber.jpg      Google Maps listing photo: a barber in an Elite Barbershop shirt at the front desk
-pool-room.jpg   Google Maps listing photo: the pool table and the chairs
 room-*.jpg      Booksy shop cover photo (booksy.com/en-us/1134712): pool table, Pac-Man cabinet, ring lights, chairs
 cut-beard.jpg   Booksy barber page cover (centre crop, the name panels cut off): pompadour and beard
 haircut.jpg     Booksy barber page cover (left crop): textured top with a taper
 scissors.jpg    Booksy barber page cover: a barber holding scissors to the camera
 
 Google photo ids are in ../../../research/google-photo-ids.txt
+pool-hero.jpg   Google Maps listing photo: the pool table and the chairs (resized to 2000 px tall)

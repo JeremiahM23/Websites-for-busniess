@@ -92,7 +92,6 @@ body { caret-color: var(--color-3); scrollbar-color: var(--color-3) var(--color-
 #nav .nav__book::before { background: var(--color-5); }
 #nav:not([data-solid]) .nav__bar .m-link-2:focus-visible, #nav:not([data-solid]) .nav__logo:focus-visible { outline-color: var(--color-6); }
 #opening .opening__screen--2 { background: var(--color-2); }
-#opening .opening__close img { object-position: 50% 45%; }
 #opening .opening__actions { gap: 16px 24px; }
 #opening .e-call { color: var(--color-6); min-height: 44px; display: inline-flex; align-items: center; }
 #opening .e-call:focus-visible { outline: 2px solid var(--color-5); outline-offset: 4px; }
@@ -101,7 +100,18 @@ body { caret-color: var(--color-3); scrollbar-color: var(--color-3) var(--color-
 #cut .cut__item blockquote { grid-column: 1 / 3; color: var(--color-2); }
 #cut .cut__item .e-source { color: var(--color-7); }
 #prices .prices__item { justify-content: flex-start; }
-#contact { background: var(--color-3); color: var(--color-2); }
+#opening .opening__statement .e-gold { color: var(--color-5); }
+#opening .opening__close { grid-column: 8 / 13; margin: -15svh calc(-1 * var(--space-1)) -9svh 0; min-height: 100svh; background: var(--color-2); clip-path: polygon(1.46% 0%, 0.68% 4%, 2.93% 8%, 0.33% 12%, 2.41% 16%, 1.65% 20%, 0.26% 24%, 2.28% 28%, 0.17% 32%, 1.95% 36%, 0.31% 40%, 0.41% 44%, 1.91% 48%, 3.72% 52%, 0.56% 56%, 1.00% 60%, 2.82% 64%, 4.26% 68%, 2.60% 72%, 1.79% 76%, 4.39% 80%, 0.21% 84%, 3.86% 88%, 1.30% 92%, 0.65% 96%, 0.53% 100%, 100% 100%, 100% 0%); }
+#opening .opening__close img { object-position: 50% 58%; }
+#opening .e-proof { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; color: var(--color-6); }
+#opening .e-proof span { display: inline-flex; align-items: center; gap: 8px; }
+#opening .e-proof svg { width: 16px; height: 16px; flex: none; fill: var(--color-5); }
+#opening .e-status { margin-top: 12px; }
+#contact { background: var(--color-1); color: var(--color-2); }
+#contact .contact__rule { background: var(--color-5); color: var(--color-2); }
+.m-btn-3::before { background: var(--color-5); }
+.m-btn-3::after { background: var(--color-6); }
+#contact .contact__photo img { object-position: 50% 52%; }
 #contact .contact__hours div { border-bottom-color: color-mix(in srgb, var(--color-2) 35%, transparent); }
 #contact .contact__book { grid-column: 7 / 13; display: grid; gap: 24px; align-content: start; justify-items: start; }
 #contact .contact__book .m-link { min-height: 44px; display: inline-flex; align-items: center; }
@@ -115,6 +125,7 @@ body { caret-color: var(--color-3); scrollbar-color: var(--color-3) var(--color-
 @media (hover: hover) { .m-btn:hover { color: var(--color-2); } }
 @media (max-width: 900px) {
   #contact .contact__book { grid-column: 1; }
+  #opening .opening__close { grid-column: 1; grid-row: auto; margin: 8px calc(-1 * var(--space-1)) 0; min-height: 0; height: 62svh; clip-path: polygon(0% 0.99%, 5% 2.61%, 10% 0.58%, 15% 1.86%, 20% 2.04%, 25% 1.19%, 30% 1.75%, 35% 0.20%, 40% 0.19%, 45% 0.66%, 50% 2.18%, 55% 1.37%, 60% 1.01%, 65% 1.87%, 70% 1.45%, 75% 0.96%, 80% 2.54%, 85% 2.24%, 90% 0.78%, 95% 1.84%, 100% 1.68%, 100% 100%, 0% 100%); }
 }
 """
 
@@ -127,7 +138,7 @@ L = {
         "skip": "Skip to content", "menu_open": "Open the menu", "menu_close": "Close the menu",
         "nav": [("#shades", "Cuts"), ("#cut", "Reviews"), ("#late", "The shop"), ("#prices", "Menu")],
         "book": "Book", "book_long": "Book on Booksy",
-        "h1": "Exclusive, like your image",
+        "h1": "Exclusive, like your image", "h1_a": "Exclusive, like", "h1_b": "your image", "proof_g": "4.9 from 510 Google reviews", "proof_b": "5.0 from 883 on Booksy",
         "lede": "Fades, beards and kids' cuts on NW 36th Street in Doral.",
         "call": "Call " + PHONE_DISPLAY,
         "tones": [("Mon to Sat", "9 am to 8 pm"), ("Sunday", "10 am to 3 pm")],
@@ -189,7 +200,7 @@ L = {
         "skip": "Ir al contenido", "menu_open": "Abrir el menú", "menu_close": "Cerrar el menú",
         "nav": [("#shades", "Cortes"), ("#cut", "Reseñas"), ("#late", "El local"), ("#prices", "Menú")],
         "book": "Reservar", "book_long": "Reserva en Booksy",
-        "h1": "Exclusivos como tu imagen",
+        "h1": "Exclusivos como tu imagen", "h1_a": "Exclusivos como", "h1_b": "tu imagen", "proof_g": "4.9 en 510 reseñas de Google", "proof_b": "5.0 en 883 reseñas de Booksy",
         "lede": "Fades, barbas y cortes de niño en la NW 36th Street, Doral.",
         "call": "Llama al " + PHONE_DISPLAY,
         "tones": [("Lun a sáb", "9 am a 8 pm"), ("Domingo", "10 am a 3 pm")],
@@ -298,7 +309,7 @@ def page(c):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9U6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpZJMnuECpwUxJBOm_OJBCaaD30YfKfjZZoLvZvl-Molsg.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{img}sign.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="{img}pool-hero.jpg" as="image" fetchpriority="high">
 <style data-agency="elite">
 {OUR_CSS}</style>
 {chr(10).join(STYLE_PARTS)}
@@ -378,14 +389,15 @@ def page(c):
 <main id="main">
 <section id="opening" class="opening" data-8b-section="opening" aria-labelledby="opening-title">
   <div class="opening__screen opening__screen--2">
-    <h1 class="m-text-2 opening__statement" id="opening-title">{e(c['h1'])}</h1>
+    <h1 class="m-text-2 opening__statement" id="opening-title">{e(c['h1_a'])} <span class="e-gold">{e(c['h1_b'])}</span></h1>
     <div class="opening__body">
     <p class="m-text opening__para">{e(c['lede'])}</p>
     <div class="opening__actions"><a class="m-btn-3" href="{BOOKSY}"><span class="m-btn-3__label">{e(c['book_long'])}</span></a><a class="m-text-5 m-link e-call" href="tel:{PHONE_TEL}">{e(c['call'])}</a></div>
+    <p class="m-text-4 e-proof"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.2 3.5 14.6l.9-5L.8 6.1l5-.7z"/></svg>{e(c['proof_g'])}</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.2 3.5 14.6l.9-5L.8 6.1l5-.7z"/></svg>{e(c['proof_b'])}</span></p>
     <p class="m-text-4 e-status" data-status hidden></p>
     </div>
     <figure class="opening__close">
-      <img fetchpriority="high" src="{img}sign.jpg" width="1000" height="1287" alt="{e(c['sign_alt'])}">
+      <img fetchpriority="high" src="{img}pool-hero.jpg" width="1126" height="2000" alt="{e(c['pool_alt'])}">
     </figure>
     <dl class="opening__tones">
 {tones}
@@ -463,7 +475,7 @@ def page(c):
   <ul class="contact__rules" data-8b-items=":scope > .contact__rule">
 {chr(10).join(rules)}
   </ul>
-  <figure class="contact__photo" data-8b-motion="tear"><img src="{img}pool-room.jpg" width="648" height="880" alt="{e(c['pool_alt'])}" loading="lazy" style="object-position: 50% 62%"></figure>
+  <figure class="contact__photo" data-8b-motion="tear"><img src="{img}sign.jpg" width="1000" height="1287" alt="{e(c['sign_alt'])}" loading="lazy"></figure>
 </section>
 </main>
 <footer id="footer" class="footer" data-8b-section="footer">
