@@ -10,9 +10,10 @@ named below.
 
 ## Context (carry forward — these are settled; do not ask about them)
 - Read CLAUDE.md first. Static HTML/CSS sites, one folder per business, hosted on Netlify.
-- Every site gets its OWN design. Never reuse a template or layout another demo used: check the "Templates used" table
-  in prospects/README.md, pick an unused free MIT template (https://8b.com/templates/index.json lists 200+), and add a
-  row to that table.
+- Every site gets its OWN design. Never reuse a template, theme or layout another demo used: check the "Templates used"
+  table in prospects/README.md. The design source is ONE of: an unused free MIT 8B template
+  (https://8b.com/templates/index.json lists 200+), or a theme dealt by the hallmark skill (50 themes). Pick the one
+  that best carries this business's real photos and job, and add a row to that table.
 - Design decisions are yours. Do not ask me to choose looks; pick what will sell to this owner and explain it after.
 - Never invent facts, prices, reviews, services, credentials or years. Every fact on the page needs a source
   (Google Maps listing, the business's own signs/photos, its old site via the Internet Archive, Florida Sunbiz,
@@ -27,6 +28,10 @@ named below.
   (customers lost to a competitor), present the demo as their new site already built, close with a concrete offer
   and a direct ask. Spanish first, then English.
 - Commit and push after each checkpoint. No GitHub reminders.
+- Tool setup, once per computer: if .tools/node_modules/puppeteer-core is missing, run
+  `npm install --prefix .tools --no-audit --no-fund puppeteer-core@23` (.tools/ is git-ignored). Run hallmark's
+  checker with HALLMARK_PUPPETEER set to that folder's full path (on Windows: `set HALLMARK_PUPPETEER=...` in cmd,
+  `$env:HALLMARK_PUPPETEER="..."` in PowerShell). Chrome must be installed.
 
 ## Skills — you MUST load every one of these with the Skill tool, in this order
 Load each skill at its step, follow it (our rules above win where they conflict), and log it. If a skill cannot do
@@ -50,18 +55,29 @@ in one line, use its manual/fallback path if it has one, and move on. Do not ski
    (OpenSEO skills need the `openseo` MCP server signed in and paid data. If it is not connected, say so once, do the
    same research with web search and Google Maps, and note "OpenSEO not connected" in the log.)
 2. Design
-   - scroll-craft: plan the page grammar, the feeling curve with one peak, the signature move, and pass its
-     fingerprint/uniqueness check against the earlier demos (Pineiro: 8B Ferrule; Trebol: 8B Ohmstead).
-   - impeccable: direction and craft floor (its launcher downloads a binary; do not run it, use its
+   One plan, one record. Run these together and settle them into hallmark's Picks block, which is the single record
+   of the design (copy it into the README):
+   - hallmark: run its Flow from Pre-flight. Its Step 1 "Ask once" is answered BY YOU, never put to me: material =
+     the business's real photos, logo and sourced facts from step 1; audience = this business's local customers
+     (English and Spanish); use = call the shop (or the business's main action); tone = your pick. Then Shape (read
+     anatomy.md for the job) and Direction: either deal a theme with
+     `node .claude/skills/hallmark/scripts/theme.mjs deal --genre <genre> --prompt "<business + job>" --log prospects/.hallmark-log.json`
+     (always this shared log, so demos never converge) or choose the unused 8B template. Hold its Floor (16 rules)
+     on every build. Hallmark's library photos may fill only generic-subject slots, as listed stand-ins to replace,
+     credited, never presented as the business. Do not run install.mjs, install-hook.mjs or imagegen.mjs.
+   - scroll-craft: the feeling curve with one peak, the signature move, and its fingerprint/uniqueness check against
+     earlier demos (Pineiro: 8B Ferrule; Trebol: 8B Ohmstead; plus every row in the Templates used table). Where it
+     and hallmark's draw disagree, keep whichever fits the business's real material and job, and say why in one line.
+   - impeccable: direction check and craft floor (its launcher downloads a binary; do not run it, use its
      "launcher unavailable" path).
    - design-taste-frontend: read its OVERRIDES.md; follow its copy and layout rules.
-   - hallmark: hold its Floor (16 rules) on every build, and use its theme catalog (50 themes) and macrostructures as
-     another source of a design no earlier demo used; if you build from a Hallmark theme instead of an 8B template,
-     log it in the "Templates used" table the same way. Do not run its install.mjs or install-hook.mjs, and do not run
-     imagegen.mjs (paid Together AI key).
 3. Build
-   - Write prospects/<slug>/build.py that generates demo/index.html and demo/es/index.html from the template
-     (same pattern as prospects/trebol-auto-services/build.py: template kept intact, content swapped, launch switches).
+   - Write prospects/<slug>/build.py that generates demo/index.html and demo/es/index.html (launch switches, EN/ES,
+     same pattern as prospects/trebol-auto-services/build.py). 8B template: keep the template intact, swap content.
+     Hallmark theme: start from `theme.mjs scaffold <slug>` (tokens.css, base.css, the CSS stamp), build the hero
+     first and check it with `sloplint.mjs <file> --render --stage hero` before the rest, then log the build with
+     `theme.mjs log --entry '<json>' --log prospects/.hallmark-log.json`. Its fresh-context hero review
+     (gates.md § 6) may run as one subagent.
    - gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-utils: use for the signature move or scroll scene
      if the template or plan needs JS motion; otherwise record why CSS scroll-driven animation covered it.
    - gsap-performance: check any motion for transform/opacity only and no layout thrash.
@@ -72,8 +88,12 @@ in one line, use its manual/fallback path if it has one, and move on. Do not ski
    - mobile-native: tap highlight, touch-action, 16px inputs, svh, theme-color, safe areas.
 4. Check
    - transitions-polish: tune durations, easing and stagger.
-   - hallmark's checker: node .claude/skills/hallmark/scripts/sloplint.mjs prospects/<slug>/demo --render; fix every
-     FAIL, fix or waive every REFLEX with a reason in the README (our real contact details and facts win).
+   - hallmark's checker: `node .claude/skills/hallmark/scripts/sloplint.mjs prospects/<slug>/demo --render`.
+     Hallmark-theme build: zero FAIL; every REFLEX fixed or waived on the record with a reason.
+     8B-template build: fix every FAIL in the code we add (our <style> block carries the stamp line, :root tokens for
+     our colors, :focus-visible, overflow-x: clip on html and body); FAILs inside the untouched template code are
+     listed in the README as "template structure", never fixed by rewriting the template. Our real contact details,
+     facts and Call-first rule win over any hallmark rule.
    - impeccable polish pass + craft floor checks; design-taste-frontend's checker
      (node .claude/skills/design-taste-frontend/scripts/consistency.mjs <url> --quick --widths 1440,390 ...): fix
      real FAILs, log the rest as overridden with the OVERRIDES section number.

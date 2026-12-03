@@ -27,3 +27,6 @@ Thumbs.db
 # Local test screenshots
 prospects/**/shots/
 clients/**/shots/
+
+# Local tools for skill checkers (hallmark sloplint render)
+.tools/
