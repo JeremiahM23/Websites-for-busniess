@@ -27,7 +27,7 @@ PHONE_DISPLAY = "(305) 639-8260"
 PHONE_TEL = "+13056398260"
 BOOKSY = "https://booksy.com/en-us/1134712_elite-barbershop-doral_barber-shop_15889_miami"
 INSTAGRAM = "https://www.instagram.com/elite_barbershop_doral/"
-MAPS = "https://maps.google.com/?cid=%d" % int("77032b3130a883b7", 16)
+MAPS = "https://www.google.com/maps/search/?api=1&query=Elite+Barbershop+Doral%2C+7902+NW+36th+St+Suite+6%2C+Doral%2C+FL+33166"
 STREET = "7902 NW 36th St, Suite 6"
 CITY = "Doral, FL 33166"
 GEO = (25.808244, -80.3265356)
@@ -50,7 +50,7 @@ TOKENS = part("tokens")
 for old, new in {
     "#f6f6f4": "#f3efe6",  # --color-1 paper
     "#0e0e0e": "#0c0b09",  # --color-2 ink black (the card)
-    "#d3261e": "#a87b22",  # --color-3 deep gold (the crest)
+    "#d3261e": "#c4953a",  # --color-3 gold (the crest), ink on it reads 7:1
     "#dcdcd8": "#e4ddcd",  # --color-4 grey ground -> warm
     "#36c6cb": "#d9b45c",  # --color-5 light gold (the sign's letters)
     "#555553": "#4d473c",  # --color-7 secondary text
@@ -80,6 +80,10 @@ body { caret-color: var(--color-3); scrollbar-color: var(--color-3) var(--color-
 .m-btn, .m-btn-2, .m-btn-3 { transition: transform 140ms cubic-bezier(.2, .7, .2, 1); }
 .m-btn:active, .m-btn-2:active, .m-btn-3:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) { .m-btn:active, .m-btn-2:active, .m-btn-3:active { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  #nav .nav__menu { transition: opacity 200ms cubic-bezier(.2, .7, .2, 1), translate 200ms cubic-bezier(.2, .7, .2, 1); }
+  @starting-style { #nav .nav__menu { opacity: 0; translate: 0 -12px; } }
+}
 #nav .nav__bar { padding-top: max(12px, env(safe-area-inset-top)); }
 #nav:not([data-solid]) .nav__bar { background: var(--color-2); }
 #nav .e-lang { min-height: 44px; display: inline-flex; align-items: center; }
@@ -94,7 +98,7 @@ body { caret-color: var(--color-3); scrollbar-color: var(--color-3) var(--color-
 #opening .e-call:focus-visible { outline: 2px solid var(--color-5); outline-offset: 4px; }
 #opening .e-status { color: var(--color-5); }
 #opening .opening__tone .m-text { color: var(--color-6); }
-#cut .cut__item blockquote { grid-column: 1 / 3; color: var(--color-7); }
+#cut .cut__item blockquote { grid-column: 1 / 3; color: var(--color-2); }
 #cut .cut__item .e-source { color: var(--color-7); }
 #prices .prices__item { justify-content: flex-start; }
 #contact { background: var(--color-3); color: var(--color-2); }
@@ -105,7 +109,10 @@ body { caret-color: var(--color-3); scrollbar-color: var(--color-3) var(--color-
 #contact .m-link:focus-visible, #contact .m-btn:focus-visible, #contact .m-btn-3:focus-visible { outline: 2px solid var(--color-2); }
 #footer { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
 #footer .e-sample { flex-basis: 100%; color: var(--color-8); }
-#footer .footer__base a { min-height: 44px; display: inline-flex; align-items: center; }
+#footer .footer__base a, #footer .footer__nav a, #footer .footer__contact a { min-height: 44px; display: inline-flex; align-items: center; }
+#footer .footer__nav ul { row-gap: 0; }
+#footer .footer__contact { gap: 0; }
+@media (hover: hover) { .m-btn:hover { color: var(--color-2); } }
 @media (max-width: 900px) {
   #contact .contact__book { grid-column: 1; }
 }
@@ -413,7 +420,7 @@ def page(c):
 <section id="late" class="late" data-8b-section="late" aria-labelledby="late-title">
   <div class="late__track">
     <div class="late__stage">
-      <figure class="late__photo"><img src="{img}room-1920.jpg" srcset="{img}room-960.jpg 960w, {img}room-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="{e(c['room_alt'])}" loading="lazy"></figure>
+      <figure class="late__photo"><img src="{img}room-1920.jpg" width="1920" height="1080" alt="{e(c['room_alt'])}" loading="lazy"></figure>
       <div class="late__mask"><h2 class="m-text-2 late__word" id="late-title" style="--len:5">Elite</h2></div>
     </div>
   </div>
