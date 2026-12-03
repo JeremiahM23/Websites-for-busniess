@@ -117,3 +117,7 @@ file unchanged; `trebol-logo-light.svg` is the same file with cream letters and 
 Earlier attempts (a trace of their old Weebly `tas-logo.png`, kept in `logo-source/` with `trace-logo.py`) are no
 longer used. At launch, ask Sonny to confirm the logo (or send his master file).
 Their archived site (about, services, contact pages from May 2024) is another source to mine for facts.
+
+## Owner's name (2026-12-03)
+Per Jeremiah: don't name the owner, on the site or in outreach. Removed from our copy, and the two review quotes that
+named him were swapped for other sentences from the same reviews (Luis Q., Richard M.), quoted as written.
