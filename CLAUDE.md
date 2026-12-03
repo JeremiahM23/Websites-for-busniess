@@ -10,7 +10,8 @@ Load every skill in `.claude/skills/` that fits the task on your own; the user s
 the wrap-up which skills you used. Our rules win over third-party skills: real phone numbers, real client facts, no
 invented content.
 - **New demo or site design:** scroll-craft (plan the page, signature move, uniqueness check against earlier demos),
-  design-taste-frontend (read its OVERRIDES.md), impeccable, emil-design-eng, mobile-native; transitions-* and gsap-*
+  design-taste-frontend (read its OVERRIDES.md), hallmark (its Floor and `sloplint.mjs --render` checker), impeccable,
+  emil-design-eng, mobile-native; transitions-* and gsap-*
   for motion. Pick a template no earlier demo used (`prospects/README.md` lists them).
 - **Prospecting and pitches:** local-seo (Maps ranking, local competitors, unclaimed listings), competitor-analysis,
   keyword-research; site-audit for a prospect's existing site.

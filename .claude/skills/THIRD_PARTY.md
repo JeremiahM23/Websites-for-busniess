@@ -15,6 +15,7 @@ skills are instructions Claude follows.
 | transitions-dev, transitions-polish, transitions-ui-generation | github.com/Jakubantalik/transitions.dev (skills/) | 88b2ba2 | Transitions.dev License (use in client sites OK; don't redistribute the library) |
 | extract-design | github.com/Manavarya09/design-extract (skills/extract-design) | 25fa810 | MIT |
 | scroll-craft | github.com/nateherkai/scroll-craft (plugins/nateherk-design/skills/scroll-craft) | 75d81f7 | MIT |
+| hallmark | github.com/nutlope/hallmark (skills/hallmark) | 04977e1 | MIT |
 | ai-prompt-research, ai-visibility-audit, competitive-landscape, competitor-analysis, keyword-clustering, keyword-research, link-prospecting, local-seo, seo-audit, seo-coach, seo-project-setup, seo-report | github.com/every-app/open-seo (plugins/openseo/skills) | 6f68494 | MIT |
 
 ## Local modifications
@@ -39,6 +40,12 @@ skills are instructions Claude follows.
   openseo.so) or your own pay-as-you-go DataForSEO key. Most useful here: `local-seo` (Maps ranking, unclaimed listings
   for prospecting) and `seo-audit`. Not installed: the app itself (a Cloudflare/Docker web app) and the repo's
   internal developer skills in `.agents/skills`. Our `site-audit` is a different skill (phone usability for a pitch).
+
+- **hallmark** (installed 2026-12-03): copied the skill folder only (not its site, eval harness or plugin wrapper).
+  Not run: `scripts/install.mjs` (installs itself into the home folder) and `scripts/install-hook.mjs` (writes a lint
+  hook into `.claude/settings.json`); `scripts/imagegen.mjs` needs a paid `TOGETHER_API_KEY` (none set). Its checker
+  `scripts/sloplint.mjs --render` needs Node and Chrome (puppeteer for the render pass). Its description says to use
+  it only for new builds, never on an existing design unless asked by name (`/hallmark redesign|audit <path>`).
 
 `playwright-cli` needs the CLI installed: `npm install -g @playwright/cli@0.1.25` (tested version).
 

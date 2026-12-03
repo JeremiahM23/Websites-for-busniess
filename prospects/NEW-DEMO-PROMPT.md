@@ -55,6 +55,10 @@ in one line, use its manual/fallback path if it has one, and move on. Do not ski
    - impeccable: direction and craft floor (its launcher downloads a binary; do not run it, use its
      "launcher unavailable" path).
    - design-taste-frontend: read its OVERRIDES.md; follow its copy and layout rules.
+   - hallmark: hold its Floor (16 rules) on every build, and use its theme catalog (50 themes) and macrostructures as
+     another source of a design no earlier demo used; if you build from a Hallmark theme instead of an 8B template,
+     log it in the "Templates used" table the same way. Do not run its install.mjs or install-hook.mjs, and do not run
+     imagegen.mjs (paid Together AI key).
 3. Build
    - Write prospects/<slug>/build.py that generates demo/index.html and demo/es/index.html from the template
      (same pattern as prospects/trebol-auto-services/build.py: template kept intact, content swapped, launch switches).
@@ -68,6 +72,8 @@ in one line, use its manual/fallback path if it has one, and move on. Do not ski
    - mobile-native: tap highlight, touch-action, 16px inputs, svh, theme-color, safe areas.
 4. Check
    - transitions-polish: tune durations, easing and stagger.
+   - hallmark's checker: node .claude/skills/hallmark/scripts/sloplint.mjs prospects/<slug>/demo --render; fix every
+     FAIL, fix or waive every REFLEX with a reason in the README (our real contact details and facts win).
    - impeccable polish pass + craft floor checks; design-taste-frontend's checker
      (node .claude/skills/design-taste-frontend/scripts/consistency.mjs <url> --quick --widths 1440,390 ...): fix
      real FAILs, log the rest as overridden with the OVERRIDES section number.
